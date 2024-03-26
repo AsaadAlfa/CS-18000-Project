@@ -10,22 +10,22 @@ All of the classes we write could be seen in the repository. Once everyone decid
 
 4- Functionality and appearance will both be a part of the grading criteria for the project.
 
-Every program class must have a dedicated interface.
+*** Every program class must have a dedicated interface.
 
-Every class must have its own comprehensive JUnit test case.
+*** Every class must have its own comprehensive JUnit test case.
 
-The software must be implemented over Network IO.
+*** The software must be implemented over Network IO.
 
-All computation must be carried out on the server side of the software.
+*** All computation must be carried out on the server side of the software.
 
-The server must support multiple client logins.
+*** The server must support multiple client logins.
 
-The server/database must be thread safe.
+*** The server/database must be thread safe.
 
-All data must be stored in a server-side database.
+*** All data must be stored in a server-side database.
 
-The database must persist after reboots (reads and writes data to hard disk from memory).
+*** The database must persist after reboots (reads and writes data to hard disk from memory).
 
-The client must have a fully functional GUI. Note: A complex, fully functional GUI is required. You may only use simple GUIs where they are appropriate.
+*** The client must have a fully functional GUI. Note: A complex, fully functional GUI is required. You may only use simple GUIs where they are appropriate.
 
-The software should not crash - major crashes could result in substantial loss of points. 
+*** The software should not crash - major crashes could result in substantial loss of points. 
