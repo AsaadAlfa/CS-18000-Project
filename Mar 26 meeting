@@ -1,0 +1,19 @@
+# Our Goals For The Meeting
+
+## Choose each member's role for the project.
+
+Role 1: Project lead, interface designer, interface test cases.
+Role 2: Develop database objects and test cases.
+Role 3: Develop methods and application control flow.
+Role 4: Develop log in details and user permissions. 
+Role 5: Develop data persistence solutions and test cases. 
+
+## Choose the name of our social media platform and classes.
+
+"PlatformName".java ?
+"PlatformName"Database.java ?
+Exceptions ?
+"Interface".java ?
+"PlatformName"Server.java ?
+UserAccount.java ?
+DirectMessaging.java ?
