@@ -1,3 +1,3 @@
-public class Post {
+public class Post implements Postable {
 
 }
