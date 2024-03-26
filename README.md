@@ -40,6 +40,6 @@ building the entire database side of the project including interfaces and test c
 
 design and implement the server by linking it to the database and to start work on the client side of the program. Again, forward thinking is strongly encouraged, remember the team will be required to add a GUI to their client. The client should only communicate with the server, all computation should be handled on the server side of the software. A README.txt file is required with each phase and should be submitted in the Vocareum workspace alongside any java files. See documentation bellow.
 
-# Third Phase
+# Phase Three
 
 design and implement a GUI for the client. This will be the user facing side of your team’s social media platform. This will also be the last chance for the team to make any changes to previously implemented parts of the program. A README.txt file is required with each phase and should be submitted in the Vocareum workspace alongside any java files. See documentation bellow.
