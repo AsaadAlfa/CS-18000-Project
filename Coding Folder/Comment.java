@@ -1,3 +1,3 @@
-public class Comment {
+public class Comment implements Postable {
 
 }
