@@ -10,6 +10,8 @@ All of the classes we write could be seen in the repository. Once everyone decid
 
 4- Functionality and appearance will both be a part of the grading criteria for the project.
 
+# The Project's Requirments
+
 *** Every program class must have a dedicated interface.
 
 *** Every class must have its own comprehensive JUnit test case.
