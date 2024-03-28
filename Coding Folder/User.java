@@ -10,7 +10,7 @@ public class User {
   public User(boolean delete, boolean block) {
 
     this.delete = delete;
-    this.block = block
+    this.block = block;
     
   }
 
