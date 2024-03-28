@@ -36,6 +36,5 @@ public class User {
     this.posts = Post.splitPosts(postsString);
   }
 
-  }
- 
 }
+
