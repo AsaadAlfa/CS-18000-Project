@@ -1,0 +1,46 @@
+</Users>
+     <User>
+        <Username>jeremygilhart</Username>
+        <Password>12345678</Password>
+        <Posts>
+            <Post>
+                <Text>This is my first post!</Text>
+                <Upvoters>johns,taylorswift,obama</Upvoters>
+                <Downvoters>rihanna,usera3,jsadfas</Downvoters>
+                <Comments>
+                    <Comment>
+                        <Poster>rihanna</Poster>
+                        <Text>Congrats on your first post!</Text>
+                        <Upvoters>taylorswift/Upvoters>
+                        <Downvoters></Downvoters>
+                    </Comment>
+                    <Comment>
+                        <Poster>username</Poster>
+                        <Text>OKAY BOOMER</Text>
+                        <Upvoters>joasif,ajdsoifjoa,asijojfa</Upvoters>
+                        <Downvoters>obama</Downvoters>
+                    </Comment>
+                <Comments>
+            </Post>
+            <Post>
+                <Text>This is my second post!</Text>
+                <Upvoters>johns,taylorswift,obama</Upvoters>
+                <Downvoters>rihanna,usera3,jsadfas</Downvoters>
+                <Comments>
+                    <Comment>
+                        <Poster>taylors</Poster>
+                        <Text>Congrats on your second post!</Text>
+                        <Upvoters>taylorswift/Upvoters>
+                        <Downvoters></Downvoters>
+                    </Comment>
+                    <Comment>
+                        <Poster>this_is_my_username</Poster>
+                        <Text>I hate you!!</Text>
+                        <Upvoters>joasif,ajdsoifjoa,asijojfa</Upvoters>
+                        <Downvoters>obama</Downvoters>
+                    </Comment>
+                <Comments>
+            </Post>
+        </Posts>
+     </User>
+ </Users>
