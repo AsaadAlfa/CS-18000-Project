@@ -46,7 +46,7 @@ public class Post implements Postable {
     String postString;
     Post post;
 
-    while(string.indexOf("</Post>") != -1) {
+    while(string.contains("</Post>")) {
       int index = string.indexOf("</Post>");
 
       postString = string.substring(0, index + 10);
@@ -58,6 +58,25 @@ public class Post implements Postable {
     }
 
     return posts;
+  }
+
+  public int getUpvotes() {
+    return upvoters.size();
+  }
+
+  public int getDownvotes() {
+    return downvoters.size();
+  }
+
+  public void upvote(String username) {
+    if (!upvoters.contains(username)) {
+      upvoters.add(username);
+    }
+  }
+  public void downvote(String username) {
+    if (!downvoters.contains(username)) {
+      downvoters.add(username);
+    }
   }
 
 }

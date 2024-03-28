@@ -51,4 +51,16 @@ public class Comment implements Postable {
 
         return comments;
     }
+
+    public void upvote(String username) {
+        if (!upvoters.contains(username)) {
+            upvoters.add(username);
+        }
+    }
+    public void downvote(String username) {
+        if (!downvoters.contains(username)) {
+            downvoters.add(username);
+        }
+    }
+
 }

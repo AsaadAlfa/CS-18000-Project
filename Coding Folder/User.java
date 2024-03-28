@@ -36,23 +36,6 @@ public class User {
     this.posts = Post.splitPosts(postsString);
   }
 
-
-  public void upvote(Postable postable) {
-    if (postable.upvoters.contains(this.username)) {
-      // do nothing, you cannot upvote a post multiple times!!
-    } else {
-      postable.upvoters.add(this.username);
-    }
-
-    
-  }
-
-  public void downvote(Postable postable) {
-    if (postable.downvoters.contains(this.username)) {
-      // do nothing, you cannot upvote a post multiple times!!
-    } else {
-      postable.downvoters.add(this.username);
-    }
   }
  
 }
