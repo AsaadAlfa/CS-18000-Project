@@ -2,7 +2,7 @@
 
 ## what did each of us work on
 
-Aarohi __worked on the user class, databaseCode, and login Amrita - worked on all interfaces, interface test cases, and user interface design Asaad - worked on class test cases and submitted Vocareum workspace Peter - data validation, helping with test cases Jeremy - reading file and converting everything back toString (reading methods)__
+__Aarohi worked on the user class, databaseCode, and login Amrita - worked on all interfaces, interface test cases, and user interface design Asaad - worked on class test cases and submitted Vocareum workspace Peter - data validation, helping with test cases Jeremy - reading file and converting everything back toString (reading methods)__
 
 // Description of each class
 
