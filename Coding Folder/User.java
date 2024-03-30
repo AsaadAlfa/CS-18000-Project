@@ -52,14 +52,14 @@ public class User {
     // other methods
     public void makePost(String post) {
         if (canMakePost) {
-            // posts.add(post);
+            posts.add(post);
         } else {
             System.out.println("You don't have permission to make posts.");
         }
     }
 
     public void deletePost(String post) {
-        //posts.remove(post)
+        posts.remove(post)
     }
 
     public void commentOnPost(String post, String comment) {
