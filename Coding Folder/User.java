@@ -7,10 +7,10 @@ public class User {
   private ArrayList<Post> posts; // this is user's posts.
   private ArrayList<String> friends; // these are the people that I have followed...
   // ...They are the only people whose posts I see.
-  private boolean canMakePost;
+  private boolean canMakePost; // a user is able to post unless admin needs to take the permission away
 
   /*
-  This is used to create a new user. Requires username and password, and initially has no posts.
+  This is used to create a new user. Requires username and password, and initially has no posts or friends.
    */
   public User(String username, String password) {
     this.username = username;
@@ -45,7 +45,7 @@ public class User {
     }
 
 
-    public boolean isFriend(User user) {
+    public boolean isFriend(User user) { // checks if a user is another user's friend
         return friends.contains(user);
     }
 
