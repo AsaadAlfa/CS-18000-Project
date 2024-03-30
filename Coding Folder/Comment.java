@@ -63,4 +63,54 @@ public class Comment implements Postable {
         }
     }
 
+    public String toString() {
+        String outputString = "<Comment>";
+
+        outputString += "<Poster>";
+        outputString += this.poster;
+        outputString += "</Poster>";
+
+        outputString += "<Text>";
+        outputString += this.text;
+        outputString += "</Text>";
+
+        outputString += "<Upvoters>";
+
+        for (String upvoter: this.upvoters) {
+            outputString += upvoter;
+            outputString += ",";
+        }
+
+        // remove trailing comma. username1,username2, -> username1,username2
+        if (outputString.charAt(outputString.length() - 1) == ',') {
+            outputString = outputString.substring(0, outputString.length() - 1);
+        }
+        outputString += "</Upvoters>";
+
+        outputString += "<Downvoters>";
+
+        for (String downvoter: this.downvoters) {
+            outputString += downvoter;
+            outputString += ",";
+        }
+
+        // remove trailing comma. username1,username2, -> username1,username2
+        if (outputString.charAt(outputString.length() - 1) == ',') {
+            outputString = outputString.substring(0, outputString.length() - 1);
+        }
+        outputString += "</Downvoters>";
+
+        outputString += "</Comment>";
+        return outputString;
+    }
+
+    public static String commentsToString(ArrayList<Comment> comments) {
+        String outputString = "<Comments>";
+        for (Comment comment: comments) {
+            outputString += comment.toString();
+        }
+        outputString += "</Comments>";
+        return outputString;
+    }
+
 }

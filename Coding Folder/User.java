@@ -36,5 +36,27 @@ public class User {
     this.posts = Post.splitPosts(postsString);
   }
 
+  public String toString(ArrayList<User> users) {
+    String outputString = "<User>";
+    outputString += "<Username>";
+    outputString += this.username;
+    outputString += "</Username>";
+    outputString += "<Password>";
+    outputString += this.password;
+    outputString += "</Password>";
+    outputString += Post.postsToString(this.posts);
+
+    return outputString;
+  }
+
+  public static String usersToString(ArrayList<User> users) {
+    String outputString = "<Users>";
+    for (User user: users) {
+      outputString += user.toString();
+    }
+    outputString += "</Users>";
+    return outputString;
+  }
+
 }
 
