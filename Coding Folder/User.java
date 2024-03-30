@@ -5,9 +5,12 @@ public class User implements UserInterface {
   private String username;
   private String password;
   private ArrayList<Post> posts; // this is user's posts.
-  private ArrayList<String> friends; // these are the people that I have followed...
+  private ArrayList<User> friends; // these are the people that I have followed...
   // ...They are the only people whose posts I see.
   private boolean canMakePost; // a user is able to post unless admin needs to take the permission away
+  private ArrayList<Post> hiddenPosts;
+  private ArrayList<User> blockedUsers;
+  private ArrayList<Post> visiblePosts; // the posts a user can see (posts made by their friends minus hidden posts)
 
   /*
   This is used to create a new user. Requires username and password, and initially has no posts or friends.
@@ -69,32 +72,24 @@ public class User implements UserInterface {
     }
 
     public void deletePost(Post post) {
-
         posts.remove(post);
     }
 
-    public void commentOnPost(String post, String comment) {
+    public void commentOnPost(Post post, Comment comment) {
         //logic
     }
 
-    public void upvotePost(String post) {
-        // logic
-    }
 
-    public void downvotePost(String post) {
-        // logic
-    }
-
-    public void hidePost(String post) {
-        // logic
+    public void hidePost(Post post) {
+        hiddenPosts.add(post)
     }
 
     public void blockUser(User user) {
-        // logic
+        blockedUsers.add(user)
 
     }
 
-    public void addFriend(String friend) {
+    public void addFriend(User friend) {
         friends.add(friend);
     }
 
