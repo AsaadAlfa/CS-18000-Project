@@ -37,12 +37,12 @@ public class User implements UserInterface {
 
   @Override
   public ArrayList<Post> getPosts() {
-    return null;
+    return posts;
   }
 
   @Override
   public ArrayList<String> getFriends() {
-    return null;
+    return friends;
   }
 
   public void setPassword(String password) {
