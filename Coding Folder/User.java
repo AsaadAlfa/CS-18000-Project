@@ -6,6 +6,8 @@ public class User implements UserInterface {
   private String password;
   private ArrayList<Post> posts; // this is user's posts.
   private ArrayList<String> friends; // these are the people that I have followed...
+  private ArrayList<Post> hiddenPosts; // these are the posts the user has hidden from their feed
+  
   // ...They are the only people whose posts I see.
   private boolean canMakePost; // a user is able to post unless admin needs to take the permission away
 
