@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Comment implements Postable {
+public class Comment implements CommentsInterface {
     private String poster; // this is the person who posted the comment.
     private String text; // this is the actual text-content of the post.
     private ArrayList<String> upvoters;
@@ -111,6 +111,16 @@ public class Comment implements Postable {
         }
         outputString += "</Comments>";
         return outputString;
+    }
+
+    @Override
+    public int getUpVotesComment() {
+        return upvoters.size();
+    }
+
+    @Override
+    public int getDownVotesComment() {
+        return downvoters.size();
     }
 
 }

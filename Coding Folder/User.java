@@ -32,7 +32,12 @@ public class User implements UserInterface {
         return password;
     }
 
-    public void setPassword(String password) {
+  @Override
+  public ArrayList<Post> getuserPosts() {
+    return this.posts;
+  }
+
+  public void setPassword(String password) {
         this.password = password;
     }
 
@@ -50,16 +55,16 @@ public class User implements UserInterface {
     }
 
     // other methods
-    public void makePost(String post) {
+    public void makePost(String postString) {
         if (canMakePost) {
-            posts.add(post);
+            this.posts.add(new Post(postString));
         } else {
             System.out.println("You don't have permission to make posts.");
         }
     }
 
-    public void deletePost(String post) {
-        posts.remove(post)
+    public void deletePost(Post post) {
+        posts.remove(post);
     }
 
     public void commentOnPost(String post, String comment) {
@@ -84,7 +89,7 @@ public class User implements UserInterface {
     }
 
     public void addFriend(User friend) {
-        friends.add(friend);
+        friends.add(friend.getUsername());
     }
 
     public void removeFriend(User friend) {
