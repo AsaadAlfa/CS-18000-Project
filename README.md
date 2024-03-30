@@ -10,12 +10,14 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
 
 * CommentUpVotes CommentDownVotes that will allow users to either upVote or downVote a comment/post. To make sure it runs a main method was created....
 
-### Database class
+1. ### Database class
 
-### login class
+2. ### login class
 
-### downvote Exception
+3. ### downvote Exception
 
-### upvote Exception
+4. ### upvote Exception
 
-### userValidationException
+5. ### userValidationException
+
+6. ### userValidationException
