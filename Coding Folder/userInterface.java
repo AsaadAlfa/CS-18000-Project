@@ -5,7 +5,7 @@ public interface UserInterface {
 
     public ArrayList <Post> getPosts();
 
-    public ArrayList <user> getUser();
+    public ArrayList <user> getFriends();
 
 
 }
