@@ -1,13 +1,14 @@
 
-public interface Comments {
+public interface CommentsInterface {
 
-    public int getUpVotes();
-    public int getDownVotes();
+    public int getUpVotesComment();
+    public int getDownVotesComment();
 
-    public ArrayList <commentsUpVotes> getUserUpVotes();
+    public ArrayList <commentsUpVotes> CommentUpVotes();
 
-    public ArrayList <commentsDownVotes> getUserDownVotes();
+    public ArrayList <commentsDownVotes> CommentDownVotes();
 
+    public ArrayList <commentC> commentC();
 
 
 }
