@@ -3,7 +3,7 @@ public interface UserInterface {
     public String  getUsername();
     public String getPassword();
 
-    public ArrayList <Post> getPost();
+    public ArrayList <Post> getPosts();
 
     public ArrayList <user> getUser();
 
