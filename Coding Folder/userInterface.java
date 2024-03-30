@@ -3,9 +3,9 @@ public interface UserInterface {
     public String  getUsername();
     public String getPassword();
 
-    public ArrayList <userPost> getuserPost();
+    public ArrayList <Post> getPosts();
 
-    public ArrayList <user> getUser();
+    public ArrayList <user> getFriends();
 
 
 }
