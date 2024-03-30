@@ -76,6 +76,10 @@ public class User implements UserInterface {
         
     }
 
+    public void blockFriend(User friend) {
+      
+    }
+
 
     public void hidePost(Post post) {
         hiddenPosts.add(post)
