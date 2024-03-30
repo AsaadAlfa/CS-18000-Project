@@ -3,8 +3,8 @@ import java.util.ArrayList;
 public class Comment implements Postable {
     private String poster; // this is the person who posted the comment.
     private String text; // this is the actual text-content of the post.
-    private ArrayList<String> CommentUpVotes;
-    private ArrayList<String> CommentDownVotes;
+    private ArrayList<String> upvoters;
+    private ArrayList<String> downvoters;
 
     /*
     This is used for data persistence. This allows a long string formatted <Comment>...</Comment>
@@ -19,12 +19,12 @@ public class Comment implements Postable {
         this.text = string.substring(6, index);
         string = string.substring(index + 7); // trims ...</Text>;
         index = string.indexOf("</Upvoters>");
-        String CommentUpVotesString = string.substring(10, index);
-        this.CommentUpVotes = Persistence.splitAtCommas(CommentUpVotesString);
+        String upvotersString = string.substring(10, index);
+        this.upvoters = Persistence.splitAtCommas(upvotersString);
         string = string.substring(index + 11); // trims ...</Upvoters>;
         index = string.indexOf("</Upvoters>");
-        String CommentDownVotesString = string.substring(12, index);
-        this.CommentDownVotesString = Persistence.splitAtCommas(CommentDownVotesStringString);
+        String downvotersString = string.substring(12, index);
+        this.downvoters = Persistence.splitAtCommas(downvotersString);
         string = string.substring(index + 13); // trims ...</Downvoters>;
         // string should be empty.
     }
@@ -34,8 +34,8 @@ public class Comment implements Postable {
      */
     public static ArrayList<Comment> splitComments(String string) {
         string = string.substring(10, string.length() - 11); // trims <Comments> and </Comments>
-        ArrayList<Comment> commentC = new ArrayList<>();
-        String commentCString;
+        ArrayList<Comment> comments = new ArrayList<>();
+        String commentString;
         Comment comment;
 
         while(string.indexOf("</Post>") != -1) {

@@ -1,14 +1,15 @@
+import java.util.ArrayList;
 public interface PostInterface {
 
 
     public int getUpVotesPost();
     public int getDownVotesPost();
 
-    public ArrayList <postUpVoters> getPostUpVoters();
+    public ArrayList<String> getPostUpVoters(); // return ararylist of usernames
 
-    public ArrayList <postDownVoters> getPostDownVoters();
+    public ArrayList<String> getPostDownVoters(); // return ararylist of usernames
 
-    public ArrayList <Comment> postComments();
+    public ArrayList<Comment> postComments(); // return ararylist of comments
 
 
 
