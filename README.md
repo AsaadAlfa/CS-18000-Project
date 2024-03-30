@@ -1,9 +1,19 @@
-Additionally, your project will need to have a README document. This document will include the following in order:
+# how to run and compile project
 
-Instructions on how to compile and run your project. 
+## what did each of us work on
 
-A list of who submitted which parts of the assignment on Brightspace and Vocareum. 
+Aarohi __worked on the user class, databaseCode, and login Amrita - worked on all interfaces, interface test cases, and user interface design Asaad - worked on class test cases and submitted Vocareum workspace Peter - data validation, helping with test cases Jeremy - reading file and converting everything back toString (reading methods)__
 
-For example: Student 1 - Submitted Report on Brightspace. Student 2 - Submitted Vocareum workspace.
+// Description of each class
 
-A detailed description of each class. This should include the functionality included in the class, the testing done to verify it works properly, and its relationship to other classes in the project. 
+* Comment class: implements CommentsInterface, the purpose of this class is for the users of this platform to be able to comment on posts. We included * CommentUpVotes CommentDownVotes that will allow users to either upVote or downVote a comment/post. To make sure it runs a main method was created....
+
+### Database class
+
+### login class
+
+### downvote Exception
+
+### upvote Exception
+
+### userValidationException
