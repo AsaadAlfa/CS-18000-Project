@@ -10,16 +10,16 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
 
 * CommentUpVotes CommentDownVotes that will allow users to either upVote or downVote a comment/post. To make sure it runs a main method was created....
 
-1. Database class
+### 1. Database class
 
-   - implements CommentsInterface, the purpose of this class is for the users of this platform to be able to comment on posts. We included CommentUpVotes CommentDownVotes that will allow users to either upVote or downVote a comment/post. To make sure it runs a main method was created....
+       - implements CommentsInterface, the purpose of this class is for the users of this platform to be able to comment on posts. We included CommentUpVotes CommentDownVotes that will allow users to either upVote or downVote a comment/post. To make sure it runs a main method was created....
 
-3. login class
+### 3. login class
 
-4. downvote Exception
+### 4. downvote Exception
 
-5. upvote Exception
+### 5. upvote Exception
 
-6. userValidationException
+### 6. userValidationException
 
-7. userValidationException
+### 7. userValidationException
