@@ -71,7 +71,7 @@ public class User implements UserInterface {
     }
 
     public void commentOnPost(String post, String comment) {
-        //logic
+        
     }
 
 
