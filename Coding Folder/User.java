@@ -60,7 +60,7 @@ public class User implements UserInterface {
     }
 
     // other methods
-    public void makePost(String post) {
+    public void makePost(Post post) {
         if (canMakePost) {
             posts.add(post);
         } else {
@@ -68,7 +68,7 @@ public class User implements UserInterface {
         }
     }
 
-    public void deletePost(String post) {
+    public void deletePost(Post post) {
         posts.remove(post)
     }
 
@@ -77,8 +77,8 @@ public class User implements UserInterface {
     }
 
 
-    public void hidePost(String post) {
-        // logic
+    public void hidePost(Post post) {
+        hiddenPosts.add(post)
     }
 
     public void addFriend(User friend) {
