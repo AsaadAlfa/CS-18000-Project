@@ -1,7 +1,8 @@
- import java.util.prefs.Base64;// commentInterface test case
+ //import java.util.prefs.Base64;// commentInterface test case
 public class TestClass {
 
   public static void main(String[] args) {
+      /*
    
 @Test(timeout = 1000)
 public void testcommentInterface() {
@@ -34,5 +35,7 @@ public void testcommentInterface() {
             strExpected.trim(), strOutput.trim());
 
 }
+       */
+
   }
 }

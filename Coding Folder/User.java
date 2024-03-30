@@ -6,8 +6,6 @@ public class User implements UserInterface {
   private String password;
   private ArrayList<Post> posts; // this is user's posts.
   private ArrayList<String> friends; // these are the people that I have followed...
-  private ArrayList<Post> hiddenPosts; // these are the posts the user has hidden from their feed
-
   // ...They are the only people whose posts I see.
   private boolean canMakePost; // a user is able to post unless admin needs to take the permission away
 
@@ -34,16 +32,18 @@ public class User implements UserInterface {
         return password;
     }
 
-    public void setPassword(String password) {
+  @Override
+  public ArrayList<Post> getPosts() {
+    return null;
+  }
+
+  @Override
+  public ArrayList<String> getFriends() {
+    return null;
+  }
+
+  public void setPassword(String password) {
         this.password = password;
-    }
-
-    public ArrayList<Post> getPosts() {
-        return posts;
-    }
-
-    public ArrayList<User> getFriends() {
-        return friends;
     }
 
     public boolean isCanMakePost() {
@@ -60,29 +60,42 @@ public class User implements UserInterface {
     }
 
     // other methods
-    public void makePost(String postString) {
+    public void makePost(String post) {
         if (canMakePost) {
-            this.posts.add(new Post(postString));
+            posts.add(new Post(post));
         } else {
             System.out.println("You don't have permission to make posts.");
         }
     }
 
     public void deletePost(Post post) {
+
         posts.remove(post);
     }
 
-    public void commentOnPost(Post post, String comment) {
+    public void commentOnPost(String post, String comment) {
+        //logic
+    }
+
+    public void upvotePost(String post) {
+        // logic
+    }
+
+    public void downvotePost(String post) {
+        // logic
+    }
+
+    public void hidePost(String post) {
+        // logic
+    }
+
+    public void blockUser(User user) {
+        // logic
 
     }
 
-
-    public void hidePost(Post post) {
-        hiddenPosts.add(post)
-    }
-
-    public void addFriend(User friend) {
-        friends.add(friend.getUsername());
+    public void addFriend(String friend) {
+        friends.add(friend);
     }
 
     public void removeFriend(User friend) {
@@ -104,28 +117,6 @@ public class User implements UserInterface {
     string = string.substring(index + 11); // trims ...</Password>;
     String postsString = string; // this string is <Posts>...</Posts>;
     this.posts = Post.splitPosts(postsString);
-  }
-
-  public String toString(ArrayList<User> users) {
-    String outputString = "<User>";
-    outputString += "<Username>";
-    outputString += this.username;
-    outputString += "</Username>";
-    outputString += "<Password>";
-    outputString += this.password;
-    outputString += "</Password>";
-    outputString += Post.postsToString(this.posts);
-
-    return outputString;
-  }
-
-  public static String usersToString(ArrayList<User> users) {
-    String outputString = "<Users>";
-    for (User user: users) {
-      outputString += user.toString();
-    }
-    outputString += "</Users>";
-    return outputString;
   }
 
 }
