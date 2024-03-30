@@ -6,9 +6,6 @@ public class User implements UserInterface {
   private String password;
   private ArrayList<Post> posts; // this is user's posts.
   private ArrayList<String> friends; // these are the people that I have followed...
-  private ArrayList<Post> hiddenPosts; // these are the posts the user has hidden from their feed
-  private ArrayList<User> blockedUsers; // these are the users the user has blocked
-  
   // ...They are the only people whose posts I see.
   private boolean canMakePost; // a user is able to post unless admin needs to take the permission away
 
@@ -35,18 +32,20 @@ public class User implements UserInterface {
         return password;
     }
 
-    public void setPassword(String password) {
+  @Override
+  public ArrayList<Post> getPosts() {
+    return null;
+  }
+
+  @Override
+  public ArrayList<String> getFriends() {
+    return null;
+  }
+
+  public void setPassword(String password) {
         this.password = password;
     }
 
-    public ArrayList<Post> getPosts() {
-        return posts;
-    }
-
-    public ArrayList<User> getFriends() {
-        return friends;
-    }
-  
     public boolean isCanMakePost() {
         return canMakePost;
     }
@@ -61,32 +60,41 @@ public class User implements UserInterface {
     }
 
     // other methods
-    public void makePost(Post post) {
+    public void makePost(String post) {
         if (canMakePost) {
-            posts.add(post);
+            posts.add(new Post(post));
         } else {
             System.out.println("You don't have permission to make posts.");
         }
     }
 
     public void deletePost(Post post) {
-        posts.remove(post)
+
+        posts.remove(post);
     }
 
-    public void commentOnPost(Post post, String comment) {
-        
+    public void commentOnPost(String post, String comment) {
+        //logic
     }
 
-    public void block(User user) {
-      blockedUsers.add(user);
+    public void upvotePost(String post) {
+        // logic
     }
 
-
-    public void hidePost(Post post) {
-        hiddenPosts.add(post)
+    public void downvotePost(String post) {
+        // logic
     }
 
-    public void addFriend(User friend) {
+    public void hidePost(String post) {
+        // logic
+    }
+
+    public void blockUser(User user) {
+        // logic
+
+    }
+
+    public void addFriend(String friend) {
         friends.add(friend);
     }
 
