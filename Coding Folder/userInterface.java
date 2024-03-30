@@ -1,11 +1,12 @@
+import java.util.ArrayList;
 public interface UserInterface {
 
-    public String  getUsername();
+    public String getUsername();
     public String getPassword();
 
-    public ArrayList <Post> getPosts();
+    public ArrayList<Post> getPosts();
 
-    public ArrayList <user> getFriends();
+    public ArrayList<String> getFriends(); // returns list of usernames
 
 
 }
