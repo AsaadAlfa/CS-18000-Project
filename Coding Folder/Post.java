@@ -1,11 +1,11 @@
 import java.util.ArrayList;
 
-public class Post implements Postable {
+public class Post implements PostInterface {
   private String text; // this is the actual text-content of the post.
   private int postNumber;
-  private ArrayList<Comment> comments;
-  private ArrayList<String> upvoters;
-  private ArrayList<String> downvoters;
+  private ArrayList<Comment> postComments;
+  private ArrayList<String> postUpvoters;
+  private ArrayList<String> postDownvoters;
 
   /*
   This is how a new post is created.
@@ -13,9 +13,9 @@ public class Post implements Postable {
   public Post(String text, int postNumber) {
     this.text = text;
     this.postNumber = postNumber;
-    this.comments = new ArrayList<>();
-    this.upvoters = new ArrayList<>();
-    this.downvoters = new ArrayList<>();
+    this.postComments = new ArrayList<>();
+    this.postUpVoters = new ArrayList<>();
+    this.postDownVoters = new ArrayList<>();
   }
 
   /*
@@ -28,12 +28,12 @@ public class Post implements Postable {
     this.text = string.substring(6, index);
     string = string.substring(index + 7); // trims ...</Text>;
     index = string.indexOf("</Upvoters>");
-    String upvotersString = string.substring(10, index);
-    this.upvoters = Persistence.splitAtCommas(upvotersString);
+    String postUpVotersString = string.substring(10, index);
+    this.postUpVoters = Persistence.splitAtCommas(postUpVotersString);
     string = string.substring(index + 11); // trims ...</Upvoters>;
     // all that's left is <Comments>...</Comments>
     String commentsString = string;
-    this.comments = Comment.splitComments(commentsString);
+    this.postComments = Comment.splitComments(commentsString);
   }
 
   /*
@@ -60,22 +60,22 @@ public class Post implements Postable {
     return posts;
   }
 
-  public int getUpvotes() {
-    return upvoters.size();
+  public int getPostUpvotes() {
+    return PostUpVoters.size();
   }
 
-  public int getDownvotes() {
-    return downvoters.size();
+  public int getPostDownvotes() {
+    return postDownVoters.size();
   }
 
-  public void upvote(String username) {
-    if (!upvoters.contains(username)) {
-      upvoters.add(username);
+  public void postUpvote(String username) {
+    if (!postUpvoters.contains(username)) {
+      postUpvoters.add(username);
     }
   }
-  public void downvote(String username) {
-    if (!downvoters.contains(username)) {
-      downvoters.add(username);
+  public void postDownvote(String username) {
+    if (!postDownvoters.contains(username)) {
+      postDownvoters.add(username);
     }
   }
 
