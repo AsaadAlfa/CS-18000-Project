@@ -36,6 +36,14 @@ public class User implements UserInterface {
         this.password = password;
     }
 
+    public ArrayList<Post> getPosts() {
+        return posts;
+    }
+
+    public ArrayList<User> getFriends() {
+        return friends;
+    }
+  
     public boolean isCanMakePost() {
         return canMakePost;
     }
