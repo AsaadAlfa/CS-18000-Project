@@ -7,6 +7,7 @@ public class User {
   private ArrayList<Post> posts; // this is user's posts.
   private ArrayList<String> friends; // these are the people that I have followed...
   // ...They are the only people whose posts I see.
+  private boolean canMakePost;
 
   /*
   This is used to create a new user. Requires username and password, and initially has no posts.
@@ -16,8 +17,79 @@ public class User {
     this.password = password;
     this.posts = new ArrayList<Post>();
     this.friends = new ArrayList<String>();
+    this.canMakePost = true;
   }
+    // getters and setters
+    public String getUsername() {
+        return username;
+    }
 
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public boolean isCanMakePost() {
+        return canMakePost;
+    }
+
+    public void setCanMakePost(boolean canMakePost) {
+        this.canMakePost = canMakePost;
+    }
+
+
+    public boolean isFriend(User user) {
+        return friends.contains(user);
+    }
+
+    // other methods
+    public void makePost(String post) {
+        if (canMakePost) {
+            // posts.add(post);
+        } else {
+            System.out.println("You don't have permission to make posts.");
+        }
+    }
+
+    public void deletePost(String post) {
+        //posts.remove(post)
+    }
+
+    public void commentOnPost(String post, String comment) {
+        //logic
+    }
+
+    public void upvotePost(String post) {
+        // logic
+    }
+
+    public void downvotePost(String post) {
+        // logic
+    }
+
+    public void hidePost(String post) {
+        // logic
+    }
+
+    public void blockUser(User user) {
+        // logic
+
+    }
+
+    public void addFriend(User friend) {
+        friends.add(friend);
+    }
+
+    public void removeFriend(User friend) {
+        friends.remove(friend);
+    }
   /*
   This is used for data persistence. This allows a long string
   from the database to be converted into a User object.
