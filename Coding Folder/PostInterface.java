@@ -1,11 +1,14 @@
 public interface PostInterface {
 
+
     public int getUpVotesPost();
     public int getDownVotesPost();
 
-    public ArrayList <postUpVotes> getPostUpVotes();
+    public ArrayList <postUpVoters> getPostUpVoters();
 
-    public ArrayList <postDownVotes> getPostDownVotes();
+    public ArrayList <postDownVoters> getPostDownVoters();
+
+    public ArrayList <Comment> postComments();
 
 
 
