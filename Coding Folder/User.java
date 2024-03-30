@@ -6,6 +6,8 @@ public class User implements UserInterface {
   private String password;
   private ArrayList<Post> posts; // this is user's posts.
   private ArrayList<String> friends; // these are the people that I have followed...
+  private ArrayList<Post> hiddenPosts; // these are the posts the user has hidden from their feed
+
   // ...They are the only people whose posts I see.
   private boolean canMakePost; // a user is able to post unless admin needs to take the permission away
 
@@ -32,13 +34,16 @@ public class User implements UserInterface {
         return password;
     }
 
-  @Override
-  public ArrayList<Post> getuserPosts() {
-    return this.posts;
-  }
-
-  public void setPassword(String password) {
+    public void setPassword(String password) {
         this.password = password;
+    }
+
+    public ArrayList<Post> getPosts() {
+        return posts;
+    }
+
+    public ArrayList<User> getFriends() {
+        return friends;
     }
 
     public boolean isCanMakePost() {
@@ -67,25 +72,13 @@ public class User implements UserInterface {
         posts.remove(post);
     }
 
-    public void commentOnPost(String post, String comment) {
-        //logic
+    public void commentOnPost(Post post, String comment) {
+
     }
 
-    public void upvotePost(String post) {
-        // logic
-    }
 
-    public void downvotePost(String post) {
-        // logic
-    }
-
-    public void hidePost(String post) {
-        // logic
-    }
-
-    public void blockUser(User user) {
-        // logic
-
+    public void hidePost(Post post) {
+        hiddenPosts.add(post)
     }
 
     public void addFriend(User friend) {
