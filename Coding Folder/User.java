@@ -72,7 +72,7 @@ public class User implements UserInterface {
         posts.remove(post)
     }
 
-    public void commentOnPost(String post, String comment) {
+    public void commentOnPost(Post post, String comment) {
         
     }
 
