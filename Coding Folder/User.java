@@ -7,6 +7,7 @@ public class User implements UserInterface {
   private ArrayList<Post> posts; // this is user's posts.
   private ArrayList<String> friends; // these are the people that I have followed...
   private ArrayList<Post> hiddenPosts; // these are the posts the user has hidden from their feed
+  private ArrayList<User> blockedUsers; // these are the users the user has blocked
   
   // ...They are the only people whose posts I see.
   private boolean canMakePost; // a user is able to post unless admin needs to take the permission away
@@ -76,7 +77,7 @@ public class User implements UserInterface {
         
     }
 
-    public void blockFriend(User friend) {
+    public void block(User user) {
       
     }
 
