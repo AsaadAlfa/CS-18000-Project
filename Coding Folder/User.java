@@ -66,21 +66,9 @@ public class User implements UserInterface {
         //logic
     }
 
-    public void upvotePost(String post) {
-        // logic
-    }
-
-    public void downvotePost(String post) {
-        // logic
-    }
 
     public void hidePost(String post) {
         // logic
-    }
-
-    public void blockUser(User user) {
-        // logic
-
     }
 
     public void addFriend(User friend) {
