@@ -78,7 +78,7 @@ public class User implements UserInterface {
     }
 
     public void block(User user) {
-      
+      blockedUsers.add(user);
     }
 
 
