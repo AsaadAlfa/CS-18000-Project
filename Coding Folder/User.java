@@ -15,13 +15,23 @@ public class User implements UserInterface {
   /*
   This is used to create a new user. Requires username and password, and initially has no posts or friends.
    */
-  public User(String username, String password) {
-    this.username = username;
-    this.password = password;
-    this.posts = new ArrayList<Post>();
-    this.friends = new ArrayList<String>();
-    this.canMakePost = true;
-  }
+  public User(String username, String password) throws userValidationException {
+        String errorMessage1 = "Your username cannot contain '<', '>', or ','.";
+        String errorMessage2 = "Your password cannot contain '<', '>', or ','.";
+
+        if (username.contains("<") || username.contains(">") || username.contains(",")) {
+            throw new userValidationException(errorMessage1);
+        }
+        if (password.contains("<") || password.contains(">") || password.contains(",")) {
+            throw new userValidationException(errorMessage2);
+        }
+
+        this.username = username;
+        this.password = password;
+        this.posts = new ArrayList<Post>();
+        this.friends = new ArrayList<User>();
+        this.canMakePost = true;
+    }
     // getters and setters
     public String getUsername() {
         return username;
