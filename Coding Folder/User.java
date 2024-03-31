@@ -29,7 +29,7 @@ public class User implements UserInterface {
         this.username = username;
         this.password = password;
         this.posts = new ArrayList<Post>();
-        this.friends = new ArrayList<User>();
+        this.friends = new ArrayList<String>();
         this.canMakePost = true;
     }
     // getters and setters
