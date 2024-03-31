@@ -58,6 +58,10 @@ public class Post implements Postable {
     return posts;
   }
 
+  public void addComment(Comment comment) {
+    comments.add(comment);
+  }
+
   public int getUpvotes() {
     return upvoters.size();
   }
