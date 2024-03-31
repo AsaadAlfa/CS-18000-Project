@@ -67,10 +67,8 @@ public class User implements UserInterface {
         this.canMakePost = canMakePost;
     }
 
-
-    public boolean isFriend(User user) { // checks if a user is another user's friend
-        return friends.contains(user);
-    }
+    
+    
 
     // other methods
     public void makePost(String post) {
@@ -98,17 +96,24 @@ public class User implements UserInterface {
         hiddenPosts.add(post);
     }
 
-    public void blockUser(String username) {
-        blockedUsers.add(username);
+    public void blockUser(User friend) {
+      username = friend.username;  
+      blockedUsers.add(username);
 
     }
 
-    public void addFriend(String friend) {
-        friends.add(friend);
+    public void addFriend(User friend) {
+      username = friend.username;
+      if (!friends.contains(username)){
+        friends.add(username);
+      }
     }
 
-    public void removeFriend(String friend) {
-        friends.remove(friend);
+    public void removeFriend(User friend) {
+      username = friend.username;  
+      if (friends.contains(username)) {
+        friends.remove(username);
+      }
     }
   /*
   This is used for data persistence. This allows a long string
