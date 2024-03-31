@@ -11,6 +11,10 @@ public class RunLocalTest {
     }
 
     public static class TestCase {
-
+        public abstract class MyInterfaceTest {
+            public abstract MyInterfaceTest createInstance ();
+            @Test
+            public final void testMyMethods_true
+        }
     }
 }
