@@ -96,21 +96,20 @@ public class User implements UserInterface {
         hiddenPosts.add(post);
     }
 
-    public void blockUser(User friend) {
-      username = friend.username;  
+    public void blockUser(String username) {
       blockedUsers.add(username);
-
     }
 
-    public void addFriend(User friend) {
-      username = friend.username;
-      if (!friends.contains(username)){
-        friends.add(username);
+    public void addFriend(String username) {
+      user friendObj = database.search(username);
+      ArrayList<blocked> = friendObj.getBlockedUsers();
+      if (blocked.contains(friendObj) {
+        System.out.println("You can't follow this user!")
       }
     }
+    
 
-    public void removeFriend(User friend) {
-      username = friend.username;  
+    public void removeFriend(String username) {
       if (friends.contains(username)) {
         friends.remove(username);
       }
