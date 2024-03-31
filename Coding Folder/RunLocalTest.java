@@ -1,7 +1,16 @@
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.Assert;
+import org.junit.Test;
+import org.junit.runner.JUnitCore;
+import org.junit.runner.Result;
+import org.junit.runner.notification.Failure;
 
 
-Class RunLocalTest {
+public class RunLocalTest {
+    public static void main(String[] args) {
 
+    }
+
+    public static class TestCase {
+
+    }
 }
