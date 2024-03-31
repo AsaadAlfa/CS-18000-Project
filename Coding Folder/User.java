@@ -5,11 +5,11 @@ public class User implements UserInterface {
   private String username;
   private String password;
   private ArrayList<Post> posts; // this is user's posts.
-  private ArrayList<User> friends; // these are the people that I have followed...
+  private ArrayList<String> friends; // these are usernames of people that I have followed...
   // ...They are the only people whose posts I see.
   private boolean canMakePost; // a user is able to post unless admin needs to take the permission away
   private ArrayList<Post> hiddenPosts;
-  private ArrayList<User> blockedUsers;
+  private ArrayList<String> blockedUsers; // usernames of users that I have blocked from friending me.
   private ArrayList<Post> visiblePosts; // the posts a user can see (posts made by their friends minus hidden posts)
 
   /*
@@ -81,19 +81,19 @@ public class User implements UserInterface {
 
 
     public void hidePost(Post post) {
-        hiddenPosts.add(post)
+        hiddenPosts.add(post);
     }
 
-    public void blockUser(User user) {
-        blockedUsers.add(user)
+    public void blockUser(String username) {
+        blockedUsers.add(username);
 
     }
 
-    public void addFriend(User friend) {
+    public void addFriend(String friend) {
         friends.add(friend);
     }
 
-    public void removeFriend(User friend) {
+    public void removeFriend(String friend) {
         friends.remove(friend);
     }
   /*
@@ -112,6 +112,44 @@ public class User implements UserInterface {
     string = string.substring(index + 11); // trims ...</Password>;
     String postsString = string; // this string is <Posts>...</Posts>;
     this.posts = Post.splitPosts(postsString);
+  }
+
+  public String toString() {
+      String outputString = "<User>";
+      outputString += "<Username>";
+      outputString += this.username;
+      outputString += "</Username>";
+
+      outputString += "<Password>";
+      outputString += this.password;
+      outputString += "</Password>";
+
+      outputString += "<Friends>";
+      if (this.friends != null) {
+          for (String username : this.friends) {
+              outputString += username;
+              outputString += ",";
+          }
+      }
+      outputString += "</Friends>";
+
+      outputString += "<Blocked>";
+      if (this.blockedUsers != null) {
+          for (String username : this.blockedUsers) {
+              outputString += username;
+              outputString += ",";
+          }
+      }
+      outputString += "</Blocked>";
+
+      outputString += "<Posts>";
+      for (Post post: this.posts) {
+          outputString += post.toString();
+      }
+      outputString += "</Posts>";
+
+      outputString += "</User>";
+      return outputString;
   }
 
 }

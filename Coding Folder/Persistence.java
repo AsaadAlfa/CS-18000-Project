@@ -44,7 +44,7 @@ public class Persistence {
     }
 
     /*
-    Useful function to split strings that are separated by commas.
+    Useful function to split strings that are separated by commas, expecting a trailing comma.
      */
     public static ArrayList<String> splitAtCommas(String fullString) {
         ArrayList<String> strings = new ArrayList<>();
@@ -56,9 +56,38 @@ public class Persistence {
             strings.add(string);
             fullString = fullString.substring(commaIndex + 1);
         }
-        string = fullString;
-        strings.add(string);
+        //string = fullString;
+        //strings.add(string);
 
         return strings;
     }
+
+    public static String usersToString(ArrayList<User> users) {
+        String outputString = "<Users>";
+        for (User user: users) {
+            outputString += user.toString();
+        }
+        outputString += "</Users>";
+        return outputString;
+    }
+
+    public static String postsToString(ArrayList<Post> posts) {
+        String outputString = "<Posts>";
+        for (Post post: posts) {
+            outputString += post.toString();
+        }
+        outputString += "</Posts>";
+        return outputString;
+    }
+
+    public static String commentsToString(ArrayList<Comment> comments) {
+        String outputString = "<Comments>";
+        for (Comment comment: comments) {
+            outputString += comment.toString();
+        }
+        outputString += "</Comments>";
+        return outputString;
+    }
+
+
 }

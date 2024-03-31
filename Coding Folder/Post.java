@@ -116,14 +116,7 @@ public class Post implements Postable {
 
   }
 
-  public static String postsToString(ArrayList<Post> posts) {
-    String outputString = "<Posts>";
-    for (Post post: posts) {
-      outputString += post.toString();
-    }
-    outputString += "</Posts>";
-    return outputString;
-  }
+
 
 
 }

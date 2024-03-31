@@ -104,14 +104,7 @@ public class Comment implements CommentsInterface {
         return outputString;
     }
 
-    public static String commentsToString(ArrayList<Comment> comments) {
-        String outputString = "<Comments>";
-        for (Comment comment: comments) {
-            outputString += comment.toString();
-        }
-        outputString += "</Comments>";
-        return outputString;
-    }
+
 
     @Override
     public int getUpVotesComment() {
