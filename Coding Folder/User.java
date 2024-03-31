@@ -86,7 +86,11 @@ public class User implements UserInterface {
     }
 
     public void commentOnPost(Post post, Comment comment) {
-        //logic
+        if (canMakePost) {
+          if (visiblePosts.contains(post)) {
+            post.addComment(comment);
+          }
+        }
     }
 
 
