@@ -9,7 +9,7 @@ public interface PostInterface {
 
     public ArrayList<String> getPostDownVoters(); // return ararylist of usernames
 
-    public ArrayList<Comment> postComments(); // return ararylist of comments
+    // public ArrayList<Comment> postComments(); // return ararylist of comments
 
 
 
