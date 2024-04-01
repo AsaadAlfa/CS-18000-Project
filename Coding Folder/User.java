@@ -100,12 +100,20 @@ public class User implements UserInterface {
       blockedUsers.add(username);
     }
 
+    public ArrayList<String> getBlockedUsers() {
+      return blockedUsers;
+    };
+
     public void addFriend(String username) {
-      user friendObj = database.search(username);
-      ArrayList<blocked> = friendObj.getBlockedUsers();
-      if (blocked.contains(friendObj)) {
-        System.out.println("You can't follow this user!");
+      User friendObj = Database.searchUser(username);
+      ArrayList<String> blockedNames = friendObj.getBlockedUsers();
+      for (String blockedName: blockedNames) {
+          if (blockedName.equals(this.username)) {
+              System.out.println("You can't follow this user!");
+              return;
+          }
       }
+      this.friends.add(username);
     }
     
 

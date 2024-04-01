@@ -6,14 +6,8 @@ import java.util.ArrayList;
 
 public class Database {
 
-    private ArrayList<User> users = new ArrayList<User>();
-    private String search;
-    private String dataBaseIn;
-
-    public Database(ArrayList<User> users, String dataBaseIn) {
-        this.users = users;
-        this.dataBaseIn = dataBaseIn;
-    }
+    private static ArrayList<User> users = new ArrayList<User>();
+    private static String dataBaseIn;
 
     public void addUser(User user) throws userValidationException, userNotFoundException {
         String message1 = "The username you entered is not valid.";
@@ -41,7 +35,7 @@ public class Database {
         return false;
     }
 
-    public User searchUser(String username) {
+    public static User searchUser(String username) {
         for (int i = 0; i < users.size(); i++) {
             if (users.get(i).getUsername().equals(username)) {
                 return users.get(i);
