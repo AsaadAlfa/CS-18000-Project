@@ -57,33 +57,33 @@ public class User implements UserInterface {
         this.canMakePost = canMakePost;
     }
 
-
-
-
     // other methods
-    public void makePost(String post) {
+    public Post makePost(String post) {
         if (canMakePost) {
-            posts.add(new Post(post));
+            Post newPost = new Post(post);
+            posts.add(newPost);
+            return newPost;
+
         } else {
             System.out.println("You don't have permission to make posts.");
         }
+        return null;
     }
 
     public void deletePost(Post post) {
         posts.remove(post);
     }
 
-    public void commentOnPost(Post post, Comment comment) {
+    public void commentOnPost(Post post, String message) {
         if (canMakePost) {
-            if (visiblePosts.contains(post)) {
-                post.addComment(comment);
-            }
+            Comment newComment = new Comment(this.username, message);
+            post.addComment(newComment);
         }
     }
 
 
     public void hidePost(Post post) {
-        hiddenPosts.add(post);
+        post.addHiddenUser(this.username);
     }
 
     public void blockUser(String username) {
@@ -137,6 +137,14 @@ public class User implements UserInterface {
         index = string.indexOf("</Password>");
         this.password = string.substring(10, index);
         string = string.substring(index + 11); // trims ...</Password>;
+
+        index = string.indexOf("</Friends>");
+        this.friends = Persistence.splitAtCommas(string.substring(9, index));
+        string = string.substring(index + 10); // trims ...</Friends>;
+
+        index = string.indexOf("</Blocked>");
+        this.blockedUsers = Persistence.splitAtCommas(string.substring(9, index));
+        string = string.substring(index + 10); // trims ...</Blocked>;
         String postsString = string; // this string is <Posts>...</Posts>;
         this.posts = Persistence.splitPosts(postsString);
     }

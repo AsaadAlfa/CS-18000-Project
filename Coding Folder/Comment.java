@@ -10,6 +10,14 @@ public class Comment implements CommentsInterface {
     This is used for data persistence. This allows a long string formatted <Comment>...</Comment>
     from the database to be converted into a Comment object.
     */
+
+    public Comment(String username, String message) {
+        this.poster = username;
+        this.text = message;
+        this.upvoters = new ArrayList<String>();
+        this.downvoters = new ArrayList<String>();
+    }
+
     public Comment(String string) {
         string = string.substring(9, string.length() - 10); // trims <Comment> and </Comment>
         int index = string.indexOf("</Poster>");

@@ -92,6 +92,7 @@ public class Persistence {
     from the database to be converted into an ArrayList of posts.
      */
     public static ArrayList<Post> splitPosts(String string) {
+        //System.out.printf("Posts: %s\n", string);
         string = string.substring(7, string.length() - 8); // trims <Posts> and </Posts>
         ArrayList<Post> posts = new ArrayList<>();
         String postString;
@@ -99,12 +100,13 @@ public class Persistence {
 
         while(string.contains("</Post>")) {
             int index = string.indexOf("</Post>");
+            //System.out.printf("Post: %s\n", string);
 
-            postString = string.substring(0, index + 10);
+            postString = string.substring(0, index + 6);
             post = new Post(postString, true);
             posts.add(post);
 
-            string = string.substring(index + 10);
+            string = string.substring(index + 7);
 
         }
 

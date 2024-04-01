@@ -4,10 +4,17 @@ public class JeremyTest {
         User dunsmore = Database.createUser("Prof_DUNSMORE", "IUSUCKS");
         jeremy.addFriend("Prof_DUNSMORE");
         jeremy.addFriend("Dithi");
-        dunsmore.makePost("I love CS180!!!");
+        Post newPost = dunsmore.makePost("I love CS180!!!");
+        jeremy.commentOnPost(newPost,"I do too, Prof D.");
 
         //Comment myComment = new Comment("Me too, Prof Dunsmore!");
 
-        System.out.println(jeremy);
+        System.out.println(dunsmore);
+        try {
+            Database.writeFile("output.txt");
+            Database.readFile("output.txt");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

@@ -5,6 +5,7 @@ public class Post implements PostInterface {
   private ArrayList<Comment> comments;
   private ArrayList<String> upvoters;
   private ArrayList<String> downvoters;
+  private ArrayList<String> hiddenUsers;
 
   /*
   This is how a new post is created.
@@ -14,6 +15,7 @@ public class Post implements PostInterface {
     this.comments = new ArrayList<>();
     this.upvoters = new ArrayList<>();
     this.downvoters = new ArrayList<>();
+    this.hiddenUsers = new ArrayList<>();
   }
 
   /*
@@ -21,6 +23,11 @@ public class Post implements PostInterface {
   from the database to be converted into a Post object.
    */
   public Post(String string, boolean persistence) {
+    this.comments = new ArrayList<>();
+    this.upvoters = new ArrayList<>();
+    this.downvoters = new ArrayList<>();
+    this.hiddenUsers = new ArrayList<>();
+
     string = string.substring(6, string.length() - 7); // trims <Post> and </Post>
     int index = string.indexOf("</Text>");
     this.text = string.substring(6, index);
@@ -32,6 +39,7 @@ public class Post implements PostInterface {
     // all that's left is <Comments>...</Comments>
     String commentsString = string;
     this.comments = Persistence.splitComments(commentsString);
+
   }
 
 
@@ -65,6 +73,11 @@ public class Post implements PostInterface {
     }
   }
 
+  public void addHiddenUser(String username) {
+    hiddenUsers.add(username);
+
+  }
+
   public String toString() {
     String outputString = "<Post>";
 
@@ -79,10 +92,6 @@ public class Post implements PostInterface {
       outputString += ",";
     }
 
-    // remove trailing comma. username1,username2, -> username1,username2
-    if (outputString.charAt(outputString.length() - 1) == ',') {
-      outputString = outputString.substring(0, outputString.length() - 1);
-    }
     outputString += "</Upvoters>";
 
     outputString += "<Downvoters>";
@@ -92,11 +101,24 @@ public class Post implements PostInterface {
       outputString += ",";
     }
 
-    // remove trailing comma. username1,username2, -> username1,username2
-    if (outputString.charAt(outputString.length() - 1) == ',') {
-      outputString = outputString.substring(0, outputString.length() - 1);
-    }
     outputString += "</Downvoters>";
+
+    outputString += "<Hidden>";
+    for (String hider: this.hiddenUsers) {
+      outputString += hider;
+      outputString += ",";
+    }
+
+    outputString += "</Hidden>";
+
+
+    outputString += "<Comments>";
+    for (Comment comment: this.comments) {
+      outputString += comment.toString();
+    }
+
+    outputString += "</Comments>";
+
 
     outputString += "</Post>";
 
