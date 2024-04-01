@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Post implements Postable {
+public class Post implements PostInterface {
   private String text; // this is the actual text-content of the post.
   private ArrayList<Comment> comments;
   private ArrayList<String> upvoters;
