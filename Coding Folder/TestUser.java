@@ -67,7 +67,7 @@ public class TestUser{
     @Test(timeout = 1000)
     public void TestGetFriends() {
 
-        String friend = "my friend test;
+        String friend = "my friend test";
 
 
         String userName = "amrita";
