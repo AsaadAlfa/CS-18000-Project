@@ -28,30 +28,6 @@ public class Comment implements CommentsInterface {
         string = string.substring(index + 13); // trims ...</Downvoters>;
         // string should be empty.
     }
-    /*
-    This is used for data persistence. This allows a long string formatted <Comments>...</Comments>
-    from the database to be converted into an ArrayList of comments.
-     */
-    public static ArrayList<Comment> splitComments(String string) {
-        string = string.substring(10, string.length() - 11); // trims <Comments> and </Comments>
-        ArrayList<Comment> comments = new ArrayList<>();
-        String commentString;
-        Comment comment;
-
-        while(string.indexOf("</Post>") != -1) {
-            int index = string.indexOf("</Post>");
-
-            commentString = string.substring(0, index + 10);
-            comment = new Comment(commentString);
-            comments.add(comment);
-
-            string = string.substring(index + 10);
-
-        }
-
-        return comments;
-    }
-
     public void upvote(String username) {
         if (!upvoters.contains(username)) {
             upvoters.add(username);

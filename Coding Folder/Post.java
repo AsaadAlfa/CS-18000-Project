@@ -31,45 +31,29 @@ public class Post implements PostInterface {
     string = string.substring(index + 11); // trims ...</Upvoters>;
     // all that's left is <Comments>...</Comments>
     String commentsString = string;
-    this.comments = Comment.splitComments(commentsString);
+    this.comments = Persistence.splitComments(commentsString);
   }
 
-  /*
-  This is used for data persistence. This allows a long string formatted <Posts>...</Posts>
-  from the database to be converted into an ArrayList of posts.
-   */
-  public static ArrayList<Post> splitPosts(String string) {
-    string = string.substring(7, string.length() - 8); // trims <Posts> and </Posts>
-    ArrayList<Post> posts = new ArrayList<>();
-    String postString;
-    Post post;
-
-    while(string.contains("</Post>")) {
-      int index = string.indexOf("</Post>");
-
-      postString = string.substring(0, index + 10);
-      post = new Post(postString, true);
-      posts.add(post);
-
-      string = string.substring(index + 10);
-
-    }
-
-    return posts;
-  }
 
   public void addComment(Comment comment) {
     comments.add(comment);
   }
 
-  public int getUpvotes() {
+  public int getUpVotesPost() {
     return upvoters.size();
   }
 
-  public int getDownvotes() {
+  public int getDownVotesPost() {
     return downvoters.size();
   }
 
+
+  public ArrayList<String> getPostUpVoters() {
+    return this.upvoters;
+  }; // return ararylist of usernames
+
+  public ArrayList<String> getPostDownVoters() {
+    return this.downvoters;};
   public void upvote(String username) {
     if (!upvoters.contains(username)) {
       upvoters.add(username);

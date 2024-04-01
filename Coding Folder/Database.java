@@ -6,23 +6,30 @@ import java.util.ArrayList;
 
 public class Database {
 
-    private static ArrayList<User> users = new ArrayList<User>();
+    private static ArrayList<User> users = new ArrayList<>();
     private static String dataBaseIn;
 
-    public void addUser(User user) throws userValidationException, userNotFoundException {
-        String message1 = "The username you entered is not valid.";
-        String message2 = "The username you entered is not exist.";
-        if (userNameValidation(user.getUsername())) {
-            for (int i = 0; i < users.size(); i++) {
-                if (users.get(i).getUsername().equals(user.getUsername())) {
-                    users.add(user);
-                } else {
-                    throw new userNotFoundException(message2);
-                }
-            }
-        } else {
-            throw new userValidationException(message1);
+    public static void addUser(User user) throws userValidationException, userNotFoundException {
+    }
+
+    public static User createUser(String username, String password) {
+        String errorMessage1 = "Your username cannot contain '<', '>', or ','.";
+        String errorMessage2 = "Your username is already exists.";
+        String errorMessage3 = "Your password  cannot contain '<', '>', or ','.";
+
+        if (username.contains("<") || username.contains(">") || username.contains(",")) {
+            System.out.println(errorMessage1);
+            return null;
+        } else if (password.contains("<") || password.contains(">") || password.contains(",")) {
+            System.out.println(errorMessage3);
+            return null;
+        } else if (searchUser(username) != null) {
+            System.out.println(errorMessage2);
+            return null;
         }
+        User newUser = new User(username, password);
+        users.add(newUser);
+        return newUser;
     }
 
     public boolean removeUser(User user) {
@@ -36,15 +43,19 @@ public class Database {
     }
 
     public static User searchUser(String username) {
-        for (int i = 0; i < users.size(); i++) {
-            if (users.get(i).getUsername().equals(username)) {
-                return users.get(i);
+        System.out.println("running");
+        if (users == null) {
+            return null;
+        }
+        for (User user: users) {
+            if (user.getUsername().equals(username)) {
+                return user;
             }
         }
         return null;
     }
 
-    public boolean userNameValidation(String username) {
+    public static boolean userNameValidation(String username) {
         String errorMessage1 = "Your username cannot contain '<', '>', or ','.";
         String errorMessage2 = "Your username is already exists.";
 
