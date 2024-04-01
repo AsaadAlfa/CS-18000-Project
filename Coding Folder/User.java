@@ -4,8 +4,8 @@ public class User implements UserInterface {
 
     private String username;
     private String password;
-    private ArrayList<Post> posts; // this is user's posts.
-    private ArrayList<String> friends; // these are usernames of people that I have followed...
+    private final ArrayList<Post> posts; // this is user's posts.
+    private final ArrayList<String> friends; // these are usernames of people that I have followed...
     // ...They are the only people whose posts I see.
     private boolean canMakePost; // a user is able to post unless admin needs to take the permission away
     private ArrayList<Post> hiddenPosts;
@@ -15,13 +15,14 @@ public class User implements UserInterface {
     /*
     This is used to create a new user. Requires username and password, and initially has no posts or friends.
      */
-    public User(String username, String password){
+    public User(String username, String password) {
         this.username = username;
         this.password = password;
         this.posts = new ArrayList<Post>();
         this.friends = new ArrayList<String>();
         this.canMakePost = true;
     }
+
     // getters and setters
     public String getUsername() {
         return username;
@@ -43,6 +44,10 @@ public class User implements UserInterface {
     @Override
     public ArrayList<String> getFriends() {
         return friends;
+    }
+
+    public ArrayList<String> getBlockedUsers() {
+        return blockedUsers;
     }
 
     public void setPassword(String password) {
@@ -74,13 +79,30 @@ public class User implements UserInterface {
         posts.remove(post);
     }
 
-    public void commentOnPost(Post post, String message) {
+    public Comment commentOnPost(Post post, String message) {
         if (canMakePost) {
             Comment newComment = new Comment(this.username, message);
             post.addComment(newComment);
+            return newComment;
         }
+        return null;
     }
 
+    public void upvote(Post post) {
+        post.upvote(this.username);
+    }
+
+    public void upvote(Comment comment) {
+        comment.upvote(this.username);
+    }
+
+    public void downvote(Post post) {
+        post.downvote(this.username);
+    }
+
+    public void downvote(Comment comment) {
+        comment.downvote(this.username);
+    }
 
     public void hidePost(Post post) {
         post.addHiddenUser(this.username);
@@ -89,10 +111,6 @@ public class User implements UserInterface {
     public void blockUser(String username) {
         blockedUsers.add(username);
     }
-
-    public ArrayList<String> getBlockedUsers() {
-        return blockedUsers;
-    };
 
     public void addFriend(String username) {
         User friendObj = Database.searchUser(username);
@@ -103,7 +121,7 @@ public class User implements UserInterface {
                 return;
 
             }
-            for (String blockedName: blockedNames) {
+            for (String blockedName : blockedNames) {
                 if (blockedName.equals(this.username)) {
                     System.out.println("You can't follow this user!");
                     return;
@@ -113,21 +131,20 @@ public class User implements UserInterface {
         } catch (Exception e) {
             //e.printStackTrace();
             System.out.println("This user does not exist!");
-            return;
         }
     }
 
 
     public void removeFriend(String username) {
-        if (friends.contains(username)) {
-            friends.remove(username);
-        }
+        friends.remove(username);
     }
+
     /*
     This is used for data persistence. This allows a long string
     from the database to be converted into a User object.
      */
     public User(String string) {
+        this.canMakePost = true;
         string = string.substring(6, string.length() - 7); // trims <User> and </User>
 
         int index = string.indexOf("</Username>");
@@ -178,7 +195,7 @@ public class User implements UserInterface {
         outputString += "</Blocked>";
 
         outputString += "<Posts>";
-        for (Post post: this.posts) {
+        for (Post post : this.posts) {
             outputString += post.toString();
         }
         outputString += "</Posts>";
