@@ -15,7 +15,7 @@ public class TestPost{
 
 
         // creating a new object
-        TestComment postInterfaceTesting = new TestComment(comment);
+        Comment postInterfaceTesting = new Comment(comment);
 
         // Set the input
         // Separate each input with a newline (\n).
@@ -36,7 +36,7 @@ public class TestPost{
         comment = comment + "</Downvoters> TestUser6, TestUser7, TestUser8, TestUser9, TestUser10";
 
         // creating a new object
-        TestComment postInterfaceTesting = new TestComment(comment);
+        Comment postInterfaceTesting = new Comment(comment);
 
         // Set the input
         // Separate each input with a newline (\n).
@@ -58,7 +58,7 @@ public class TestPost{
         comment = comment + "</Upvoters> TestUser6, TestUser7, TestUser8, TestUser9, TestUser10";
 
         // creating a new object
-        TestComment postInterfaceTesting = new TestComment(comment);
+        Comment postInterfaceTesting = new Comment(comment);
 
         // Set the input
         // Separate each input with a newline (\n).
@@ -81,7 +81,7 @@ public class TestPost{
         comment = comment + "</Downvoters> TestUser6, TestUser7, TestUser8, TestUser9, TestUser10";
 
         // creating a new object
-        TestComment postInterfaceTesting = new TestComment(comment);
+        Comment postInterfaceTesting = new Comment(comment);
 
         // Set the input
         // Separate each input with a newline (\n).

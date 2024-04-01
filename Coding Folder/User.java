@@ -103,8 +103,8 @@ public class User implements UserInterface {
     public void addFriend(String username) {
       user friendObj = database.search(username);
       ArrayList<blocked> = friendObj.getBlockedUsers();
-      if (blocked.contains(friendObj) {
-        System.out.println("You can't follow this user!")
+      if (blocked.contains(friendObj)) {
+        System.out.println("You can't follow this user!");
       }
     }
     
