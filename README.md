@@ -27,7 +27,7 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
 ### 4. upvote Exception
        - The purpose of this class is to make sure that each user of this platform can only upvote once for each post. If a user clicks the upvote button multiple times for one person, this class will prevent the upvote count from increasing for that user. To make sure it runs...
 
-### 5. userValidationException
+### 5. Exceptions
        - The purpose of this class is to make sure that username input/created by each user is valid, if it is not an error will be thrown. To make sure it runs...
 
 ### 6. User class

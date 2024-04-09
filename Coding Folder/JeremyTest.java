@@ -1,5 +1,5 @@
 public class JeremyTest {
-    public static void main(String[] args) throws userValidationException {
+    public static void main(String[] args){
         Database database = new Database();
         try {
             User jeremy = database.createUser("jgilhart", "12345678");
