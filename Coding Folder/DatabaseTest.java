@@ -6,10 +6,11 @@ public class DatabaseTest {
     @Test
     public void create_user_test_1() {
         // this attempts to create a user that already exists, and catch the error.
+        Database database = new Database();
         try {
-            User jeremy = Database.createUser("jgilhart", "12345678");
-            User dunsmore = Database.createUser("Prof_DUNSMORE", "IUSUCKS");
-            User jeremy2 = Database.createUser("jgilhart", "myPassword");
+            User jeremy = database.createUser("jgilhart", "12345678");
+            User dunsmore = database.createUser("Prof_DUNSMORE", "IUSUCKS");
+            User jeremy2 = database.createUser("jgilhart", "myPassword");
             fail("Expected an UsernameAlreadyExistsException");
         } catch (UsernameAlreadyExistsException e) {
             assertEquals("An account with the username \"jgilhart\" already exists.", e.getMessage());
@@ -20,10 +21,10 @@ public class DatabaseTest {
     @Test
     public void create_user_test_2() {
         // this attempts to create two new users, and should do so successfully.
+        Database database = new Database();
         try {
-            User newUser1 = Database.createUser("newUser1", "12345678");
-            User newUser2 = Database.createUser("newUser2", "IUSUCKS");
-            System.out.println(newUser1);
+            User newUser1 = database.createUser("newUser1", "12345678");
+            User newUser2 = database.createUser("newUser2", "IUSUCKS");
             assertEquals("<User><Username>newUser1</Username><Password>12345678</Password><Friends></Friends><Blocked></Blocked><Posts></Posts></User>", newUser1.toString());
             assertEquals("<User><Username>newUser2</Username><Password>IUSUCKS</Password><Friends></Friends><Blocked></Blocked><Posts></Posts></User>", newUser2.toString());
         } catch (UsernameAlreadyExistsException e) {
@@ -36,8 +37,9 @@ public class DatabaseTest {
     @Test
     public void create_user_test_3() {
         // this attempts to create a user with an invalid username, and throws an error.
+        Database database = new Database();
         try {
-            User myInvalidUsername = Database.createUser("<>myUsername<>", "12345678");
+            User myInvalidUsername = database.createUser("<>myUsername<>", "12345678");
             fail("Expected an InvalidCharactersException message for invalid username!");
         } catch (InvalidCharactersException e) {
             assertEquals("Your username cannot contain '<', '>', or ','.", e.getMessage());
@@ -49,8 +51,9 @@ public class DatabaseTest {
     @Test
     public void create_user_test_4() {
         // this attempts to create a user with an invalid password, and throws an error.
+        Database database = new Database();
         try {
-            User myInvalidPassword = Database.createUser("myUsername", ",,,,");
+            User myInvalidPassword = database.createUser("myUsername", ",,,,");
             fail("Expected an InvalidCharactersException message for invalid username!");
         } catch (InvalidCharactersException e) {
             assertEquals("Your password cannot contain '<', '>', or ','.", e.getMessage());
@@ -61,10 +64,11 @@ public class DatabaseTest {
     @Test
     public void login_test_1() {
         // this attempts to create two new users, and should do so successfully.
+        Database database = new Database();
         try {
-            User newUser6 = Database.createUser("newUser6", "12345678");
+            User newUser6 = database.createUser("newUser6", "12345678");
             newUser6 = null;
-            newUser6 = Database.login("newUser6", "12345678");
+            newUser6 = database.login("newUser6", "12345678");
             assertEquals("<User><Username>newUser6</Username><Password>12345678</Password><Friends></Friends><Blocked></Blocked><Posts></Posts></User>", newUser6.toString());
         } catch (Exception e) {
             fail("Unexpected exception.");
@@ -73,10 +77,11 @@ public class DatabaseTest {
     @Test
     public void login_test_2() {
         // this attempts to login to an account that does not exist, and throws an error.
+        Database database = new Database();
         try {
-            User newUser7 = Database.createUser("newUser7", "12345678");
+            User newUser7 = database.createUser("newUser7", "12345678");
             newUser7 = null;
-            User newUser8 = Database.login("newUser8", "IUsucks");
+            User newUser8 = database.login("newUser8", "IUsucks");
             fail("Expected a LoginFailedException for incorrect username.");
         } catch (Exception e) {
             assertEquals("An account with the username \"newUser8\" does not exist!",e.getMessage());
@@ -85,13 +90,62 @@ public class DatabaseTest {
     @Test
     public void login_test_3() {
         // this attempts to login to an account with the wrong password, and throws an error.
+        Database database = new Database();
         try {
-            User newUser9 = Database.createUser("newUser9", "12345678");
+            User newUser9 = database.createUser("newUser9", "12345678");
             newUser9 = null;
-            newUser9 = Database.login("newUser9", "password");
+            newUser9 = database.login("newUser9", "password");
             fail("Expected a LoginFailedException for incorrect password.");
         } catch (Exception e) {
             assertEquals("Incorrect password!",e.getMessage());
+        }
+    }
+    @Test
+    public void search_test_1() {
+        // searches for an existing user and returns that user's profile.
+        Database database = new Database();
+        try {
+            User jeremy = database.createUser("jgilhart", "12345678");
+            assertEquals(jeremy, database.searchUser("jgilhart"));
+        } catch (Exception e) {
+            e.printStackTrace();
+            fail("Unexpected exception thrown!");
+        }
+    }
+    @Test
+    public void search_test_2() {
+        // searches for a does-not-exist user and returns null.
+        Database database = new Database();
+        try {
+            User jeremy = database.createUser("jgilhart", "12345678");
+            assertEquals(null, database.searchUser("professor_dunsmore"));
+        } catch (Exception e) {
+            e.printStackTrace();
+            fail("Unexpected exception thrown!");
+        }
+    }
+    @Test
+    public void read_write_test_1() {
+        // writes and reads from the database.
+        Database database = new Database();
+        try {
+            User jeremy = database.createUser("jgilhart", "12345678");
+            User dunsmore = database.createUser("Prof_DUNSMORE", "IUSUCKS");
+
+            //Comment myComment = new Comment("Me too, Prof Dunsmore!");
+            jeremy.addFriend("Prof_DUNSMORE");
+            Post newPost = dunsmore.makePost("I love CS180!!!");
+            jeremy.upvote(newPost);
+            Comment jeremyComment = jeremy.commentOnPost(newPost,"I do too, Prof D.");
+            dunsmore.upvote(jeremyComment);
+            database.writeFile("test_output.txt");
+            database.readFile("test_output.txt");
+            User jeremy_new_session = database.login("jgilhart", "12345678");
+            User dunsmore_new_session = database.login("Prof_DUNSMORE", "IUSUCKS");
+            assertEquals(jeremy, jeremy_new_session);
+            assertEquals(dunsmore, dunsmore_new_session);
+        } catch (Exception e) {
+            fail(e.getMessage());
         }
     }
 }

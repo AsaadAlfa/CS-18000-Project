@@ -65,10 +65,6 @@ public class Comment implements CommentsInterface {
             outputString += ",";
         }
 
-        // remove trailing comma. username1,username2, -> username1,username2
-        if (outputString.charAt(outputString.length() - 1) == ',') {
-            outputString = outputString.substring(0, outputString.length() - 1);
-        }
         outputString += "</Upvoters>";
 
         outputString += "<Downvoters>";
@@ -78,10 +74,6 @@ public class Comment implements CommentsInterface {
             outputString += ",";
         }
 
-        // remove trailing comma. username1,username2, -> username1,username2
-        if (outputString.charAt(outputString.length() - 1) == ',') {
-            outputString = outputString.substring(0, outputString.length() - 1);
-        }
         outputString += "</Downvoters>";
 
         outputString += "</Comment>";
@@ -91,13 +83,20 @@ public class Comment implements CommentsInterface {
 
 
     @Override
-    public int getUpVotesComment() {
+    public int getUpvotes() {
         return upvoters.size();
     }
 
     @Override
-    public int getDownVotesComment() {
+    public int getDownvotes() {
         return downvoters.size();
     }
-
+    @Override
+    public ArrayList<String> getUpvoters() {
+        return upvoters;
+    }
+    @Override
+    public ArrayList<String> getDownvoters() {
+        return downvoters;
+    }
 }

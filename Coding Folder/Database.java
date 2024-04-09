@@ -1,12 +1,17 @@
+import javax.xml.crypto.Data;
 import java.io.*;
 import java.util.ArrayList;
 
 public class Database {
 
-    private static ArrayList<User> users = new ArrayList<>();
-    private static String dataBaseIn;
+    private ArrayList<User> users;
 
-    public static User createUser(String username, String password) throws UsernameAlreadyExistsException, InvalidCharactersException {
+    public Database() {
+        this.users = new ArrayList<>();
+
+    }
+
+    public User createUser(String username, String password) throws UsernameAlreadyExistsException, InvalidCharactersException {
         String errorMessage1 = "Your username cannot contain '<', '>', or ','.";
         String errorMessage2 = String.format("An account with the username \"%s\" already exists.", username);
         String errorMessage3 = "Your password cannot contain '<', '>', or ','.";
@@ -18,7 +23,7 @@ public class Database {
         } else if (searchUser(username) != null) {
             throw new UsernameAlreadyExistsException(errorMessage2);
         }
-        User newUser = new User(username, password);
+        User newUser = new User(username, password, this);
         users.add(newUser);
         return newUser;
     }
@@ -34,7 +39,7 @@ public class Database {
         return false;
     }
 
-    public static User searchUser(String username) {
+    public User searchUser(String username) {
         if (users == null) {
             return null;
         }
@@ -47,7 +52,7 @@ public class Database {
     }
 
 
-    public static User login(String username, String password) throws LoginFailedException {
+    public User login(String username, String password) throws LoginFailedException {
         for (User user: users) {
             if (user.getUsername().equals(username)) {
                 if (user.getPassword().equals(password)) {
@@ -59,7 +64,7 @@ public class Database {
         throw new LoginFailedException(String.format("An account with the username \"%s\" does not exist!",username));
     }
 
-    public static void writeFile(String fileName ) throws FileNotFoundException {
+    public void writeFile(String fileName ) throws FileNotFoundException {
         FileOutputStream fos = new FileOutputStream(fileName, false);
         PrintWriter pw = new PrintWriter(fos);
         for (User user: users) {
@@ -68,7 +73,7 @@ public class Database {
         pw.close();
     }
 
-    public static void readFile(String fileName) throws FileNotFoundException {
+    public void readFile(String fileName) throws FileNotFoundException {
         FileReader fr = new FileReader(fileName);
         BufferedReader bfr = new BufferedReader(fr);
         try {

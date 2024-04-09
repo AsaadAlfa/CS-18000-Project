@@ -7,29 +7,26 @@ public class User implements UserInterface {
     private final ArrayList<Post> posts; // this is user's posts.
     private final ArrayList<String> friends; // these are usernames of people that I have followed...
     // ...They are the only people whose posts I see.
-    private boolean canMakePost; // a user is able to post unless admin needs to take the permission away
     private ArrayList<Post> hiddenPosts;
     private ArrayList<String> blockedUsers; // usernames of users that I have blocked from friending me.
     private ArrayList<Post> visiblePosts; // the posts a user can see (posts made by their friends minus hidden posts)
 
+    private Database database;
     /*
     This is used to create a new user. Requires username and password, and initially has no posts or friends.
      */
-    public User(String username, String password) {
+    public User(String username, String password, Database database) {
         this.username = username;
         this.password = password;
         this.posts = new ArrayList<Post>();
         this.friends = new ArrayList<String>();
-        this.canMakePost = true;
+        this.blockedUsers = new ArrayList<String>();
+        this.database = database;
     }
 
     // getters and setters
     public String getUsername() {
         return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
     }
 
     public String getPassword() {
@@ -50,29 +47,11 @@ public class User implements UserInterface {
         return blockedUsers;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public boolean isCanMakePost() {
-        return canMakePost;
-    }
-
-    public void setCanMakePost(boolean canMakePost) {
-        this.canMakePost = canMakePost;
-    }
-
     // other methods
     public Post makePost(String post) {
-        if (canMakePost) {
-            Post newPost = new Post(post);
-            posts.add(newPost);
-            return newPost;
-
-        } else {
-            System.out.println("You don't have permission to make posts.");
-        }
-        return null;
+        Post newPost = new Post(post);
+        posts.add(newPost);
+        return newPost;
     }
 
     public void deletePost(Post post) {
@@ -80,12 +59,9 @@ public class User implements UserInterface {
     }
 
     public Comment commentOnPost(Post post, String message) {
-        if (canMakePost) {
-            Comment newComment = new Comment(this.username, message);
-            post.addComment(newComment);
-            return newComment;
-        }
-        return null;
+        Comment newComment = new Comment(this.username, message);
+        post.addComment(newComment);
+        return newComment;
     }
 
     public void upvote(Post post) {
@@ -108,31 +84,32 @@ public class User implements UserInterface {
         post.addHiddenUser(this.username);
     }
 
-    public void blockUser(String username) {
-        blockedUsers.add(username);
-    }
-
-    public void addFriend(String username) {
-        User friendObj = Database.searchUser(username);
-        try {
-            ArrayList<String> blockedNames = friendObj.getBlockedUsers();
-            if (blockedNames == null) {
-                this.friends.add(username);
-                return;
-
-            }
-            for (String blockedName : blockedNames) {
-                if (blockedName.equals(this.username)) {
-                    System.out.println("You can't follow this user!");
-                    return;
-                }
-            }
-            this.friends.add(username);
-        } catch (Exception e) {
-            //e.printStackTrace();
-            System.out.println("This user does not exist!");
+    public void blockUser(String username) throws UserNotFoundException {
+        User blockedUser = database.searchUser(username);
+        if (blockedUser == null) {
+            throw new UserNotFoundException("This user does not exist!");
         }
+        this.blockedUsers.add(username);
     }
+
+    public void addFriend(String username) throws UserNotFoundException, BlockedFriendException {
+        User friendObj = database.searchUser(username);
+        if (friendObj == null) {
+            throw new UserNotFoundException("This user does not exist!");
+        }
+        ArrayList<String> blockedNames = friendObj.getBlockedUsers();
+        if (blockedNames == null) {
+            this.friends.add(username);
+            return;
+
+        }
+        for (String blockedName : blockedNames) {
+            if (blockedName.equals(this.username)) {
+                throw new BlockedFriendException(String.format("You cannot befriend \"%s\", as they have blocked you!", username));
+            }
+        }
+        this.friends.add(username);
+}
 
 
     public void removeFriend(String username) {
@@ -144,7 +121,6 @@ public class User implements UserInterface {
     from the database to be converted into a User object.
      */
     public User(String string) {
-        this.canMakePost = true;
         string = string.substring(6, string.length() - 7); // trims <User> and </User>
 
         int index = string.indexOf("</Username>");

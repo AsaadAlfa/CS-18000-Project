@@ -46,16 +46,16 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
 ### 8. Comment class
        - This class implements CommentsInterface. It stores a poster adn text (String), comment, upvotes, and downvotes as (ArrayList). The purpose of this class to ensure a user can create comment and utilize the different features of commenting (upvoting and downvoting a comment). To make sure it runs...
 ### 9. UserInterface class
-       - This class is the interface of the user and stores the functions implemented in the user class. To ensure this runs I created a testcase and created a main method under TestUserInterfaceRunner.java.
+       - This class is the interface of the user and stores the functions implemented in the user class. 
 ### 10. PostInterface class
        - This class is the interface of the Post and stores the functions implemented in the post class. To ensure this runs I created a testcase and created a main method under TestPostInterfaceRunner.java.
 ### 11. CommentInterface class
-       -  This class is the interface of the Comment and stores the functions implemented in the Comment class. To ensure this runs I created a testcase and created a main method under TestCommentInterfaceRunner.java.
-### 12. TestUser Class
+       -  This class is the interface of the Comment and stores the functions implemented in the Comment class.
+### 12. UserTest Class
        - The purpose of this class is to test the user interface.
-### 13. TestPost Class
+### 13. PostTest Class
        -  The purpose of this class is to test the post interface.
-### 14. TestComment Class
+### 14. CommentTest Class
        -  The purpose of this class is to test the Comment interface.
        
        

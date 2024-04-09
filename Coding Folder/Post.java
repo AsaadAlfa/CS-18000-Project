@@ -47,21 +47,28 @@ public class Post implements PostInterface {
     comments.add(comment);
   }
 
-  public int getUpVotesPost() {
+  public int getUpvotes() {
     return upvoters.size();
   }
 
-  public int getDownVotesPost() {
+  public int getDownvotes() {
     return downvoters.size();
   }
 
-
-  public ArrayList<String> getPostUpVoters() {
+  public ArrayList<String> getUpvoters() {
     return this.upvoters;
   }; // return ararylist of usernames
 
-  public ArrayList<String> getPostDownVoters() {
-    return this.downvoters;};
+  public ArrayList<String> getDownvoters() {
+    return this.downvoters;
+  };
+  public ArrayList<Comment> getComments() {
+    return this.comments;
+  }
+  public ArrayList<String> getHiddenUsers() {
+    return this.hiddenUsers;
+  }
+
   public void upvote(String username) {
     if (!upvoters.contains(username)) {
       upvoters.add(username);
