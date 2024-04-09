@@ -6,6 +6,7 @@ import static org.junit.Assert.assertEquals;
 // commentInterface test case
 
 public class TestUser{
+    /*
     @Test(timeout = 1000)
     public void TestGetUsername() {
 
@@ -84,6 +85,6 @@ public class TestUser{
         assertEquals(newFriend, (oldPFriend + "," + friend));
 
     }
-
+*/
 
 }

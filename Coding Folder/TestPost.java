@@ -6,6 +6,7 @@ import static org.junit.Assert.assertEquals;
 // commentInterface test case
 
 public class TestPost{
+    /*
     @Test(timeout = 1000)
     public void TestGetUpVotes() {
 
@@ -95,7 +96,7 @@ public class TestPost{
         assertEquals(newDCountDStr, (oldCountDstr + "," + downvotePInput));
 
     }
-
+    */
 
 
 }

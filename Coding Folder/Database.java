@@ -6,20 +6,17 @@ public class Database {
     private static ArrayList<User> users = new ArrayList<>();
     private static String dataBaseIn;
 
-    public static User createUser(String username, String password) {
+    public static User createUser(String username, String password) throws UsernameAlreadyExistsException, InvalidCharactersException {
         String errorMessage1 = "Your username cannot contain '<', '>', or ','.";
-        String errorMessage2 = "Your username is already exists.";
-        String errorMessage3 = "Your password  cannot contain '<', '>', or ','.";
+        String errorMessage2 = String.format("An account with the username \"%s\" already exists.", username);
+        String errorMessage3 = "Your password cannot contain '<', '>', or ','.";
 
         if (username.contains("<") || username.contains(">") || username.contains(",")) {
-            System.out.println(errorMessage1);
-            return null;
+            throw new InvalidCharactersException(errorMessage1);
         } else if (password.contains("<") || password.contains(">") || password.contains(",")) {
-            System.out.println(errorMessage3);
-            return null;
+            throw new InvalidCharactersException(errorMessage3);
         } else if (searchUser(username) != null) {
-            System.out.println(errorMessage2);
-            return null;
+            throw new UsernameAlreadyExistsException(errorMessage2);
         }
         User newUser = new User(username, password);
         users.add(newUser);
@@ -50,18 +47,16 @@ public class Database {
     }
 
 
-    public static User login(String username, String password) {
+    public static User login(String username, String password) throws LoginFailedException {
         for (User user: users) {
             if (user.getUsername().equals(username)) {
                 if (user.getPassword().equals(password)) {
                     return user;
                 }
-                System.out.println("Your password is incorrect!");
-                return null;
+                throw new LoginFailedException("Incorrect password!");
             }
         }
-        System.out.println("An account with that username does not exist!");
-        return null;
+        throw new LoginFailedException(String.format("An account with the username \"%s\" does not exist!",username));
     }
 
     public static void writeFile(String fileName ) throws FileNotFoundException {

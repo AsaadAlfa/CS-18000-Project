@@ -16,7 +16,8 @@ Jeremy - reading file and converting everything back toString (reading methods)
    it runs a main method was created....
    
    
-2) Database class: 
+2) Database class:
+   
 4) login class
 5) downvote Exception
 6) upvote Exception
