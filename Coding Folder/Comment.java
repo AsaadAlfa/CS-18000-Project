@@ -1,10 +1,10 @@
 import java.util.ArrayList;
 
 public class Comment implements CommentsInterface {
-    private String poster; // this is the person who posted the comment.
-    private String text; // this is the actual text-content of the post.
-    private ArrayList<String> upvoters;
-    private ArrayList<String> downvoters;
+    private final String poster; // this is the person who posted the comment.
+    private final String text; // this is the actual text-content of the post.
+    private final ArrayList<String> upvoters;
+    private final ArrayList<String> downvoters;
 
     /*
     This is used for data persistence. This allows a long string formatted <Comment>...</Comment>
@@ -18,11 +18,11 @@ public class Comment implements CommentsInterface {
 
         this.poster = username;
         this.text = message;
-        this.upvoters = new ArrayList<String>();
-        this.downvoters = new ArrayList<String>();
+        this.upvoters = new ArrayList<>();
+        this.downvoters = new ArrayList<>();
     }
 
-    public Comment(String string) {
+    public Comment(String string) throws InvalidDataException {
         string = string.substring(9, string.length() - 10); // trims <Comment> and </Comment>
         int index = string.indexOf("</Poster>");
         this.poster = string.substring(8, index);
@@ -38,6 +38,10 @@ public class Comment implements CommentsInterface {
         String downvotersString = string.substring(12, index);
         this.downvoters = Persistence.splitAtCommas(downvotersString);
         string = string.substring(index + 13); // trims ...</Downvoters>;
+        if (!string.isEmpty()) {
+            String exceptionString = String.format("Comment has extraneous text after </Downvoters>: %s", string);
+            throw new InvalidDataException(exceptionString);
+        }
         // string should be empty.
     }
     public void upvote(String username) {
@@ -52,36 +56,36 @@ public class Comment implements CommentsInterface {
     }
 
     public String toString() {
-        String outputString = "<Comment>";
+        StringBuilder outputString = new StringBuilder("<Comment>");
 
-        outputString += "<Poster>";
-        outputString += this.poster;
-        outputString += "</Poster>";
+        outputString.append("<Poster>");
+        outputString.append(this.poster);
+        outputString.append("</Poster>");
 
-        outputString += "<Text>";
-        outputString += this.text;
-        outputString += "</Text>";
+        outputString.append("<Text>");
+        outputString.append(this.text);
+        outputString.append("</Text>");
 
-        outputString += "<Upvoters>";
+        outputString.append("<Upvoters>");
 
         for (String upvoter: this.upvoters) {
-            outputString += upvoter;
-            outputString += ",";
+            outputString.append(upvoter);
+            outputString.append(",");
         }
 
-        outputString += "</Upvoters>";
+        outputString.append("</Upvoters>");
 
-        outputString += "<Downvoters>";
+        outputString.append("<Downvoters>");
 
         for (String downvoter: this.downvoters) {
-            outputString += downvoter;
-            outputString += ",";
+            outputString.append(downvoter);
+            outputString.append(",");
         }
 
-        outputString += "</Downvoters>";
+        outputString.append("</Downvoters>");
 
-        outputString += "</Comment>";
-        return outputString;
+        outputString.append("</Comment>");
+        return outputString.toString();
     }
 
 

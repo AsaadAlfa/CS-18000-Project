@@ -1,18 +1,16 @@
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
 import java.util.ArrayList;
+
+import static org.junit.Assert.fail;
 
 public class Persistence {
 
-    /**
-     * A program that reads file objects in and out.
-     *
-     *
-     * @author Jeremy Gilhart
-     * @version March 28, 2024
-     */
+/**
+ * A program that reads file objects in and out.
+ *
+ *
+ * @author Jeremy Gilhart
+ * @version April 10, 2024
+ */
 
 
     /*
@@ -45,13 +43,16 @@ public class Persistence {
         String commentString;
         Comment comment;
 
-        while(string.indexOf("</Comment>") != -1) {
+        while(string.contains("</Comment>")) {
             int index = string.indexOf("</Comment>");
 
             commentString = string.substring(0, index + 10);
-            comment = new Comment(commentString);
-            comments.add(comment);
-
+            try {
+                comment = new Comment(commentString);
+                comments.add(comment);
+            } catch (Exception e) {
+                fail("Unexpected error!");
+            }
             string = string.substring(index + 10);
 
         }

@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 public class Post implements PostInterface {
-  private String text; // this is the actual text-content of the post.
+  private final String text; // this is the actual text-content of the post.
   private ArrayList<Comment> comments;
   private ArrayList<String> upvoters;
   private ArrayList<String> downvoters;
@@ -25,7 +25,8 @@ public class Post implements PostInterface {
   This is used for data persistence. This allows a long string formatted <Post>...</Post>
   from the database to be converted into a Post object.
    */
-  public Post(String string, boolean persistence) {
+  public Post(String string, boolean ignoredPersistence) {
+    // persistence is ignored, but by passing in a boolean indicates post is created from Persisted data.
     this.comments = new ArrayList<>();
     this.upvoters = new ArrayList<>();
     this.downvoters = new ArrayList<>();
@@ -49,7 +50,6 @@ public class Post implements PostInterface {
     string = string.substring(index + 9); // trims ...</hidden>;
     // all that's left is <Comments>...</Comments>
     String commentsString = string;
-    System.out.println(commentsString);
     this.comments = Persistence.splitComments(commentsString);
 
   }
@@ -73,12 +73,13 @@ public class Post implements PostInterface {
 
   public ArrayList<String> getUpvoters() {
     return this.upvoters;
-  }; // return ararylist of usernames
+  } // return ararylist of usernames
 
   public ArrayList<String> getDownvoters() {
     return this.downvoters;
-  };
-  public ArrayList<Comment> getComments() {
+  }
+
+    public ArrayList<Comment> getComments() {
     return this.comments;
   }
   public ArrayList<String> getHiddenUsers() {
@@ -102,50 +103,50 @@ public class Post implements PostInterface {
   }
 
   public String toString() {
-    String outputString = "<Post>";
+    StringBuilder outputString = new StringBuilder("<Post>");
 
-    outputString += "<Text>";
-    outputString += this.text;
-    outputString += "</Text>";
+    outputString.append("<Text>");
+    outputString.append(this.text);
+    outputString.append("</Text>");
 
-    outputString += "<Upvoters>";
+    outputString.append("<Upvoters>");
 
     for (String upvoter: this.upvoters) {
-      outputString += upvoter;
-      outputString += ",";
+      outputString.append(upvoter);
+      outputString.append(",");
     }
 
-    outputString += "</Upvoters>";
+    outputString.append("</Upvoters>");
 
-    outputString += "<Downvoters>";
+    outputString.append("<Downvoters>");
 
     for (String downvoter: this.downvoters) {
-      outputString += downvoter;
-      outputString += ",";
+      outputString.append(downvoter);
+      outputString.append(",");
     }
 
-    outputString += "</Downvoters>";
+    outputString.append("</Downvoters>");
 
-    outputString += "<Hidden>";
+    outputString.append("<Hidden>");
     for (String hider: this.hiddenUsers) {
-      outputString += hider;
-      outputString += ",";
+      outputString.append(hider);
+      outputString.append(",");
     }
 
-    outputString += "</Hidden>";
+    outputString.append("</Hidden>");
 
 
-    outputString += "<Comments>";
+    outputString.append("<Comments>");
     for (Comment comment: this.comments) {
-      outputString += comment.toString();
+      outputString.append(comment.toString());
     }
 
-    outputString += "</Comments>";
+    outputString.append("</Comments>");
 
 
-    outputString += "</Post>";
+    outputString.append("</Post>");
 
-    return outputString;
+    return outputString.toString();
 
   }
 

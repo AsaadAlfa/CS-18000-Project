@@ -64,7 +64,7 @@ public class PostTest {
             User dunsmore = database.createUser("Prof_DUNSMORE", "boilerUP!");
             Post postOne = jeremy.makePost("I love CS180.");
             jeremy.upvote(postOne);
-            postOne.upvote("Prof_DUNSMORE");
+            postOne.upvote(dunsmore.getUsername());
             assertEquals("<Post><Text>I love CS180.</Text><Upvoters>jgilhart,Prof_DUNSMORE,</Upvoters><Downvoters></Downvoters><Hidden></Hidden><Comments></Comments></Post>", postOne.toString());
             assertEquals(2,postOne.getUpvotes());
             ArrayList<String> expectedUpvoters = new ArrayList<>();
@@ -86,7 +86,7 @@ public class PostTest {
             User dunsmore = database.createUser("Prof_DUNSMORE", "boilerUP!");
             Post postOne = jeremy.makePost("I love CS180.");
             jeremy.downvote(postOne);
-            postOne.downvote("Prof_DUNSMORE");
+            postOne.downvote(dunsmore.getUsername());
             assertEquals("<Post><Text>I love CS180.</Text><Upvoters></Upvoters><Downvoters>jgilhart,Prof_DUNSMORE,</Downvoters><Hidden></Hidden><Comments></Comments></Post>", postOne.toString());
             assertEquals(2,postOne.getDownvotes());
             ArrayList<String> expectedDownvoters = new ArrayList<>();

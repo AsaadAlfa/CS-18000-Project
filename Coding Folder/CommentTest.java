@@ -39,9 +39,13 @@ public class CommentTest {
 
     @Test
     public void comment_persistence_test() {
-        String commentAsString = "<Comment><Poster>jgilhart</Poster><Text>I agree with this post!</Text><Upvoters>Prof_DUNSMORE,</Upvoters><Downvoters>dithi,</Downvoters></Comment>";
-        Comment commentOne = new Comment(commentAsString);
-        assertEquals(commentAsString,commentOne.toString());
+        try {
+            String commentAsString = "<Comment><Poster>jgilhart</Poster><Text>I agree with this post!</Text><Upvoters>Prof_DUNSMORE,</Upvoters><Downvoters>dithi,</Downvoters></Comment>";
+            Comment commentOne = new Comment(commentAsString);
+            assertEquals(commentAsString,commentOne.toString());
+        } catch (Exception e) {
+            fail("Unexpected error!");
+        }
     }
 
     @Test

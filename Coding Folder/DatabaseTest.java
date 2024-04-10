@@ -1,6 +1,6 @@
 import org.junit.Test;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+
+import static org.junit.Assert.*;
 
 public class DatabaseTest {
     @Test
@@ -8,9 +8,9 @@ public class DatabaseTest {
         // this attempts to create a user that already exists, and catch the error.
         Database database = new Database();
         try {
-            User jeremy = database.createUser("jgilhart", "12345678");
-            User dunsmore = database.createUser("Prof_DUNSMORE", "IUSUCKS");
-            User jeremy2 = database.createUser("jgilhart", "myPassword");
+            database.createUser("jgilhart", "12345678");
+            database.createUser("Prof_DUNSMORE", "IUSUCKS");
+            database.createUser("jgilhart", "myPassword");
             fail("Expected an UsernameAlreadyExistsException");
         } catch (UsernameAlreadyExistsException e) {
             assertEquals("An account with the username \"jgilhart\" already exists.", e.getMessage());
@@ -39,7 +39,7 @@ public class DatabaseTest {
         // this attempts to create a user with an invalid username, and throws an error.
         Database database = new Database();
         try {
-            User myInvalidUsername = database.createUser("<>myUsername<>", "12345678");
+            database.createUser("<>myUsername<>", "12345678");
             fail("Expected an InvalidCharactersException message for invalid username!");
         } catch (InvalidCharactersException e) {
             assertEquals("Your username cannot contain '<', '>', or ','.", e.getMessage());
@@ -53,7 +53,7 @@ public class DatabaseTest {
         // this attempts to create a user with an invalid password, and throws an error.
         Database database = new Database();
         try {
-            User myInvalidPassword = database.createUser("myUsername", ",,,,");
+            database.createUser("myUsername", ",,,,");
             fail("Expected an InvalidCharactersException message for invalid username!");
         } catch (InvalidCharactersException e) {
             assertEquals("Your password cannot contain '<', '>', or ','.", e.getMessage());
@@ -66,9 +66,8 @@ public class DatabaseTest {
         // this attempts to create two new users, and should do so successfully.
         Database database = new Database();
         try {
-            User newUser6 = database.createUser("newUser6", "12345678");
-            newUser6 = null;
-            newUser6 = database.login("newUser6", "12345678");
+            database.createUser("newUser6", "12345678");
+            User newUser6 = database.login("newUser6", "12345678");
             assertEquals("<User><Username>newUser6</Username><Password>12345678</Password><Friends></Friends><Blocked></Blocked><Posts></Posts></User>", newUser6.toString());
         } catch (Exception e) {
             fail("Unexpected exception.");
@@ -79,9 +78,8 @@ public class DatabaseTest {
         // this attempts to login to an account that does not exist, and throws an error.
         Database database = new Database();
         try {
-            User newUser7 = database.createUser("newUser7", "12345678");
-            newUser7 = null;
-            User newUser8 = database.login("newUser8", "IUsucks");
+            database.createUser("newUser7", "12345678");
+            database.login("newUser8", "IUsucks");
             fail("Expected a LoginFailedException for incorrect username.");
         } catch (Exception e) {
             assertEquals("An account with the username \"newUser8\" does not exist!",e.getMessage());
@@ -92,9 +90,8 @@ public class DatabaseTest {
         // this attempts to login to an account with the wrong password, and throws an error.
         Database database = new Database();
         try {
-            User newUser9 = database.createUser("newUser9", "12345678");
-            newUser9 = null;
-            newUser9 = database.login("newUser9", "password");
+            database.createUser("newUser9", "12345678");
+            database.login("newUser9", "password");
             fail("Expected a LoginFailedException for incorrect password.");
         } catch (Exception e) {
             assertEquals("Incorrect password!",e.getMessage());
@@ -108,8 +105,8 @@ public class DatabaseTest {
             User jeremy = database.createUser("jgilhart", "12345678");
             assertEquals(jeremy, database.searchUser("jgilhart"));
         } catch (Exception e) {
-            e.printStackTrace();
-            fail("Unexpected exception thrown!");
+            String message = String.format("Unexpected exception thrown! %s", e.getMessage());
+            fail(message);
         }
     }
     @Test
@@ -117,11 +114,11 @@ public class DatabaseTest {
         // searches for a does-not-exist user and returns null.
         Database database = new Database();
         try {
-            User jeremy = database.createUser("jgilhart", "12345678");
-            assertEquals(null, database.searchUser("professor_dunsmore"));
+            database.createUser("jgilhart", "12345678");
+            assertNull(database.searchUser("professor_dunsmore"));
         } catch (Exception e) {
-            e.printStackTrace();
-            fail("Unexpected exception thrown!");
+            String message = String.format("Unexpected exception thrown! %s", e.getMessage());
+            fail(message);
         }
     }
     @Test
@@ -144,6 +141,52 @@ public class DatabaseTest {
             User dunsmore_new_session = database.login("Prof_DUNSMORE", "IUSUCKS");
             assertEquals(jeremy, jeremy_new_session);
             assertEquals(dunsmore, dunsmore_new_session);
+        } catch (Exception e) {
+            fail(e.getMessage());
+        }
+    }
+
+    @Test
+    public void full_database_test_1() {
+        Database database = new Database();
+        try {
+            User jeremy = database.createUser("jgilhart", "12345678");
+            User dunsmore = database.createUser("Prof_DUNSMORE", "IUSUCKS");
+            User dithi = database.createUser("dithi","boilerUP!");
+
+            jeremy.addFriend("Prof_DUNSMORE");
+            Post newPost = dunsmore.makePost("I love CS180!!!");
+            jeremy.upvote(newPost);
+            dithi.upvote(newPost);
+            Comment jeremyComment = jeremy.commentOnPost(newPost, "I do <>too, Prof D.");
+            dunsmore.downvote(jeremyComment);
+            dithi.downvote(jeremyComment);
+            Comment dithiComment = dithi.commentOnPost(newPost, "I am the<><><>< TA, of course I>>>> love it!");
+            dunsmore.upvote(dithiComment);
+            dithi.upvote(dithiComment);
+            jeremy.downvote(dithiComment);
+            dithi.hidePost(newPost);
+
+            newPost = dunsmore.makePost("Class is cancelled<><><><><>!!!");
+            dunsmore.upvote(newPost);
+            jeremy.upvote(newPost);
+            dithiComment = dithi.commentOnPost(newPost, "NOOOO! I a<><><><><>m so sad :(");
+            jeremyComment = jeremy.commentOnPost(newPost, "I'll take a day off!");
+            dithi.upvote(dithiComment);
+            jeremy.upvote(jeremyComment);
+            dunsmore.upvote(dithiComment);
+            jeremy.upvote(jeremyComment);
+            dunsmore.downvote(jeremyComment);
+
+            database.writeFile("output.txt");
+            database.readFile("output.txt");
+
+            User jeremy_new_session = database.login("jgilhart", "12345678");
+            User dunsmore_new_session = database.login("Prof_DUNSMORE", "IUSUCKS");
+            User dithi_new_session = database.login("dithi", "boilerUP!");
+            assertEquals(jeremy.toString(), jeremy_new_session.toString());
+            assertEquals(dithi.toString(), dithi_new_session.toString());
+            assertEquals(dunsmore.toString(), dunsmore_new_session.toString());
         } catch (Exception e) {
             fail(e.getMessage());
         }

@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/CS-18000-Project.iml" filepath="$PROJECT_DIR$/CS-18000-Project.iml" />
+      <module fileurl="file://$PROJECT_DIR$/InvalidDataException/InvalidDataException.iml" filepath="$PROJECT_DIR$/InvalidDataException/InvalidDataException.iml" />
     </modules>
   </component>
 </project>
