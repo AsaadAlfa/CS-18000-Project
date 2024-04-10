@@ -11,6 +11,9 @@ public class Post implements PostInterface {
   This is how a new post is created.
    */
   public Post(String text) {
+    // posts cannot contain "<" or ">"
+    text = text.replace("<", "");
+    text = text.replace(">", "");
     this.text = text;
     this.comments = new ArrayList<>();
     this.upvoters = new ArrayList<>();
@@ -36,8 +39,17 @@ public class Post implements PostInterface {
     String upvotersString = string.substring(10, index);
     this.upvoters = Persistence.splitAtCommas(upvotersString);
     string = string.substring(index + 11); // trims ...</Upvoters>;
+    index = string.indexOf("</Downvoters>");
+    String downvotersString = string.substring(12, index);
+    this.downvoters = Persistence.splitAtCommas(downvotersString);
+    string = string.substring(index + 13); // trims ...</Downvoters>;
+    index = string.indexOf("</Hidden>");
+    String hiddenUsersString = string.substring(8, index);
+    this.hiddenUsers = Persistence.splitAtCommas(hiddenUsersString);
+    string = string.substring(index + 9); // trims ...</hidden>;
     // all that's left is <Comments>...</Comments>
     String commentsString = string;
+    System.out.println(commentsString);
     this.comments = Persistence.splitComments(commentsString);
 
   }
@@ -53,6 +65,10 @@ public class Post implements PostInterface {
 
   public int getDownvotes() {
     return downvoters.size();
+  }
+
+  public String getText() {
+    return this.text;
   }
 
   public ArrayList<String> getUpvoters() {

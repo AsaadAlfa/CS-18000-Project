@@ -16,34 +16,6 @@ public class Persistence {
 
 
     /*
-    This is reading in the entire database as a single line.
-     */
-    public static String readData() throws FileNotFoundException {
-        String fileName = "database.txt";
-        String allData = ""; // we are going to read the database into one single string.
-        FileReader fr = new FileReader(fileName);
-        BufferedReader bfr = new BufferedReader(fr);
-        try {
-            String line = bfr.readLine();
-            while (line != null) {
-                allData += line;
-                line = bfr.readLine();
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        } finally {
-            if (bfr != null) {
-                try {
-                    bfr.close();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-        }
-        return allData;
-    }
-
-    /*
     Useful function to split strings that are separated by commas, expecting a trailing comma.
      */
     public static ArrayList<String> splitAtCommas(String fullString) {
@@ -73,8 +45,8 @@ public class Persistence {
         String commentString;
         Comment comment;
 
-        while(string.indexOf("</Post>") != -1) {
-            int index = string.indexOf("</Post>");
+        while(string.indexOf("</Comment>") != -1) {
+            int index = string.indexOf("</Comment>");
 
             commentString = string.substring(0, index + 10);
             comment = new Comment(commentString);
@@ -102,7 +74,8 @@ public class Persistence {
             int index = string.indexOf("</Post>");
             //System.out.printf("Post: %s\n", string);
 
-            postString = string.substring(0, index + 6);
+            postString = string.substring(0, index + 7);
+
             post = new Post(postString, true);
             posts.add(post);
 
@@ -111,33 +84,6 @@ public class Persistence {
         }
 
         return posts;
-    }
-
-    public static String usersToString(ArrayList<User> users) {
-        String outputString = "<Users>";
-        for (User user: users) {
-            outputString += user.toString();
-        }
-        outputString += "</Users>";
-        return outputString;
-    }
-
-    public static String postsToString(ArrayList<Post> posts) {
-        String outputString = "<Posts>";
-        for (Post post: posts) {
-            outputString += post.toString();
-        }
-        outputString += "</Posts>";
-        return outputString;
-    }
-
-    public static String commentsToString(ArrayList<Comment> comments) {
-        String outputString = "<Comments>";
-        for (Comment comment: comments) {
-            outputString += comment.toString();
-        }
-        outputString += "</Comments>";
-        return outputString;
     }
 
 

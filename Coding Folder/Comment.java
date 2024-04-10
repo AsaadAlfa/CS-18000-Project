@@ -12,6 +12,10 @@ public class Comment implements CommentsInterface {
     */
 
     public Comment(String username, String message) {
+        // comments cannot contain "<" or ">"
+        message = message.replace("<", "");
+        message = message.replace(">", "");
+
         this.poster = username;
         this.text = message;
         this.upvoters = new ArrayList<String>();
@@ -21,7 +25,7 @@ public class Comment implements CommentsInterface {
     public Comment(String string) {
         string = string.substring(9, string.length() - 10); // trims <Comment> and </Comment>
         int index = string.indexOf("</Poster>");
-        this.poster = string.substring(9, index);
+        this.poster = string.substring(8, index);
         string = string.substring(index + 9); // trims ...</Poster>;
         index = string.indexOf("</Text>");
         this.text = string.substring(6, index);
@@ -30,7 +34,7 @@ public class Comment implements CommentsInterface {
         String upvotersString = string.substring(10, index);
         this.upvoters = Persistence.splitAtCommas(upvotersString);
         string = string.substring(index + 11); // trims ...</Upvoters>;
-        index = string.indexOf("</Upvoters>");
+        index = string.indexOf("</Downvoters>");
         String downvotersString = string.substring(12, index);
         this.downvoters = Persistence.splitAtCommas(downvotersString);
         string = string.substring(index + 13); // trims ...</Downvoters>;
