@@ -1,7 +1,7 @@
 import java.io.*;
 import java.util.ArrayList;
 
-public class Database {
+public class Database implements DatabaseInterface {
 
     private ArrayList<User> users;
 
