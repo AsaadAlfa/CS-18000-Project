@@ -88,6 +88,12 @@ public class User implements UserInterface {
         User blockedUser = database.searchUser(username);
         if (blockedUser == null) {
             throw new UserNotFoundException("This user does not exist!");
+        } else {
+            try {
+                blockedUser.removeFriend(this.getUsername());
+            } catch (Exception e) {
+                // this is normal, this just means blockedUser was not following me.
+            }
         }
         this.blockedUsers.add(username);
     }

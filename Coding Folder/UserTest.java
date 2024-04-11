@@ -168,7 +168,7 @@ public class UserTest {
     }
 
     @Test
-    public void block_user_test() {
+    public void block_user_test_1() {
         // this attempts to block a user.
         Database database = new Database();
         User jeremy = null;
@@ -185,6 +185,27 @@ public class UserTest {
         } catch (Exception e) {
             assertEquals("This user does not exist!", e.getMessage());
         }
+
+    }
+
+
+
+    @Test
+    public void block_user_test_2() {
+        // this attempts to block a user who is friends with me..
+        Database database = new Database();
+        User jeremy = null;
+        try {
+            jeremy = database.createUser("jgilhart", "12345678");
+            User dunsmore = database.createUser("Prof_DUNSMORE", "IUSUCKS");
+            dunsmore.addFriend(jeremy.getUsername());
+            jeremy.blockUser("Prof_DUNSMORE");
+            assertEquals("Prof_DUNSMORE", jeremy.getBlockedUsers().getFirst());
+            assertEquals(0, dunsmore.getFriends().size());
+        } catch (Exception e) {
+            fail("Unexpected error!");
+        }
+
 
     }
 
