@@ -33,12 +33,12 @@ public class Server {
                 System.out.println("*add something*");
 
             }
-
+/*
             System.out.println("Connection ended");
             userI.close();
             userO.close();
             accept.close();
-
+*/
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }

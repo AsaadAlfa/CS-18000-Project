@@ -9,7 +9,6 @@ public class CommentTest {
         // tests creating new comment and comment to string.
         Comment commentOne = new Comment("jgilhart", "I agree with this post!");
         assertEquals("<Comment><Poster>jgilhart</Poster><Text>I agree with this post!</Text><Upvoters></Upvoters><Downvoters></Downvoters></Comment>", commentOne.toString());
-
     }
 
     @Test
