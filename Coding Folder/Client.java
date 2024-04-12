@@ -21,7 +21,7 @@ public class Client {
     public static final String BLOCK_USER_SUCCESS_MESSAGE = "Successfully blocked user!";
 
     public static final String CREATE_POST_PROMPT = "Type message here: ";
-    public static final String CREATE_POST_SUCCESS_MESSAGE = "Successfull posted!";
+    public static final String CREATE_POST_SUCCESS_MESSAGE = "Successfully posted!";
     public static final String VIEW_UPVOTES_OPTION = "Type \"1\" to view the number of upvotes.";
     public static final String VIEW_DOWNVOTES_OPTION = "Type \"2\" to view the number of downvotes.";
     public static final String POST_UPVOTE_OPTION = "Type \"3\" to upvote this post.";
@@ -32,6 +32,11 @@ public class Client {
     public static final String COMMENT_UPVOTE_OPTION = "Type \"3\" to upvote this comment.";
     public static final String COMMENT_DOWNVOTE_OPTION = "Type \"4\" to downvote this comment.";
     public static final String VIEW_DIFFERENT_COMMENT_OPTION = "Type \"5\" to view another comment.";
+    public static final String UPVOTE_SUCCESS_MESSAGE = "Successfully upvoted post!"
+    public static final String DOWNVOTE_SUCCESS_MESSAGE = "Successfully downvoted post!"
+
+    private String username; // the current user
+
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -53,7 +58,7 @@ public class Client {
                 } else if (userInput.equals("1")) {
                     // user wants to log in.
                     System.out.println(USERNAME_PROMPT);
-                    String username = scanner.nextLine();
+                    username = scanner.nextLine();
 
                     System.out.println(PASSWORD_PROMPT);
                     String password = scanner.nextLine();
@@ -73,7 +78,7 @@ public class Client {
                 } else if (userInput.equals("2")) {
                     //user wants to create a new account.
                     System.out.println(USERNAME_PROMPT);
-                    String username = scanner.nextLine();
+                    username = scanner.nextLine();
 
                     System.out.println(PASSWORD_PROMPT);
                     String password = scanner.nextLine();
@@ -97,7 +102,7 @@ public class Client {
                     // User wants to add a friend.
 
                     System.out.println(ADD_FRIEND_PROMPT);
-                    String username = scanner.nextLine();
+                    username = scanner.nextLine();
 
                     // TODO Send to server "ADD_FRIEND", "{username}"
                     // TODO Receive from server "ADD_FRIEND_SUCCESS" or {error_message}
@@ -132,7 +137,8 @@ public class Client {
 
                         // TODO Send to server "VIEW_POST"
                         // TODO Receive from server "{postMessage}", "{poster}"
-                        String postMessage = "THIS IS A SAMPLE POST!"; // TODO Hard coded, connect to server/see above.
+                        String postMessage = "THIS IS A SAMPLE POST!"; // TODO Hard coded, connect to server/see above. 
+                        // TODO Post object needed-- currently the name postObj is used 
                        String poster = "jgilhart";// TODO Hard coded, connect to server/see above.
                         boolean viewThisPost = true;
                         while (viewThisPost) {
@@ -144,19 +150,23 @@ public class Client {
                                 viewThisPost = false;
                             } else if (userInput.equals("1")) {
                                 // user wants to see how many upvotes.
-                                // TODO think of logic.
+                                int upvotes = postObj.getUpvotes(); // assuming that postObj is the post the user is currently looking at.
+                                System.out.println("Number of upvotes: " + upvotes);
 
                             } else if (userInput.equals("2")) {
                                 // user wants to see how many downvotes.
-                                // TODO think of logic.
+                                int downvotes = postObj.getDownvotes(); // assuming that postObj is the post the user is currently looking at.
+                                System.out.println("Number of downvotes: " + downvotes);
 
                             } else if (userInput.equals("3")) {
                                 // user wants to upvote.
-                                // TODO think of logic.
+                                this.postObj.upvote(this.username); // assuming that postObj is the post the user is currently looking at.
+                                System.out.println(UPVOTE_SUCCESS_MESSAGE);
 
                             } else if (userInput.equals("4")) {
                                 // user wants to downvote.
-                                // TODO think of logic.
+                                this.postObj.downvote(this.username); // assuming that postObj is the post the user is currently looking at.
+                                System.out.println(DOWNVOTE_SUCCESS_MESSAGE);
 
                             } else if (userInput.equals("5")) {
                                 // user wants to view a comment.
