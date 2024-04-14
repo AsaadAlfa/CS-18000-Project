@@ -35,6 +35,11 @@ public class Client {
     public static final String UPVOTE_SUCCESS_MESSAGE = "Successfully upvoted post!"
     public static final String DOWNVOTE_SUCCESS_MESSAGE = "Successfully downvoted post!"
 
+     
+    public Socket socket = null;
+    public BufferedReader reader = null;
+
+    public PrintWriter writer = null;
     private String username; // the current user
 
 
@@ -63,7 +68,7 @@ public class Client {
                     System.out.println(PASSWORD_PROMPT);
                     String password = scanner.nextLine();
 
-                    // TODO Send to server "LOGIN", "{username}", "{password}"
+                    // TODO Send to server "LOGIN", "{username}", "{password}" 
                     // TODO Receive from server "LOGIN_SUCCESS" or {error_message}
                     String serverResponse = "LOGIN_SUCCESS"; // TODO Hard coded, connect to server/see above.
                     if (serverResponse.equals("LOGIN_SUCCESS")) {
@@ -83,7 +88,11 @@ public class Client {
                     System.out.println(PASSWORD_PROMPT);
                     String password = scanner.nextLine();
 
-                    // TODO Send to server "SIGNUP", "{username}", "{password}"
+                    // prompts user for password and username from server
+                    String response = "SIGNUP" + "{" + username + "}" + "{" + password + "}";
+                     writer.write(response);
+                     writer.println();
+                     writer.flush();
                     // TODO Receive from server "SIGNUP_SUCCESS" or {error_message}
                     String serverResponse = "SIGNUP_SUCCESS"; // TODO Hard coded, connect to server/see above.
 
@@ -331,5 +340,12 @@ public class Client {
                     return userInput;
             }
         }
+    }
+    // getclientSocket establishes line of communication
+        public Socket createServerConnection(int portNum) {
+       
+        this.socket = new Socket("localhost", ClientConnection.PORT_NUM);
+        this.reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+        this.writer = new PrintWriter(socket.getOutputStream());
     }
 }
