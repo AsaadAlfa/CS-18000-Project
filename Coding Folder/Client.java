@@ -69,8 +69,18 @@ public class Client {
                     String password = scanner.nextLine();
 
                 //done    // TODO Send to server "LOGIN", "{username}", "{password}" 
+                    // prompts user for password and username from server
+                    String response = "LOGIN" + "{" + username + "}" + "{" + password + "}";
+                     writer.write(response);
+                     writer.println();
+                     writer.flush();
+                    
+            
+                    String serverResponse = reader.nextLine();; 
                     // TODO Receive from server "LOGIN_SUCCESS" or {error_message}
                     String serverResponse = "LOGIN_SUCCESS"; // TODO Hard coded, connect to server/see above.
+
+                    
                     if (serverResponse.equals("LOGIN_SUCCESS")) {
                         System.out.println(LOGIN_SUCCESS_MESSAGE);
                         loggedIn = true;
