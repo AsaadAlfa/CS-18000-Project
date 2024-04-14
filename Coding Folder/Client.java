@@ -149,7 +149,14 @@ public class Client {
 
                     // TODO Send to server "CREATE_POST", "{message}"
                     // TODO Receive from server "CREATE_POST_SUCCESS" or {error_message}
-                    String serverResponse = "CREATE_POST_SUCCESS"; // TODO Hard coded, connect to server/see above.
+                     String response = "CREATE_POST_SUCCESS" + "{" + message + "}";
+                     writer.write(response);
+                     writer.println();
+                     writer.flush();
+                    
+            
+                    String serverResponse = reader.nextLine();
+                   // String serverResponse = "CREATE_POST_SUCCESS"; // TODO Hard coded, connect to server/see above.
 
                     if (serverResponse.equals("CREATE_POST_SUCCESS")) {
                         System.out.println(CREATE_POST_SUCCESS_MESSAGE);
@@ -164,6 +171,13 @@ public class Client {
                     while (viewPosts) {
 
                         // TODO Send to server "VIEW_POST"
+                         String response = "VIEW" + "{" + message + "}";
+                     writer.write(response);
+                     writer.println();
+                     writer.flush();
+                    
+            
+                       String serverResponse = reader.nextLine();
                         // TODO Receive from server "{postMessage}", "{poster}"
                         String postMessage = "THIS IS A SAMPLE POST!"; // TODO Hard coded, connect to server/see above. 
                         // TODO Post object needed-- currently the name postObj is used 
@@ -201,8 +215,15 @@ public class Client {
                                 boolean viewComments = true;
                                 while (viewComments) {
                                     // TODO Send to server "VIEW_COMMENT"
+                                    String response = "VIEW_COMMENT" + "{" + commentMessage + "}";
+                                    writer.write(response);
+                                    writer.println();
+                                    writer.flush();
+                    
+            
+                                    String serverResponse = reader.nextLine();
                                     // TODO Receive from server "{commentMessage}", "{commenter}"
-                                    String commentMessage = "THIS IS A SAMPLE COMMENT!"; // TODO Hard coded, connect to server/see above.
+                                 //   String commentMessage = "THIS IS A SAMPLE COMMENT!"; // TODO Hard coded, connect to server/see above.
                                     String commenter = "dunsmore";// TODO Hard coded, connect to server/see above.
                                     boolean viewThisComment = true;
                                     while (viewThisComment) {
@@ -254,7 +275,14 @@ public class Client {
 
                     // TODO Send to server "BLOCK_USER", "{username}"
                     // TODO Receive from server "BLOCK_USER_SUCCESS" or {error_message}
-                    String serverResponse = "BLOCK_USER_SUCCESS"; // TODO Hard coded, connect to server/see above.
+                    String response = "BLOCK_USER" + "{" + username + "}";
+                                    writer.write(response);
+                                    writer.println();
+                                    writer.flush();
+                    
+            
+                    String serverResponse = reader.nextLine();
+                   // String serverResponse = "BLOCK_USER_SUCCESS"; // TODO Hard coded, connect to server/see above.
 
                     if (serverResponse.equals("BLOCK_USER_SUCCESS")) {
                         System.out.println(BLOCK_USER_SUCCESS_MESSAGE);
