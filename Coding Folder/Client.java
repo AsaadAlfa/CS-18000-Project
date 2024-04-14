@@ -76,9 +76,9 @@ public class Client {
                      writer.flush();
                     
             
-                    String serverResponse = reader.nextLine();; 
+                    String serverResponse = reader.nextLine();
                     // TODO Receive from server "LOGIN_SUCCESS" or {error_message}
-                    String serverResponse = "LOGIN_SUCCESS"; // TODO Hard coded, connect to server/see above.
+                  //  String serverResponse = "LOGIN_SUCCESS"; // TODO Hard coded, connect to server/see above.
 
                     
                     if (serverResponse.equals("LOGIN_SUCCESS")) {
@@ -125,8 +125,16 @@ public class Client {
                     username = scanner.nextLine();
 
                     // TODO Send to server "ADD_FRIEND", "{username}"
+                      // prompts user addFriend from server
+                    String response = "ADD_FRIEND" + "{" + username + "}";
+                     writer.write(response);
+                     writer.println();
+                     writer.flush();
+                    
+            
+                    String serverResponse = reader.nextLine();
                     // TODO Receive from server "ADD_FRIEND_SUCCESS" or {error_message}
-                    String serverResponse = "ADD_FRIEND_SUCCESS"; // TODO Hard coded, connect to server/see above.
+                  //  String serverResponse = "ADD_FRIEND_SUCCESS"; // TODO Hard coded, connect to server/see above.
 
                     if (serverResponse.equals("ADD_FRIEND_SUCCESS")) {
                         System.out.println(ADD_FRIEND_SUCCESS_MESSAGE);
