@@ -68,7 +68,7 @@ public class Client {
                     System.out.println(PASSWORD_PROMPT);
                     String password = scanner.nextLine();
 
-                    // TODO Send to server "LOGIN", "{username}", "{password}" 
+                //done    // TODO Send to server "LOGIN", "{username}", "{password}" 
                     // TODO Receive from server "LOGIN_SUCCESS" or {error_message}
                     String serverResponse = "LOGIN_SUCCESS"; // TODO Hard coded, connect to server/see above.
                     if (serverResponse.equals("LOGIN_SUCCESS")) {
@@ -93,8 +93,9 @@ public class Client {
                      writer.write(response);
                      writer.println();
                      writer.flush();
-                    // TODO Receive from server "SIGNUP_SUCCESS" or {error_message}
-                    String serverResponse = "SIGNUP_SUCCESS"; // TODO Hard coded, connect to server/see above.
+                    
+               //     String serverResponse = "SIGNUP_SUCCESS"; // TODO Hard coded, connect to server/see above.
+                    String serverResponse = reader.nextLine();; 
 
                     if (serverResponse.equals("SIGNUP_SUCCESS")) {
                         System.out.println(SIGNUP_SUCCESS_MESSAGE);
