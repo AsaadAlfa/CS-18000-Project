@@ -9,6 +9,11 @@ public class Database implements DatabaseInterface {
         this.users = new ArrayList<>();
 
     }
+    // NEED TO ADD
+    // ADD FRIEND
+ //CREATE_POST
+//VIEW_POST
+//BLOCKEDUSER
 
     public User createUser(String username, String password) throws UsernameAlreadyExistsException, InvalidCharactersException {
         String errorMessage1 = "Your username cannot contain '<', '>', or ','.";
