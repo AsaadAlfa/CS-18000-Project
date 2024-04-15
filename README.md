@@ -2,6 +2,10 @@
 
 ## what did each of us work on
 
+//PHASE 2
+_Arohi - worked on client class. Amrita-worked on server class, readme, and client. Asaad- submitted project. Peter- worked on database interface, database, and server. Peter- worked on test cases (making sure code compiled), and database.
+
+//PHASE 1
 __Aarohi worked on the user class, databaseCode, and login Amrita - worked on all interfaces, interface test cases, and user interface design Asaad - worked on class test cases and submitted Vocareum workspace Peter - database, data validation, and helping with test cases Jeremy - reading file and converting everything back toString (reading methods)__
 
 ## Description of each class
@@ -32,20 +36,19 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
        - readwritetest1 checks the readFile
        -full databasetest1 checks to make sure all methods in database work
        
-### 2. DatabaseInterface
+### 3. DatabaseInterface
        - has the interface for database class
 
-
-### 3. downvote Exception
+### 4. downvote Exception
        - The purpose of this class is to make sure that each user of this platform can only downvote once for each post. If a user clicks the downvote button multiple times for one person, this class will prevent the downvote count from increasing for that user. 
 
-### 4. upvote Exception
+### 5. upvote Exception
        - The purpose of this class is to make sure that each user of this platform can only upvote once for each post. If a user clicks the upvote button multiple times for one person, this class will prevent the upvote count from increasing for that user. 
 
-### 5. Exceptions
+### 6. Exceptions
        - The purpose of this class is to make sure that username input/created by each user is valid, if it is not an error will be thrown. 
 
-### 6. User class
+### 7. User class
        - The User class implements UserInterface and incorporates username and password (both Strings), posts, friends, blockedUsers, visiblePosts (array lists), and a canMakePost (boolean). The purpose of the user class is to be able to create a profile for each user. This class allows the user to create a password, username, get (add/remove) friends, create, delete, hide, and comment on a post, block a user. To make sure it runs...
        This class includes fields for username, password, friends (people this user will see the posts of), 
        blocked_users (this user is blocking these people from adding this user as a friend), and posts (all posts made by this user.)
@@ -57,10 +60,10 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
        user_obj.downvote(Post post); // attempts to downvote a post.
        user_obj.downvote(Comment comment); // attempts to downvote a comment.
 
- ### 7. UserInterface class
+ ### 8. UserInterface class
        - This class is the interface of the user and stores the functions implemented in the user class. 
 
-### 8. UserTest 
+### 9. UserTest 
        - this class checks to make sure all methods in user class work
        - getusernametest checks to make sure getUsername function works if not an error is thrown
        - getpasswordtest checks to make sure getPassword function works if not an error is thrown
@@ -76,13 +79,13 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
        - removefriendtest checks to make sure removefriendtest function works if not an error is thrown
        - addfriendtest checks to make sure addfriendtest function works if not an error is thrown
        
-### 9. Post class
+### 10. Post class
        - This class implements PostInterface. It stores a text (String), comment, upvotes, and downvotes as (ArrayList). The          purpose of this class to ensure a user can create a post. To make sure it runs we incorporated a post test class             with test cases
 
-### 10. PostInterface class
+### 11. PostInterface class
        - This class is the interface of the Post and stores the functions implemented in the post class. To ensure this runs I created a testcase and created a main method under TestPostInterfaceRunner.java.
 
-### 11. PostTest 
+### 12. PostTest 
        - newposttest1 checks to make sure if we can create a post function works if not an error is thrown
        - newposttest2checks to make sure if we can create a post from persistence datafunction works if not an error is              thrown
        - newposttest3 checks to make sure if we can create a post from user function works if not an error is thrown
@@ -94,13 +97,13 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
        - getcomments checks to make sure if we can comment a post function works if not an error is thrown
        - hiddenUsersTest checks to make sure if we can hide users function works if not an error is thrown
        
-### 12. Comment class
+### 13. Comment class
        - This class implements CommentsInterface. It stores a poster adn text (String), comment, upvotes, and downvotes as (ArrayList). The purpose of this class to ensure a user can create comment and utilize the different features of commenting (upvoting and downvoting a comment). 
 
-### 13. CommentInterface class
+### 14. CommentInterface class
        -  This class is the interface of the Comment and stores the functions implemented in the Comment class.
        
-### 14. CommentTest
+### 15. CommentTest
        - newcommenttest1 checks to make sure if we can comment a comment (reply) function works if not an error is thrown
        - newcommenttest2 checks to make sure if we can comment a post function works if not an error is thrown
        - newcommenttest3 checks to make sure special characters are removed from comments function works if not an error is          thrown
@@ -109,39 +112,44 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
        - downvotetest checks to make sure downvote a comment function works if not an error is thrown
        
 
-### 15. BlockedFriendException
+### 16. BlockedFriendException
        - creates an exception for when we are unsuccessful in blocking a user
 
-### 16. InvalidCharactersException
+### 17. InvalidCharactersException
        - creates an exception for when invalid characters are present
 
-### 17. InvalidCommentException
+### 18. InvalidCommentException
        - creates an exception for when there are invalid comments
 
-### 18. InvalidDataException
+### 19. InvalidDataException
        - creates an exception for when there is invalid data
 
-### 19. InvalidFriendException
+### 20. InvalidFriendException
        - creates an exception for when there is not user 
 
-### 20. InvalidPostException
+### 21. InvalidPostException
        - creates an exception for when we are unsuccessful in creating a post
 
-### 21. InvalidUserException
+### 22. InvalidUserException
        - creates an exception for when there is an invalid user
 
-### 22. LoginFailedException
+### 23. LoginFailedException
        - creates an exception with login is failed
        
-### 23. UserNotFoundException
+### 24. UserNotFoundException
        - creates an exception when user isn't found
-### 24. UsernameAlreadyExistsException
+### 25. UsernameAlreadyExistsException
        - creates an exception when username already exists
-### 24. persistence
+### 26. persistence
        - ensures that specific characters won't be taken
        - incorporated array lists
-### 25. PersistenceTest
+### 27. PersistenceTest
        - tests the methods in persistence class
+
+### 28. client
+       - creates the client class to ensure it can be conencted to server
+### 29. ServerCheck
+       - creates server method
        
        
        
