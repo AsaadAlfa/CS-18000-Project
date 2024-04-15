@@ -62,7 +62,8 @@ public class Post implements PostInterface {
   }
 
   public int getUpvotes() {
-    return upvoters.size();
+    int upvotes = upvoters.size();
+    return upvotes;
   }
 
   public int getDownvotes() {

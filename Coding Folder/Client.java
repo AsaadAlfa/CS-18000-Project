@@ -216,6 +216,7 @@ public class Client implements Runnable {
                         while (viewPosts) {
 
                             // Send to server "VIEW_POST"
+                            System.out.println("Sending server VIEW_POST");
                             writer.write("VIEW_POST");
                             writer.println();
                             writer.flush();
@@ -240,7 +241,8 @@ public class Client implements Runnable {
 
                                     int upvotes = Integer.parseInt(reader.readLine());
 
-                                    System.out.println("Number of upvotes: " + upvotes);
+                                    System.out.printf("Number of upvotes: %d\n", upvotes);
+
 
                                 } else if (userInput.equals("2")) {
                                     // user wants to see how many downvotes.
@@ -249,7 +251,8 @@ public class Client implements Runnable {
                                     writer.flush();
 
                                     int downvotes = Integer.parseInt(reader.readLine());
-                                    System.out.println("Number of downvotes: " + downvotes);
+
+                                    System.out.printf("Number of downvotes: %d\n", downvotes);
 
                                 } else if (userInput.equals("3")) {
                                     // user wants to upvote.

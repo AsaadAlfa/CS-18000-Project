@@ -118,12 +118,14 @@ public class Server implements Runnable {
                     writer.flush();
 
                 } else if (clientInput.equals("VIEW_POST")) {
+                    // we
                     posterUsername = loggedInUser.getRandomFriend();
                     User posterObj = database.searchUser(posterUsername);
-                    postToView = null;
                     try {
                         postToView = posterObj.getRandomPost();
                     } catch (Exception e) {
+
+                        System.out.println("THIS IS RUNNING.");
                         postToView = new Post("An error has occurred.");
                     }
                     writer.write(postToView.getText());
@@ -131,9 +133,13 @@ public class Server implements Runnable {
                     writer.write(posterUsername);
                     writer.println();
                     writer.flush();
+                    System.out.println("EXITING THIS SELECTION!");
                 } else if (clientInput.equals("GET_POST_UPVOTES")) {
                     int upvotes = postToView.getUpvotes();
-                    writer.write(upvotes);
+                    String upvotesString = Integer.toString(upvotes);
+                    System.out.println("THIS is running.");
+                    System.out.printf("Upvotes: %s", upvotesString);
+                    writer.write(upvotesString);
                     writer.println();
                     writer.flush();
                 } else if (clientInput.equals("GET_POST_DOWNVOTES")) {
@@ -186,7 +192,6 @@ public class Server implements Runnable {
                         writer.println();
                         writer.flush();
                     }
-
                 }
             }
         } catch (Exception e) {

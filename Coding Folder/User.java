@@ -187,6 +187,9 @@ public class User implements UserInterface {
     }
 
     public String getRandomFriend() {
+        if (this.friends.isEmpty()) {
+            return "error_occurred";
+        }
         int index = (int)(Math.random() * friends.size());
         return this.friends.get(index);
     }
