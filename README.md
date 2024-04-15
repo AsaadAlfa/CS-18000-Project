@@ -6,19 +6,33 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
 
 ## Description of each class
 
-### 1. Database class
-
+### 1. Database class and Login class
        - Basic methods to search, add and remove data from the database....
        This is a static class with four primary functions to manage the database of users.
-       
-          User Jeremy = Database.createUser(username:"jgilhart", password:"12345678"); // this creates a new user, and returns that User.
-          User Jeremy = Database.login(username:"jgilhart", password:"12345678"); // this logs in as an already existing user and returns that User.
-          Database.writeFile("output.txt"); // this converts the entire user-post-comment database into a txt file.
-          Database.readFile("output.txt"); // this re-instantiates the database from a txt file.
+       - create user method essentially creates a user making sure that the username & password
+         is appropriate and meets the requirements if not an error is thrown
+       - removeUser method essentially allows the current user to remove another user if not an error is thrown
+       - searchUser essentially allows the current user to search another user if not an error is thrown
+       - login method essentially allows and ensures that a user is able to login if not an error is thrown
+       - readFile allows information on the platform to be read if not an error is thrown
+       - writeFile allows information on platform to be written
+   
 
-### 2. login class 
-       - NOTE! this class has been merged into the Database.java file.
-       -  the purpose of this class is for the users of this platform to be able to log in on our platform. We included username (String), password (String), validLogin (boolean), and user (User). The purpose of these variables are to ensure a user is able to create an account and ensure the users login credentials are unique to only the user and no one else. Username and password allow the user to create and customize their username and password, and validLogin allows for a "check process" to ensure the password and username meet the requirements and there is no duplication. To make sure it runs...
+### 2. DatabaseTest
+       - to ensure the database class runs, we tested each and every method using try catch
+       - createUser1 checks to allows an account to be created for a user if not an error is thrown
+       - createUser2 checks to allows 2 accounts to be created at once if not an error is thrown
+       - createUser3  checks to make sure the username is valid if not an error is thrown
+       - createUser4  checks to make sure the password is valid if not an error is thrown
+       - logintest1 checks to make sure 2 users can create an account at once if not an error is thrown
+       - logintest2 checks to make sure there is no already existing username if not an error is thrown
+       - logintest2 checks to see if password is correct if not an error is thrown
+       - searchtest1 checks to make sure a user is searchable if not an error is thrown
+       - searchtest2 checks to see if the user is exists or not if not an error is thrown
+       - readwritetest1 checks the readFile
+       -full databasetest1 checks to make sure all methods in database work
+       
+
 
 
 ### 3. downvote Exception
