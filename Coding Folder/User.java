@@ -186,5 +186,20 @@ public class User implements UserInterface {
         return outputString;
     }
 
+    public String getRandomFriend() {
+        int index = (int)(Math.random() * friends.size());
+        return this.friends.get(index);
+    }
+
+    public Post getRandomPost() throws Exception {
+        // returns random one of my post.
+        if (this.posts.isEmpty()) {
+            String errorMessage = String.format("%s has not yet posted!", this.username);
+            throw new Exception(errorMessage);
+        }
+        int index = (int)(Math.random() * this.posts.size());
+        return this.posts.get(index);
+    }
+
 }
 

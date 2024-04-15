@@ -7,6 +7,8 @@ public class Post implements PostInterface {
   private ArrayList<String> downvoters;
   private ArrayList<String> hiddenUsers;
 
+  private int commentIndex  = 0;
+
   /*
   This is how a new post is created.
    */
@@ -148,6 +150,14 @@ public class Post implements PostInterface {
 
     return outputString.toString();
 
+  }
+  public Comment getComment() throws Exception {
+    // returns random one of my post.
+    if (this.comments.isEmpty()) {
+      String errorMessage = "This post has no comments!";
+      throw new Exception(errorMessage);
+    }
+    return this.comments.get(commentIndex++ % this.comments.size());
   }
 
 

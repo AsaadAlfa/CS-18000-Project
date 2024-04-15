@@ -107,4 +107,8 @@ public class Comment implements CommentsInterface {
     public ArrayList<String> getDownvoters() {
         return downvoters;
     }
+
+    public String getPoster() {
+        return this.poster;
+    }
 }
