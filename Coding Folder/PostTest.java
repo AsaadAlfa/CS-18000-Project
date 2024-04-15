@@ -75,6 +75,18 @@ public class PostTest {
             fail("Unexpected error!");
         }
     }
+    @Test
+    public void get_upvotes_test() {
+        // checks upvote functionality on post using Post.upvote(String username) method directly,
+        // and calling indirectly through user.upvote(Post post)
+        Database database = new Database();
+        try {
+            Post post = new Post("NEW POST TEXT!!");
+            assertEquals(0, post.getUpvotes());
+        } catch (Exception e) {
+            fail("Unexpected error!");
+        }
+    }
 
     @Test
     public void downvote_test() {

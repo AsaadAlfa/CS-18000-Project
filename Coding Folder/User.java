@@ -200,6 +200,4 @@ public class User implements UserInterface {
         int index = (int)(Math.random() * this.posts.size());
         return this.posts.get(index);
     }
-
 }
-

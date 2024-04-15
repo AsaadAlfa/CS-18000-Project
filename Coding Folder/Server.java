@@ -5,11 +5,21 @@ import java.net.*;
 public class Server implements Runnable {
 
     // declaring variable
-    private static final int PORT_NUM = 4242;
-    private static final String PORT_ADDRESS = "localhost";
+    private static int portNumber = 4242;
+    //private static final String PORT_ADDRESS = "localhost";
 
     boolean socketOpen = true;
     protected Thread runningThread = null;
+
+    public Server(int portNumber) {
+        this.portNumber = portNumber;
+    }
+
+    public static void main(String[] args) {
+        // this is to test the server on its own.
+        Thread t1 = new Thread(new Server(4242));
+        t1.start();
+    }
 
     public void run() {
         // waiting for incoming requests after opening server connection
@@ -21,18 +31,16 @@ public class Server implements Runnable {
             BufferedReader reader = null;
             PrintWriter writer = null;
             try {
-                ServerSocket serverSocket = new ServerSocket(4242);
+                ServerSocket serverSocket = new ServerSocket(portNumber);
                 System.out.println("Waiting for the client to connect...");
                 Socket socket = serverSocket.accept(); // wait until the client connects
                 System.out.println("Client connected!");
                 // initialize reader and writer.
-                socket = serverSocket.accept();
                 reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
                 writer = new PrintWriter(socket.getOutputStream());
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-
 
             Database database = new Database();
 
@@ -42,7 +50,6 @@ public class Server implements Runnable {
             // this main menu prompt occurs as long as the user
             // is not logged in.
 
-            String clientInput = reader.readLine();
 
             String posterUsername = "error.";
             Post postToView = new Post("ERROR!");
@@ -50,6 +57,8 @@ public class Server implements Runnable {
             Comment commentToView = new Comment(commenterUsername, "ERROR");
 
             while (true) {
+                String clientInput = reader.readLine();
+                System.out.println(clientInput);
                 if (clientInput.equals("EXIT")) {
                     return;
                 } else if (clientInput.equals("LOGIN")) {
@@ -91,8 +100,12 @@ public class Server implements Runnable {
                     try {
                         loggedInUser.addFriend(username);
                         writer.write("ADD_FRIEND_SUCCESS");
+                        writer.println();
+                        writer.flush();
                     } catch (Exception e) {
-                        writer.write("e.getMessage");
+                        writer.write(e.getMessage());
+                        writer.println();
+                        writer.flush();
                     }
 
                 } else if (clientInput.equals("CREATE_POST")) {
@@ -101,28 +114,30 @@ public class Server implements Runnable {
 
                     loggedInUser.makePost(postMessage);
                     writer.write("CREATE_POST_SUCCESS");
+                    writer.println();
+                    writer.flush();
 
                 } else if (clientInput.equals("VIEW_POST")) {
                     posterUsername = loggedInUser.getRandomFriend();
                     User posterObj = database.searchUser(posterUsername);
-                    postToView = new Post("ERROR!");
+                    postToView = null;
                     try {
                         postToView = posterObj.getRandomPost();
                     } catch (Exception e) {
-                        postToView = new Post("An error has occurred. Your friend " + e.getMessage());
+                        postToView = new Post("An error has occurred.");
                     }
-
                     writer.write(postToView.getText());
                     writer.println();
                     writer.write(posterUsername);
                     writer.println();
                     writer.flush();
                 } else if (clientInput.equals("GET_POST_UPVOTES")) {
-                    writer.write(postToView.getUpvotes());
+                    int upvotes = postToView.getUpvotes();
+                    writer.write(upvotes);
                     writer.println();
                     writer.flush();
                 } else if (clientInput.equals("GET_POST_DOWNVOTES")) {
-                    writer.write(postToView.getDownvotes());
+                    writer.write(String.valueOf(postToView.getDownvotes()));
                     writer.println();
                     writer.flush();
                 } else if (clientInput.equals("UPVOTE_POST")) {
@@ -141,11 +156,11 @@ public class Server implements Runnable {
                         commenterUsername = commentToView.getPoster();
                     }
                 } else if (clientInput.equals("GET_COMMENT_UPVOTES")) {
-                    writer.write(commentToView.getUpvotes());
+                    writer.write(String.valueOf(commentToView.getUpvotes()));
                     writer.println();
                     writer.flush();
                 } else if (clientInput.equals("GET_COMMENT_DOWNVOTES")) {
-                    writer.write(commentToView.getDownvotes());
+                    writer.write(String.valueOf(commentToView.getDownvotes()));
                     writer.println();
                     writer.flush();
                 } else if (clientInput.equals("UPVOTE_COMMENT")) {

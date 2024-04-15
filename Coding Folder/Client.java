@@ -5,7 +5,7 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.Scanner;  // Import the Scanner class
 
-public class Client {
+public class Client implements Runnable {
     private static final String MENU_OPTIONS = "Welcome to our program!";
     private static final String LOGIN_OPTION = "Type \"1\" to login.";
     private static final String SIGNUP_OPTION = "Type \"2\" to create a new account.";
@@ -51,315 +51,335 @@ public class Client {
     private final BufferedReader reader = null;
     private final PrintWriter writer = null;
 
+    public int portNumber;
 
-    public static void main(String[] args) throws IOException {
-        // initialize server
-        Socket socket = null;
-        BufferedReader reader = null;
-        PrintWriter writer = null;
+    public static void main(String[] args) {
+        // this is to test the client on its own.
+        Thread t2 = new Thread(new Client(4242));
+        t2.start();
+    }
+
+    public Client(int portNumber) {
+        this.portNumber = portNumber;
+
+    }
+    public void run() {
         try {
-            socket = new Socket("localhost", 4242);
-            reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            writer = new PrintWriter(socket.getOutputStream());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+            // initialize server
+            Socket socket = null;
+            BufferedReader reader = null;
+            PrintWriter writer = null;
+            try {
+                socket = new Socket("localhost", portNumber);
+                reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+                writer = new PrintWriter(socket.getOutputStream());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
 
+            writer.write("Beginning program.");
+            writer.println();
+            writer.flush();
 
-        Scanner scanner = new Scanner(System.in);
-        boolean loggedIn = false; // the user is not logged in.
-        while (true) {
-            // this runs as long as the program is running.
-            if (!loggedIn) {
-                // this main menu prompt occurs as long as the user
-                // is not logged in.
+            Scanner scanner = new Scanner(System.in);
+            boolean loggedIn = false; // the user is not logged in.
+            while (true) {
+                // this runs as long as the program is running.
+                if (!loggedIn) {
+                    // this main menu prompt occurs as long as the user
+                    // is not logged in.
 
-                String userInput = mainMenu(scanner);
-                // userInput is 1, 2, or 0.
+                    String userInput = mainMenu(scanner);
+                    // userInput is 1, 2, or 0.
 
-                if (userInput.equals("0")) {
-                    // user wants to exit.
-                    writer.write("0");
-                    writer.println();
-                    writer.flush();
+                    if (userInput.equals("0")) {
+                        // user wants to exit.
+                        writer.write("EXIT");
+                        writer.println();
+                        writer.flush();
 
-                    System.out.println(GOODBYE_MESSAGE);
-                    return;
+                        System.out.println(GOODBYE_MESSAGE);
+                        return;
 
-                } else if (userInput.equals("1")) {
-                    // user wants to log in.
-                    System.out.println(USERNAME_PROMPT);
-                    String username = scanner.nextLine();
+                    } else if (userInput.equals("1")) {
+                        // user wants to log in.
+                        System.out.println(USERNAME_PROMPT);
+                        String username = scanner.nextLine();
 
-                    System.out.println(PASSWORD_PROMPT);
-                    String password = scanner.nextLine();
+                        System.out.println(PASSWORD_PROMPT);
+                        String password = scanner.nextLine();
 
-                    //done
-                    // prompts user for password and username from server
-                    writer.write("LOGIN");
-                    writer.write(username);
-                    writer.println();
-                    writer.write(password);
-                    writer.println();
-                    writer.flush();
-
-
-                    String serverResponse = reader.readLine(); //Receive from server "LOGIN_SUCCESS" or {error_message}
-
-                    if (serverResponse.equals("LOGIN_SUCCESS")) {
-                        System.out.println(LOGIN_SUCCESS_MESSAGE);
-                        loggedIn = true;
-                    } else {
-                        // serverResponse looks like "Username does not exist" or "Incorrect password".
-                        System.out.println(serverResponse);
-                        System.out.println(LOGIN_FAILED_MESSAGE);
-                    }
-
-                } else if (userInput.equals("2")) {
-                    //user wants to create a new account.
-
-                    // prompts user for password and username from server
-                    System.out.println(USERNAME_PROMPT);
-                    String username = scanner.nextLine();
-
-                    System.out.println(PASSWORD_PROMPT);
-                    String password = scanner.nextLine();
-
-                    // send to server
-                    writer.write("SIGNUP");
-                    writer.println();
-                    writer.write(username);
-                    writer.println();
-                    writer.write(password);
-                    writer.println();
-                    writer.flush();
-
-                    //     String serverResponse = "SIGNUP_SUCCESS";
-                    String serverResponse = reader.readLine(); // this is "SIGNUP_SUCCESS" or "{some error}"
-
-                    if (serverResponse.equals("SIGNUP_SUCCESS")) {
-                        System.out.println(SIGNUP_SUCCESS_MESSAGE);
-                    } else {
-                        // serverResponse looks like "Username already exists" or "invalid characters.".
-                        System.out.println(serverResponse);
-                        System.out.println(SIGNUP_FAILED_MESSAGE);
-                    }
-                }
-            } else {
-                // loggedIn is true!!!
-                String userInput = loggedInSelection(scanner);
-                if (userInput.equals("1")) {
-                    // User wants to add a friend.
-
-                    // prompts user addFriend from server
-                    System.out.println(ADD_FRIEND_PROMPT);
-                    String username = scanner.nextLine();
-
-
-                    writer.write("ADD_FRIEND"); // Send to server "ADD_FRIEND", "{username}"
-                    writer.println();
-                    writer.write(username);
-                    writer.println();
-                    writer.println();
-                    writer.flush();
-
-
-                    String serverResponse = reader.readLine(); // Receive from server "ADD_FRIEND_SUCCESS" or {error_message}
-
-                    if (serverResponse.equals("ADD_FRIEND_SUCCESS")) {
-                        System.out.println(ADD_FRIEND_SUCCESS_MESSAGE);
-                    } else {
-                        // serverResponse looks like "Username does not exist" or "this user has blocked you!".
-                        System.out.println(serverResponse);
-                    }
-
-                } else if (userInput.equals("2")) {
-                    // User wants to create a post.
-                    System.out.println(CREATE_POST_PROMPT);
-                    String postMessage = scanner.nextLine();
-
-                    writer.write("CREATE_POST"); //Send to server "CREATE_POST", "{message}"
-                    writer.println();
-                    writer.write(postMessage);
-                    writer.println();
-                    writer.flush();
-
-
-                    String serverResponse = reader.readLine(); // looks like "CREATE_POST_SUCCESS" or "{error message}"
-
-                    if (serverResponse.equals("CREATE_POST_SUCCESS")) {
-                        System.out.println(CREATE_POST_SUCCESS_MESSAGE);
-                    } else {
-                        // serverResponse looks like "error.".
-                        System.out.println(serverResponse);
-                    }
-
-                } else if (userInput.equals("3")) {
-                    // User wants to view posts.
-                    boolean viewPosts = true;
-                    while (viewPosts) {
-
-                        // Send to server "VIEW_POST"
-                        writer.write("VIEW_POST");
+                        //done
+                        // prompts user for password and username from server
+                        writer.write("LOGIN");
+                        writer.println();
+                        writer.write(username);
+                        writer.println();
+                        writer.write(password);
                         writer.println();
                         writer.flush();
 
 
-                        String postMessage = reader.readLine(); // Receive from server "{postMessage}"
+                        String serverResponse = reader.readLine(); //Receive from server "LOGIN_SUCCESS" or {error_message}
 
-                        String poster = reader.readLine(); // Receive from server "{poster}" (the username who posted.)
-                        boolean viewThisPost = true;
-                        while (viewThisPost) {
-                            System.out.printf("Post: %s%n", postMessage);
-                            System.out.printf("User: %s%n", poster);
-                            userInput = postSelection(scanner);
-                            if (userInput.equals("0")) {
-                                viewPosts = false;
-                                viewThisPost = false;
-                            } else if (userInput.equals("1")) {
-                                // user wants to see how many upvotes.
-                                writer.write("GET_POST_UPVOTES");
-                                writer.println();
-                                writer.flush();
+                        if (serverResponse.equals("LOGIN_SUCCESS")) {
+                            System.out.println(LOGIN_SUCCESS_MESSAGE);
+                            loggedIn = true;
+                        } else {
+                            // serverResponse looks like "Username does not exist" or "Incorrect password".
+                            System.out.println(serverResponse);
+                            System.out.println(LOGIN_FAILED_MESSAGE);
+                        }
 
-                                int upvotes = Integer.parseInt(reader.readLine());
+                    } else if (userInput.equals("2")) {
+                        //user wants to create a new account.
 
-                                System.out.println("Number of upvotes: " + upvotes);
+                        // prompts user for password and username from server
+                        System.out.println(USERNAME_PROMPT);
+                        String username = scanner.nextLine();
 
-                            } else if (userInput.equals("2")) {
-                                // user wants to see how many downvotes.
-                                writer.write("GET_POST_DOWNVOTES");
-                                writer.println();
-                                writer.flush();
+                        System.out.println(PASSWORD_PROMPT);
+                        String password = scanner.nextLine();
 
-                                int downvotes = Integer.parseInt(reader.readLine());
-                                System.out.println("Number of downvotes: " + downvotes);
+                        // send to server
+                        writer.write("SIGNUP");
+                        writer.println();
+                        writer.write(username);
+                        writer.println();
+                        writer.write(password);
+                        writer.println();
+                        writer.flush();
 
-                            } else if (userInput.equals("3")) {
-                                // user wants to upvote.
-                                writer.write("UPVOTE_POST");
-                                writer.println();
-                                writer.flush();
+                        //     String serverResponse = "SIGNUP_SUCCESS";
+                        String serverResponse = reader.readLine(); // this is "SIGNUP_SUCCESS" or "{some error}"
 
-                                System.out.println(UPVOTE_POST_SUCCESS_MESSAGE);
+                        if (serverResponse.equals("SIGNUP_SUCCESS")) {
+                            System.out.println(SIGNUP_SUCCESS_MESSAGE);
+                        } else {
+                            // serverResponse looks like "Username already exists" or "invalid characters.".
+                            System.out.println(serverResponse);
+                            System.out.println(SIGNUP_FAILED_MESSAGE);
+                        }
+                    }
+                } else {
+                    // loggedIn is true!!!
+                    String userInput = loggedInSelection(scanner);
+                    if (userInput.equals("1")) {
+                        // User wants to add a friend.
 
-                            } else if (userInput.equals("4")) {
-                                // user wants to downvote.
+                        // prompts user addFriend from server
+                        System.out.println(ADD_FRIEND_PROMPT);
+                        String username = scanner.nextLine();
 
-                                writer.write("DOWNVOTE_POST");
-                                writer.println();
-                                writer.flush();
 
-                                System.out.println(DOWNVOTE_POST_SUCCESS_MESSAGE);
+                        writer.write("ADD_FRIEND"); // Send to server "ADD_FRIEND", "{username}"
+                        writer.println();
+                        writer.write(username);
+                        writer.println();
+                        writer.println();
+                        writer.flush();
 
-                            } else if (userInput.equals("5")) {
-                                // user wants to view a comment.
-                                boolean viewComments = true;
-                                while (viewComments) {
-                                    writer.write("VIEW_COMMENT");
+
+                        String serverResponse = reader.readLine(); // Receive from server "ADD_FRIEND_SUCCESS" or {error_message}
+
+                        if (serverResponse.equals("ADD_FRIEND_SUCCESS")) {
+                            System.out.println(ADD_FRIEND_SUCCESS_MESSAGE);
+                        } else {
+                            // serverResponse looks like "Username does not exist" or "this user has blocked you!".
+                            System.out.println(serverResponse);
+                        }
+
+                    } else if (userInput.equals("2")) {
+                        // User wants to create a post.
+                        System.out.println(CREATE_POST_PROMPT);
+                        String postMessage = scanner.nextLine();
+
+                        writer.write("CREATE_POST"); //Send to server "CREATE_POST", "{message}"
+                        writer.println();
+                        writer.write(postMessage);
+                        writer.println();
+                        writer.flush();
+
+
+                        String serverResponse = reader.readLine(); // looks like "CREATE_POST_SUCCESS" or "{error message}"
+
+                        if (serverResponse.equals("CREATE_POST_SUCCESS")) {
+                            System.out.println(CREATE_POST_SUCCESS_MESSAGE);
+                        } else {
+                            // serverResponse looks like "error.".
+                            System.out.println(serverResponse);
+                        }
+
+                    } else if (userInput.equals("3")) {
+                        // User wants to view posts.
+                        boolean viewPosts = true;
+                        while (viewPosts) {
+
+                            // Send to server "VIEW_POST"
+                            writer.write("VIEW_POST");
+                            writer.println();
+                            writer.flush();
+
+
+                            String postMessage = reader.readLine(); // Receive from server "{postMessage}"
+                            String poster = reader.readLine(); // Receive from server "{poster}" (the username who posted.)
+
+                            boolean viewThisPost = true;
+                            while (viewThisPost) {
+                                System.out.printf("Post: %s%n", postMessage);
+                                System.out.printf("User: %s%n", poster);
+                                userInput = postSelection(scanner);
+                                if (userInput.equals("0")) {
+                                    viewPosts = false;
+                                    viewThisPost = false;
+                                } else if (userInput.equals("1")) {
+                                    // user wants to see how many upvotes.
+                                    writer.write("GET_POST_UPVOTES");
+                                    writer.println();
+                                    writer.flush();
+
+                                    int upvotes = Integer.parseInt(reader.readLine());
+
+                                    System.out.println("Number of upvotes: " + upvotes);
+
+                                } else if (userInput.equals("2")) {
+                                    // user wants to see how many downvotes.
+                                    writer.write("GET_POST_DOWNVOTES");
+                                    writer.println();
+                                    writer.flush();
+
+                                    int downvotes = Integer.parseInt(reader.readLine());
+                                    System.out.println("Number of downvotes: " + downvotes);
+
+                                } else if (userInput.equals("3")) {
+                                    // user wants to upvote.
+                                    writer.write("UPVOTE_POST");
+                                    writer.println();
+                                    writer.flush();
+
+                                    System.out.println(UPVOTE_POST_SUCCESS_MESSAGE);
+
+                                } else if (userInput.equals("4")) {
+                                    // user wants to downvote.
+
+                                    writer.write("DOWNVOTE_POST");
+                                    writer.println();
+                                    writer.flush();
+
+                                    System.out.println(DOWNVOTE_POST_SUCCESS_MESSAGE);
+
+                                } else if (userInput.equals("5")) {
+                                    // user wants to view a comment.
+                                    boolean viewComments = true;
+                                    while (viewComments) {
+                                        writer.write("VIEW_COMMENT");
+                                        writer.println();
+                                        writer.flush();
+
+
+                                        String commentMessage = reader.readLine(); // Receive from server "{commentMessage}"
+                                        String commenter = reader.readLine(); // Receive from server "{commenter}"
+                                        boolean viewThisComment = true;
+                                        while (viewThisComment) {
+                                            System.out.println(String.format("Comment: %s", commentMessage));
+                                            System.out.printf("commenter: %s%n", commenter);
+                                            userInput = commentSelection(scanner);
+                                            if (userInput.equals("0")) {
+                                                viewComments = false;
+                                                viewThisComment = false;
+                                            } else if (userInput.equals("1")) {
+                                                // user wants to see how many upvotes.
+                                                writer.write("GET_COMMENT_UPVOTES");
+                                                writer.println();
+                                                writer.flush();
+
+                                            } else if (userInput.equals("2")) {
+                                                // user wants to see how many downvotes.
+                                                writer.write("GET_COMMENT_DOWNVOTES");
+                                                writer.println();
+                                                writer.flush();
+
+                                            } else if (userInput.equals("3")) {
+                                                // user wants to upvote.
+                                                writer.write("UPVOTE_COMMENT");
+                                                writer.println();
+                                                writer.flush();
+                                                System.out.println(UPVOTE_COMMENT_SUCCESS_MESSAGE);
+
+                                            } else if (userInput.equals("4")) {
+                                                // user wants to downvote.
+                                                writer.write("DOWNVOTE_COMMENT");
+                                                writer.println();
+                                                writer.flush();
+                                                System.out.println(DOWNVOTE_COMMENT_SUCCESS_MESSAGE);
+
+                                            } else if (userInput.equals("5")) {
+                                                // user wants to view another comment.
+                                                viewThisComment = false;
+                                            }
+                                        }
+                                    }
+
+
+                                } else if (userInput.equals("6")) {
+                                    // user wants to create a comment
+                                    System.out.println(CREATE_COMMENT_PROMPT);
+                                    String commentMessage = scanner.nextLine();
+
+                                    writer.write("CREATE_COMMENT"); //Send to server "CREATE_COMMENT", "{message}"
+                                    writer.println();
+                                    writer.write(commentMessage);
                                     writer.println();
                                     writer.flush();
 
 
-                                    String commentMessage = reader.readLine(); // Receive from server "{commentMessage}"
-                                    String commenter = reader.readLine(); // Receive from server "{commenter}"
-                                    boolean viewThisComment = true;
-                                    while (viewThisComment) {
-                                        System.out.println(String.format("Comment: %s", commentMessage));
-                                        System.out.printf("commenter: %s%n", commenter);
-                                        userInput = commentSelection(scanner);
-                                        if (userInput.equals("0")) {
-                                            viewComments = false;
-                                            viewThisComment = false;
-                                        } else if (userInput.equals("1")) {
-                                            // user wants to see how many upvotes.
-                                            writer.write("GET_COMMENT_UPVOTES");
-                                            writer.println();
-                                            writer.flush();
+                                    String serverResponse = reader.readLine(); // looks like "CREATE_COMMENT_SUCCESS" or "{error message}"
 
-                                        } else if (userInput.equals("2")) {
-                                            // user wants to see how many downvotes.
-                                            writer.write("GET_COMMENT_DOWNVOTES");
-                                            writer.println();
-                                            writer.flush();
-
-                                        } else if (userInput.equals("3")) {
-                                            // user wants to upvote.
-                                            writer.write("UPVOTE_COMMENT");
-                                            writer.println();
-                                            writer.flush();
-                                            System.out.println(UPVOTE_COMMENT_SUCCESS_MESSAGE);
-
-                                        } else if (userInput.equals("4")) {
-                                            // user wants to downvote.
-                                            writer.write("DOWNVOTE_COMMENT");
-                                            writer.println();
-                                            writer.flush();
-                                            System.out.println(DOWNVOTE_COMMENT_SUCCESS_MESSAGE);
-
-                                        } else if (userInput.equals("5")) {
-                                            // user wants to view another comment.
-                                            viewThisComment = false;
-                                        }
+                                    if (serverResponse.equals("CREATE_COMMENT_SUCCESS")) {
+                                        System.out.println(CREATE_COMMENT_SUCCESS_MESSAGE);
+                                    } else {
+                                        // serverResponse looks like "error.".
+                                        System.out.println(serverResponse);
                                     }
+
+                                } else if (userInput.equals("7")) {
+                                    //user wants to view a different post.
+                                    viewThisPost = false;
                                 }
-
-
-                            } else if (userInput.equals("6")) {
-                                // user wants to create a comment
-                                System.out.println(CREATE_COMMENT_PROMPT);
-                                String commentMessage = scanner.nextLine();
-
-                                writer.write("CREATE_COMMENT"); //Send to server "CREATE_COMMENT", "{message}"
-                                writer.println();
-                                writer.write(commentMessage);
-                                writer.println();
-                                writer.flush();
-
-
-                                String serverResponse = reader.readLine(); // looks like "CREATE_COMMENT_SUCCESS" or "{error message}"
-
-                                if (serverResponse.equals("CREATE_COMMENT_SUCCESS")) {
-                                    System.out.println(CREATE_COMMENT_SUCCESS_MESSAGE);
-                                } else {
-                                    // serverResponse looks like "error.".
-                                    System.out.println(serverResponse);
-                                }
-
-                            } else if (userInput.equals("7")) {
-                                //user wants to view a different post.
-                                viewThisPost = false;
                             }
                         }
+                    } else if (userInput.equals("4")) {
+                        // User wants to block a user.
+
+                        System.out.println(BLOCK_USER_PROMPT);
+                        String username = scanner.nextLine();
+
+                        writer.write("BLOCK_USER");
+                        writer.println();
+                        writer.write(username);
+                        writer.println();
+                        writer.flush();
+
+
+                        String serverResponse = reader.readLine(); //Receive from server "BLOCK_USER_SUCCESS" or {error_message}
+
+                        if (serverResponse.equals("BLOCK_USER_SUCCESS")) {
+                            System.out.println(BLOCK_USER_SUCCESS_MESSAGE);
+                        } else {
+                            // serverResponse looks like "Username does not exist".
+                            System.out.println(serverResponse);
+                        }
+                    } else if (userInput.equals("5")) {
+                        // User wants to exit.
+                        System.out.println(LOGOUT_SUCCESS_MESSAGE);
+                        loggedIn = false;
                     }
-                } else if (userInput.equals("4")) {
-                    // User wants to block a user.
 
-                    System.out.println(BLOCK_USER_PROMPT);
-                    String username = scanner.nextLine();
-
-                    writer.write("BLOCK_USER");
-                    writer.println();
-                    writer.write(username);
-                    writer.println();
-                    writer.flush();
-
-
-                    String serverResponse = reader.readLine(); //Receive from server "BLOCK_USER_SUCCESS" or {error_message}
-
-                    if (serverResponse.equals("BLOCK_USER_SUCCESS")) {
-                        System.out.println(BLOCK_USER_SUCCESS_MESSAGE);
-                    } else {
-                        // serverResponse looks like "Username does not exist".
-                        System.out.println(serverResponse);
-                    }
-                } else if (userInput.equals("5")) {
-                    // User wants to exit.
-                    System.out.println(LOGOUT_SUCCESS_MESSAGE);
-                    loggedIn = false;
                 }
-
             }
+
+
+        } catch (Exception e) {
 
         }
     }
