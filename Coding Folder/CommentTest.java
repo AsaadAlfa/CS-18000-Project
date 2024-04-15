@@ -2,7 +2,12 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
-
+/**
+ * Test cases
+ *
+ * @author L19 Team 1
+ * @version April 15, 2024
+ */
 public class CommentTest {
     @Test
     public void new_comment_test_1() {
@@ -41,7 +46,7 @@ public class CommentTest {
         try {
             String commentAsString = "<Comment><Poster>jgilhart</Poster><Text>I agree with this post!</Text><Upvoters>Prof_DUNSMORE,</Upvoters><Downvoters>dithi,</Downvoters></Comment>";
             Comment commentOne = new Comment(commentAsString);
-            assertEquals(commentAsString,commentOne.toString());
+            assertEquals(commentAsString, commentOne.toString());
         } catch (Exception e) {
             fail("Unexpected error!");
         }
@@ -61,11 +66,12 @@ public class CommentTest {
             jeremy.upvote(commentOne);
             assertEquals("Prof_DUNSMORE", commentOne.getUpvoters().get(0));
             assertEquals("jgilhart", commentOne.getUpvoters().get(1));
-            assertEquals(2,commentOne.getUpvotes());
+            assertEquals(2, commentOne.getUpvotes());
         } catch (Exception e) {
             fail("Unexpected error!");
         }
     }
+
     @Test
     public void downvote_test() {
         // tests direct and indirect calls to add downvote to comment.
@@ -80,7 +86,7 @@ public class CommentTest {
             commentOne.downvote(jeremy.getUsername());
             assertEquals("Prof_DUNSMORE", commentOne.getDownvoters().get(0));
             assertEquals("jgilhart", commentOne.getDownvoters().get(1));
-            assertEquals(2,commentOne.getDownvotes());
+            assertEquals(2, commentOne.getDownvotes());
         } catch (Exception e) {
             fail("Unexpected error!");
         }

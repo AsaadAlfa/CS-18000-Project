@@ -4,13 +4,12 @@ import static org.junit.Assert.fail;
 
 public class Persistence {
 
-/**
- * A program that reads file objects in and out.
- *
- *
- * @author Jeremy Gilhart
- * @version April 10, 2024
- */
+    /**
+     * A program that reads file objects in and out.
+     *
+     * @author Jeremy Gilhart
+     * @version April 10, 2024
+     */
 
 
     /*
@@ -22,7 +21,7 @@ public class Persistence {
         String string;
         while (fullString.indexOf(',') != -1) {
             commaIndex = fullString.indexOf(',');
-            string = fullString.substring(0,commaIndex);
+            string = fullString.substring(0, commaIndex);
             strings.add(string);
             fullString = fullString.substring(commaIndex + 1);
         }
@@ -43,7 +42,7 @@ public class Persistence {
         String commentString;
         Comment comment;
 
-        while(string.contains("</Comment>")) {
+        while (string.contains("</Comment>")) {
             int index = string.indexOf("</Comment>");
 
             commentString = string.substring(0, index + 10);
@@ -71,7 +70,7 @@ public class Persistence {
         String postString;
         Post post;
 
-        while(string.contains("</Post>")) {
+        while (string.contains("</Post>")) {
             int index = string.indexOf("</Post>");
             //System.out.printf("Post: %s\n", string);
 
