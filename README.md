@@ -76,13 +76,28 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
        - removefriendtest checks to make sure removefriendtest function works if not an error is thrown
        - addfriendtest checks to make sure addfriendtest function works if not an error is thrown
        
-### 8. Post class
-       - This class implements PostInterface. It stores a text (String), comment, upvotes, and downvotes as (ArrayList). The purpose of this class to ensure a user can create a post. To make sure it runs...
-### 9. Comment class
-       - This class implements CommentsInterface. It stores a poster adn text (String), comment, upvotes, and downvotes as (ArrayList). The purpose of this class to ensure a user can create comment and utilize the different features of commenting (upvoting and downvoting a comment). To make sure it runs...
+### 9. Post class
+       - This class implements PostInterface. It stores a text (String), comment, upvotes, and downvotes as (ArrayList). The          purpose of this class to ensure a user can create a post. To make sure it runs we incorporated a post test class             with test cases
 
 ### 10. PostInterface class
        - This class is the interface of the Post and stores the functions implemented in the post class. To ensure this runs I created a testcase and created a main method under TestPostInterfaceRunner.java.
+
+### 11. PostTest 
+       - newposttest1 checks to make sure if we can create a post function works if not an error is thrown
+       - newposttest2checks to make sure if we can create a post from persistence datafunction works if not an error is              thrown
+       - newposttest3 checks to make sure if we can create a post from user function works if not an error is thrown
+       - newposttest4 checks to make sure if that specific characters can't be used if not an error is thrown
+       - addcommenttest checks to make sure if we can create a comment function works if not an error is thrown
+       - upvote checks to make sure if we can upvote a post function works if not an error is thrown
+       - downvote checks to make sure if we can downvote a post function works if not an error is thrown
+       - getString checks to make sure if we can caption a post function works if not an error is thrown
+       - getcomments checks to make sure if we can comment a post function works if not an error is thrown
+       - hiddenUsersTest checks to make sure if we can hide users function works if not an error is thrown
+       
+### 9. Comment class
+       - This class implements CommentsInterface. It stores a poster adn text (String), comment, upvotes, and downvotes as (ArrayList). The purpose of this class to ensure a user can create comment and utilize the different features of commenting (upvoting and downvoting a comment). To make sure it runs...
+
+
 ### 11. CommentInterface class
        -  This class is the interface of the Comment and stores the functions implemented in the Comment class.
 ### 12. UserTest Class
