@@ -11,7 +11,7 @@ public class Database implements DatabaseInterface {
     }
     // NEED TO ADD
     // ADD FRIEND
- //CREATE_POST
+    //CREATE_POST
 //VIEW_POST
 //BLOCKEDUSER
 
@@ -33,7 +33,7 @@ public class Database implements DatabaseInterface {
     }
 
     public boolean removeUser(String username) {
-        for (User user: users) {
+        for (User user : users) {
             if (user.getUsername().equals(username)) {
                 users.remove(user);
                 return true;
@@ -47,7 +47,7 @@ public class Database implements DatabaseInterface {
         if (users == null) {
             return null;
         }
-        for (User user: users) {
+        for (User user : users) {
             if (user.getUsername().equals(username)) {
                 return user;
             }
@@ -57,7 +57,7 @@ public class Database implements DatabaseInterface {
 
 
     public User login(String username, String password) throws LoginFailedException {
-        for (User user: users) {
+        for (User user : users) {
             if (user.getUsername().equals(username)) {
                 if (user.getPassword().equals(password)) {
                     return user;
@@ -65,13 +65,13 @@ public class Database implements DatabaseInterface {
                 throw new LoginFailedException("Incorrect password!");
             }
         }
-        throw new LoginFailedException(String.format("An account with the username \"%s\" does not exist!",username));
+        throw new LoginFailedException(String.format("An account with the username \"%s\" does not exist!", username));
     }
 
-    public void writeFile(String fileName ) throws FileNotFoundException {
+    public void writeFile(String fileName) throws FileNotFoundException {
         FileOutputStream fos = new FileOutputStream(fileName, false);
         PrintWriter pw = new PrintWriter(fos);
-        for (User user: users) {
+        for (User user : users) {
             pw.println(user);
         }
         pw.close();
