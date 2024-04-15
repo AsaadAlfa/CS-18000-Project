@@ -4,7 +4,12 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.Scanner;  // Import the Scanner class
-
+/**
+ * news feed
+ *
+ * @author L19 Team 1
+ * @version April 15, 2024
+ */
 public class Client {
     private static final String MENU_OPTIONS = "Welcome to our program!";
     private static final String LOGIN_OPTION = "Type \"1\" to login.";
