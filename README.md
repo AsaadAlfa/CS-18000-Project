@@ -40,10 +40,10 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
        - The purpose of this class is to make sure that each user of this platform can only downvote once for each post. If a user clicks the downvote button multiple times for one person, this class will prevent the downvote count from increasing for that user. To make sure it runs...
 
 ### 4. upvote Exception
-       - The purpose of this class is to make sure that each user of this platform can only upvote once for each post. If a user clicks the upvote button multiple times for one person, this class will prevent the upvote count from increasing for that user. To make sure it runs...
+       - The purpose of this class is to make sure that each user of this platform can only upvote once for each post. If a user clicks the upvote button multiple times for one person, this class will prevent the upvote count from increasing for that user. 
 
 ### 5. Exceptions
-       - The purpose of this class is to make sure that username input/created by each user is valid, if it is not an error will be thrown. To make sure it runs...
+       - The purpose of this class is to make sure that username input/created by each user is valid, if it is not an error will be thrown. 
 
 ### 6. User class
        - The User class implements UserInterface and incorporates username and password (both Strings), posts, friends, blockedUsers, visiblePosts (array lists), and a canMakePost (boolean). The purpose of the user class is to be able to create a profile for each user. This class allows the user to create a password, username, get (add/remove) friends, create, delete, hide, and comment on a post, block a user. To make sure it runs...
@@ -94,18 +94,20 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
        - getcomments checks to make sure if we can comment a post function works if not an error is thrown
        - hiddenUsersTest checks to make sure if we can hide users function works if not an error is thrown
        
-### 9. Comment class
-       - This class implements CommentsInterface. It stores a poster adn text (String), comment, upvotes, and downvotes as (ArrayList). The purpose of this class to ensure a user can create comment and utilize the different features of commenting (upvoting and downvoting a comment). To make sure it runs...
+### 12. Comment class
+       - This class implements CommentsInterface. It stores a poster adn text (String), comment, upvotes, and downvotes as (ArrayList). The purpose of this class to ensure a user can create comment and utilize the different features of commenting (upvoting and downvoting a comment). 
 
-
-### 11. CommentInterface class
+### 13. CommentInterface class
        -  This class is the interface of the Comment and stores the functions implemented in the Comment class.
-### 12. UserTest Class
-       - The purpose of this class is to test the user interface.
-### 13. PostTest Class
-       -  The purpose of this class is to test the post interface.
-### 14. CommentTest Class
-       -  The purpose of this class is to test the Comment interface.
+       
+### 14. CommentTest
+       - newcommenttest1 checks to make sure if we can comment a comment (reply) function works if not an error is thrown
+       - newcommenttest2 checks to make sure if we can comment a post function works if not an error is thrown
+       - newcommenttest3 checks to make sure special characters are removed from comments function works if not an error is          thrown
+       - commentPersistence checks to make sure there are no limits to comments function works if not an error is thrown
+       - upvoteTest checks to make sure we can upvote a comment function works if not an error is thrown
+       - downvotetest checks to make sure downvote a comment function works if not an error is thrown
+       
        
        
 
