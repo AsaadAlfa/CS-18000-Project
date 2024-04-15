@@ -37,7 +37,7 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
 
 
 ### 3. downvote Exception
-       - The purpose of this class is to make sure that each user of this platform can only downvote once for each post. If a user clicks the downvote button multiple times for one person, this class will prevent the downvote count from increasing for that user. To make sure it runs...
+       - The purpose of this class is to make sure that each user of this platform can only downvote once for each post. If a user clicks the downvote button multiple times for one person, this class will prevent the downvote count from increasing for that user. 
 
 ### 4. upvote Exception
        - The purpose of this class is to make sure that each user of this platform can only upvote once for each post. If a user clicks the upvote button multiple times for one person, this class will prevent the upvote count from increasing for that user. 
@@ -107,6 +107,41 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
        - commentPersistence checks to make sure there are no limits to comments function works if not an error is thrown
        - upvoteTest checks to make sure we can upvote a comment function works if not an error is thrown
        - downvotetest checks to make sure downvote a comment function works if not an error is thrown
+       
+
+### 15. BlockedFriendException
+       - creates an exception for when we are unsuccessful in blocking a user
+
+### 16. InvalidCharactersException
+       - creates an exception for when invalid characters are present
+
+### 17. InvalidCommentException
+       - creates an exception for when there are invalid comments
+
+### 18. InvalidDataException
+       - creates an exception for when there is invalid data
+
+### 19. InvalidFriendException
+       - creates an exception for when there is not user 
+
+### 20. InvalidPostException
+       - creates an exception for when we are unsuccessful in creating a post
+
+### 21. InvalidUserException
+       - creates an exception for when there is an invalid user
+
+### 22. LoginFailedException
+       - creates an exception with login is failed
+       
+### 23. UserNotFoundException
+       - creates an exception when user isn't found
+### 24. UsernameAlreadyExistsException
+       - creates an exception when username already exists
+### 24. persistence
+       - ensures that specific characters won't be taken
+       - incorporated array lists
+### 25. PersistenceTest
+       - tests the methods in persistence class
        
        
        
