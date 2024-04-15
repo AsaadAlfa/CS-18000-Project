@@ -12,6 +12,7 @@ public class User implements UserInterface {
     private ArrayList<Post> visiblePosts; // the posts a user can see (posts made by their friends minus hidden posts)
 
     private Database database;
+
     /*
     This is used to create a new user. Requires username and password, and initially has no posts or friends.
      */
@@ -115,7 +116,7 @@ public class User implements UserInterface {
             }
         }
         this.friends.add(username);
-}
+    }
 
 
     public void removeFriend(String username) {
@@ -187,7 +188,7 @@ public class User implements UserInterface {
     }
 
     public String getRandomFriend() {
-        int index = (int)(Math.random() * friends.size());
+        int index = (int) (Math.random() * friends.size());
         return this.friends.get(index);
     }
 
@@ -197,7 +198,7 @@ public class User implements UserInterface {
             String errorMessage = String.format("%s has not yet posted!", this.username);
             throw new Exception(errorMessage);
         }
-        int index = (int)(Math.random() * this.posts.size());
+        int index = (int) (Math.random() * this.posts.size());
         return this.posts.get(index);
     }
 
