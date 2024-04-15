@@ -135,8 +135,9 @@ public class ServerCheck implements Runnable {
                 String serverResponse = "";
                 try {
 
-
                     Database amritaDatabase = new Database();
+                    // Should be User(object).addFriend(String username)
+                    // There should be a existing user who make the command "ADD FRIEND", which I didn't find in the code
                     User user = amritaDatabase.createFriend(username);
 
                     serverResponse = "ADD_FRIEND_SUCCESS";
@@ -163,6 +164,8 @@ public class ServerCheck implements Runnable {
 
 
                     Database amritaDatabase = new Database();
+                    // Should be User(object).addFriend(String username)
+                    // There should be a existing user who make the command "create post", which I didn't find in the code
                     Post createPost = amritaDatabase.createPost(message);
 
                     serverResponse = "CREATE_POST_SUCCESS";
@@ -189,6 +192,8 @@ public class ServerCheck implements Runnable {
 
 
                     Database amritaDatabase = new Database();
+                    // Should be User(object).addFriend(String username)
+                    // There should be a existing user who make the command "view post", which I didn't find in the code
                     Post viewPost = amritaDatabase.viewPost(postMessage);
 
                     serverResponse = "CREATE_POST_SUCCESS";
@@ -215,6 +220,8 @@ public class ServerCheck implements Runnable {
 
 
                     Database amritaDatabase = new Database();
+                    // Should be User(object).addFriend(String username)
+                    // There should be a existing user who make the command "create post", which I didn't find in the code
                     Post createPost = amritaDatabase.createPost(message);
 
                     serverResponse = "CREATE_POST_SUCCESS";
@@ -241,6 +248,8 @@ public class ServerCheck implements Runnable {
 
 
                     Database amritaDatabase = new Database();
+                    // Should be User(object).addFriend(String username)
+                    // There should be a existing user who make the command "view comment", which I didn't find in the code
                     Comment viewComment = amritaDatabase.viewComment(commentMessage);
 
                     serverResponse = "VIEW_COMMENT_SUCCESS";
@@ -265,9 +274,10 @@ public class ServerCheck implements Runnable {
                 String serverResponse = "";
                 try {
 
-
+                    // Should be User(object).addFriend(String username)
+                    // There should be a existing user who make the command "block user", which I didn't find in the code
                     Database amritaDatabase = new Database();
-                    USER block = amritaDatabase.blockUser(username);
+                    User block = amritaDatabase.blockUser(username); //Changed from USER type to User
 
                     serverResponse = "BLOCK_USER_SUCCESS";
 
