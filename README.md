@@ -32,7 +32,8 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
        - readwritetest1 checks the readFile
        -full databasetest1 checks to make sure all methods in database work
        
-
+### 2. DatabaseInterface
+       - has the interface for database class
 
 
 ### 3. downvote Exception
@@ -55,12 +56,31 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
        user_obj.upvote(Comment comment); // attempts to upvote a comment.
        user_obj.downvote(Post post); // attempts to downvote a post.
        user_obj.downvote(Comment comment); // attempts to downvote a comment.
-### 7. Post class
-       - This class implements PostInterface. It stores a text (String), comment, upvotes, and downvotes as (ArrayList). The purpose of this class to ensure a user can create a post. To make sure it runs...
-### 8. Comment class
-       - This class implements CommentsInterface. It stores a poster adn text (String), comment, upvotes, and downvotes as (ArrayList). The purpose of this class to ensure a user can create comment and utilize the different features of commenting (upvoting and downvoting a comment). To make sure it runs...
-### 9. UserInterface class
+
+ ### 7. UserInterface class
        - This class is the interface of the user and stores the functions implemented in the user class. 
+
+### 8. UserTest 
+       - this class checks to make sure all methods in user class work
+       - getusernametest checks to make sure getUsername function works if not an error is thrown
+       - getpasswordtest checks to make sure getPassword function works if not an error is thrown
+       - getposttest checks to make sure getPost function works if not an error is thrown
+       - makeposttest checks to make sure makePost function works if not an error is thrown
+       - deleteposttest checks to make sure deletepost function works if not an error is thrown
+       - upvoteposttest checks to make sure upvoteposttest function works if not an error is thrown
+       - downvoteposttest checks to make sure downvoteposttest function works if not an error is thrown
+       - upvotecommenttest checks to make sure upvotecommenttest function works if not an error is thrown
+       - downvotecommenttest checks to make sure downvotecommenttest function works if not an error is thrown
+       - hideposttest checks to make sure hideposttest function works if not an error is thrown
+       - blockusertest checks to make sure blockusertest function works if not an error is thrown
+       - removefriendtest checks to make sure removefriendtest function works if not an error is thrown
+       - addfriendtest checks to make sure addfriendtest function works if not an error is thrown
+       
+### 8. Post class
+       - This class implements PostInterface. It stores a text (String), comment, upvotes, and downvotes as (ArrayList). The purpose of this class to ensure a user can create a post. To make sure it runs...
+### 9. Comment class
+       - This class implements CommentsInterface. It stores a poster adn text (String), comment, upvotes, and downvotes as (ArrayList). The purpose of this class to ensure a user can create comment and utilize the different features of commenting (upvoting and downvoting a comment). To make sure it runs...
+
 ### 10. PostInterface class
        - This class is the interface of the Post and stores the functions implemented in the post class. To ensure this runs I created a testcase and created a main method under TestPostInterfaceRunner.java.
 ### 11. CommentInterface class
