@@ -1,7 +1,12 @@
 import org.junit.Test;
 
 import static org.junit.Assert.*;
-
+/**
+ * Test cases
+ *
+ * @author L19 Team 1
+ * @version April 15, 2024
+ */
 public class DatabaseTest {
     @Test
     public void create_user_test_1() {
@@ -18,6 +23,7 @@ public class DatabaseTest {
             fail("Unexpected error!");
         }
     }
+
     @Test
     public void create_user_test_2() {
         // this attempts to create two new users, and should do so successfully.
@@ -34,6 +40,7 @@ public class DatabaseTest {
 
         }
     }
+
     @Test
     public void create_user_test_3() {
         // this attempts to create a user with an invalid username, and throws an error.
@@ -48,6 +55,7 @@ public class DatabaseTest {
 
         }
     }
+
     @Test
     public void create_user_test_4() {
         // this attempts to create a user with an invalid password, and throws an error.
@@ -61,6 +69,7 @@ public class DatabaseTest {
             fail("Unexpected error.");
         }
     }
+
     @Test
     public void login_test_1() {
         // this attempts to create two new users, and should do so successfully.
@@ -73,6 +82,7 @@ public class DatabaseTest {
             fail("Unexpected exception.");
         }
     }
+
     @Test
     public void login_test_2() {
         // this attempts to login to an account that does not exist, and throws an error.
@@ -82,9 +92,10 @@ public class DatabaseTest {
             database.login("newUser8", "IUsucks");
             fail("Expected a LoginFailedException for incorrect username.");
         } catch (Exception e) {
-            assertEquals("An account with the username \"newUser8\" does not exist!",e.getMessage());
+            assertEquals("An account with the username \"newUser8\" does not exist!", e.getMessage());
         }
     }
+
     @Test
     public void login_test_3() {
         // this attempts to login to an account with the wrong password, and throws an error.
@@ -94,9 +105,10 @@ public class DatabaseTest {
             database.login("newUser9", "password");
             fail("Expected a LoginFailedException for incorrect password.");
         } catch (Exception e) {
-            assertEquals("Incorrect password!",e.getMessage());
+            assertEquals("Incorrect password!", e.getMessage());
         }
     }
+
     @Test
     public void search_test_1() {
         // searches for an existing user and returns that user's profile.
@@ -109,6 +121,7 @@ public class DatabaseTest {
             fail(message);
         }
     }
+
     @Test
     public void search_test_2() {
         // searches for a does-not-exist user and returns null.
@@ -121,6 +134,7 @@ public class DatabaseTest {
             fail(message);
         }
     }
+
     @Test
     public void read_write_test_1() {
         // writes and reads from the database.
@@ -133,7 +147,7 @@ public class DatabaseTest {
             jeremy.addFriend("Prof_DUNSMORE");
             Post newPost = dunsmore.makePost("I love CS180!!!");
             jeremy.upvote(newPost);
-            Comment jeremyComment = jeremy.commentOnPost(newPost,"I do too, Prof D.");
+            Comment jeremyComment = jeremy.commentOnPost(newPost, "I do too, Prof D.");
             dunsmore.upvote(jeremyComment);
             database.writeFile("test_output.txt");
             database.readFile("test_output.txt");
@@ -152,7 +166,7 @@ public class DatabaseTest {
         try {
             User jeremy = database.createUser("jgilhart", "12345678");
             User dunsmore = database.createUser("Prof_DUNSMORE", "IUSUCKS");
-            User dithi = database.createUser("dithi","boilerUP!");
+            User dithi = database.createUser("dithi", "boilerUP!");
 
             jeremy.addFriend("Prof_DUNSMORE");
             Post newPost = dunsmore.makePost("I love CS180!!!");

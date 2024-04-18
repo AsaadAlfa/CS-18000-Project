@@ -1,5 +1,11 @@
 import java.io.*;
 import java.net.*;
+/**
+ * news feed
+ *
+ * @author L19 Team 1
+ * @version April 15, 2024
+ */
 
 
 public class Server implements Runnable {
