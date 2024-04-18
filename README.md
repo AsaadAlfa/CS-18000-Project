@@ -97,10 +97,10 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
        - getcomments checks to make sure if we can comment a post function works if not an error is thrown
        - hiddenUsersTest checks to make sure if we can hide users function works if not an error is thrown
        
-### 13. Comment class
+### 13. Comment
        - This class implements CommentsInterface. It stores a poster adn text (String), comment, upvotes, and downvotes as (ArrayList). The purpose of this class to ensure a user can create comment and utilize the different features of commenting (upvoting and downvoting a comment). 
 
-### 14. CommentInterface class
+### 14. CommentInterface
        -  This class is the interface of the Comment and stores the functions implemented in the Comment class.
        
 ### 15. CommentTest
@@ -138,19 +138,25 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
        
 ### 24. UserNotFoundException
        - creates an exception when user isn't found
+       
 ### 25. UsernameAlreadyExistsException
-       - creates an exception when username already exists
+       - creates an exception when trying to create an account with a username that's already taken
+       
+       
+### 25. NoPostAvailableException
+       - creates an exception when trying to view posts, but no friends have posted yet.
+       
 ### 26. persistence
        - ensures that specific characters won't be taken
        - incorporated array lists
 ### 27. PersistenceTest
        - tests the methods in persistence class
 
-### 28. client
-       - creates the client class to ensure it can be conencted to server
-### 29. ServerCheck
-       - creates server method
-       
+### 28. Client
+       - client-side where the user can type input that will be sent to the server. The client only has access to strings, not objects.
+
+### 29. Server
+       - receives instructions from client on what actions to perform. This server-side manages the database. Manages instances of database, users, posts, and comments.
        
        
 
