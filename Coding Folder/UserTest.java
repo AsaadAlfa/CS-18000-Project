@@ -160,7 +160,7 @@ public class UserTest {
             User dunsmore = database.createUser("Prof_DUNSMORE", "IUSUCKS");
             Post postOne = jeremy.makePost("I love CS180.");
             dunsmore.hidePost(postOne);
-            assertEquals("Prof_DUNSMORE", postOne.getHiddenUsers().getFirst());
+            assertEquals("Prof_DUNSMORE", postOne.getHiddenUsers().get(0));
         } catch (Exception e) {
             fail("Unexpected error!");
         }
@@ -175,7 +175,7 @@ public class UserTest {
             jeremy = database.createUser("jgilhart", "12345678");
             User dunsmore = database.createUser("Prof_DUNSMORE", "IUSUCKS");
             jeremy.blockUser("Prof_DUNSMORE");
-            assertEquals("Prof_DUNSMORE", jeremy.getBlockedUsers().getFirst());
+            assertEquals("Prof_DUNSMORE", jeremy.getBlockedUsers().get(0));
         } catch (Exception e) {
             fail("Unexpected error!");
         }
@@ -199,7 +199,7 @@ public class UserTest {
             User dunsmore = database.createUser("Prof_DUNSMORE", "IUSUCKS");
             dunsmore.addFriend(jeremy.getUsername());
             jeremy.blockUser("Prof_DUNSMORE");
-            assertEquals("Prof_DUNSMORE", jeremy.getBlockedUsers().getFirst());
+            assertEquals("Prof_DUNSMORE", jeremy.getBlockedUsers().get(0));
             assertEquals(0, dunsmore.getFriends().size());
         } catch (Exception e) {
             fail("Unexpected error!");
@@ -216,7 +216,7 @@ public class UserTest {
             User jeremy = database.createUser("jgilhart", "12345678");
             User dunsmore = database.createUser("Prof_DUNSMORE", "IUSUCKS");
             jeremy.addFriend("Prof_DUNSMORE");
-            assertEquals("Prof_DUNSMORE", jeremy.getFriends().getFirst());
+            assertEquals("Prof_DUNSMORE", jeremy.getFriends().get(0));
             jeremy.removeFriend("Prof_DUNSMORE");
             assertEquals(new ArrayList<String>(), jeremy.getFriends());
         } catch (Exception e) {
@@ -233,7 +233,7 @@ public class UserTest {
             User jeremy = database.createUser("jgilhart", "12345678");
             User dunsmore = database.createUser("Prof_DUNSMORE", "IUSUCKS");
             jeremy.addFriend("Prof_DUNSMORE");
-            assertEquals("Prof_DUNSMORE", jeremy.getFriends().getFirst());
+            assertEquals("Prof_DUNSMORE", jeremy.getFriends().get(0));
         } catch (Exception e) {
             fail("Unexpected error!");
         }
