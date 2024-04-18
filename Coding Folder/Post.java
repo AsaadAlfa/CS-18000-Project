@@ -8,6 +8,7 @@ public class Post implements PostInterface {
   private ArrayList<String> hiddenUsers;
 
   private int commentIndex  = 0;
+  private String poster = "";
 
   /*
   This is how a new post is created.
@@ -33,6 +34,7 @@ public class Post implements PostInterface {
     this.upvoters = new ArrayList<>();
     this.downvoters = new ArrayList<>();
     this.hiddenUsers = new ArrayList<>();
+    this.poster = "";
 
     string = string.substring(6, string.length() - 7); // trims <Post> and </Post>
     int index = string.indexOf("</Text>");
@@ -153,12 +155,22 @@ public class Post implements PostInterface {
 
   }
   public Comment getComment() throws Exception {
-    // returns random one of my post.
+    // returns a comment on this post. Tries to increment.
     if (this.comments.isEmpty()) {
       String errorMessage = "This post has no comments!";
       throw new Exception(errorMessage);
     }
     return this.comments.get(commentIndex++ % this.comments.size());
+  }
+
+  public void setPoster(String posterUsername) {
+    // this is used to set the post user before passing post to someone who can see it.
+    this.poster = posterUsername;
+  }
+
+  public String getPoster() {
+    // this is used for getting poster to display in terminal/gui.
+    return this.poster;
   }
 
 

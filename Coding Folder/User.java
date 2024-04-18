@@ -186,21 +186,28 @@ public class User implements UserInterface {
         return outputString;
     }
 
-    public String getRandomFriend() {
-        if (this.friends.isEmpty()) {
-            return "error_occurred";
-        }
-        int index = (int)(Math.random() * friends.size());
-        return this.friends.get(index);
-    }
 
-    public Post getRandomPost() throws Exception {
+    public Post getRandomPost(Database database) throws NoPostAvailableException {
         // returns random one of my post.
-        if (this.posts.isEmpty()) {
-            String errorMessage = String.format("%s has not yet posted!", this.username);
-            throw new Exception(errorMessage);
+        if (this.friends.isEmpty()) {
+            throw new NoPostAvailableException("You are not following anoyone!");
         }
-        int index = (int)(Math.random() * this.posts.size());
-        return this.posts.get(index);
+        ArrayList<Post> friendsPosts = new ArrayList<>();
+        for (String friendUsername: this.friends) {
+            User friend = database.searchUser(friendUsername);
+            if (!friend.posts.isEmpty()) {
+                for (Post post: friend.posts) {
+                    post.setPoster(friendUsername);
+                    friendsPosts.add(post);
+                }
+            }
+        }
+
+        if (friendsPosts.isEmpty()) {
+            throw new NoPostAvailableException("None of your friends have posted!");
+        }
+
+        int index = (int)(Math.random() * friendsPosts.size());
+        return friendsPosts.get(index);
     }
 }

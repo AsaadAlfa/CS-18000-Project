@@ -99,6 +99,35 @@ public class Server implements Runnable {
                         writer.println();
                         writer.flush();
                     }
+                } else if (clientInput.equals("INPUT_DATABASE")) {
+                    String filename = reader.readLine();
+                    try {
+                        database = new Database();
+                        database.readFile(filename);
+                        writer.write("INPUT_DATABASE_SUCCESS");
+                        writer.println();
+                        writer.flush();
+                    } catch (Exception e) {
+                        writer.write(e.getMessage());
+                        writer.println();
+                        writer.flush();
+                    }
+
+
+                } else if (clientInput.equals("OUTPUT_DATABASE")) {
+                    String filename = reader.readLine();
+                    try {
+                        database.writeFile(filename);
+                        writer.write("OUTPUT_DATABASE_SUCCESS");
+                        writer.println();
+                        writer.flush();
+                    } catch (Exception e) {
+                        writer.write(e.getMessage());
+                        writer.println();
+                        writer.flush();
+                    }
+
+
                 } else if (clientInput.equals("ADD_FRIEND")) {
                     // User wants to add a friend.
 
@@ -124,21 +153,24 @@ public class Server implements Runnable {
                     writer.flush();
 
                 } else if (clientInput.equals("VIEW_POST")) {
-                    // we
-                    posterUsername = loggedInUser.getRandomFriend();
-                    User posterObj = database.searchUser(posterUsername);
-                    try {
-                        postToView = posterObj.getRandomPost();
-                    } catch (Exception e) {
 
-                        System.out.println("THIS IS RUNNING.");
-                        postToView = new Post("An error has occurred.");
+
+                    try {
+                        assert loggedInUser != null;
+                        postToView = loggedInUser.getRandomPost(database);
+                        posterUsername = postToView.getPoster();
+                        writer.write("VIEW_POST_SUCCESS");
+                        writer.println();
+                        writer.write(postToView.getText());
+                        writer.println();
+                        writer.write(posterUsername);
+                        writer.println();
+                        writer.flush();
+                    } catch (Exception e) {
+                        writer.write(e.getMessage());
+                        writer.println();
+                        writer.flush();
                     }
-                    writer.write(postToView.getText());
-                    writer.println();
-                    writer.write(posterUsername);
-                    writer.println();
-                    writer.flush();
                     System.out.println("EXITING THIS SELECTION!");
                 } else if (clientInput.equals("GET_POST_UPVOTES")) {
                     int upvotes = postToView.getUpvotes();
@@ -162,15 +194,23 @@ public class Server implements Runnable {
                     try {
                         commentToView = postToView.getComment();
                         commenterUsername = commentToView.getPoster();
-
+                        writer.write("VIEW_COMMENT_SUCCESS");
+                        writer.println();
+                        writer.write(commentToView.getText());
+                        writer.println();
+                        writer.write(commenterUsername);
+                        writer.println();
+                        writer.flush();
                     } catch (Exception e) {
-                        commentToView = new Comment("INVALID COMMENT", e.getMessage());
-                        commenterUsername = commentToView.getPoster();
+                        writer.write(e.getMessage());
+                        writer.println();
+                        writer.flush();
                     }
                 } else if (clientInput.equals("GET_COMMENT_UPVOTES")) {
                     writer.write(String.valueOf(commentToView.getUpvotes()));
                     writer.println();
                     writer.flush();
+
                 } else if (clientInput.equals("GET_COMMENT_DOWNVOTES")) {
                     writer.write(String.valueOf(commentToView.getDownvotes()));
                     writer.println();

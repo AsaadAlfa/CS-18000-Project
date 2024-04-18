@@ -111,4 +111,8 @@ public class Comment implements CommentsInterface {
     public String getPoster() {
         return this.poster;
     }
+
+    public String getText() {
+        return this.text;
+    }
 }

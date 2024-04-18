@@ -6,9 +6,11 @@ import java.net.Socket;
 import java.util.Scanner;  // Import the Scanner class
 
 public class Client implements Runnable {
-    private static final String MENU_OPTIONS = "Welcome to our program!";
+    private static final String MENU_OPTIONS = "\nWelcome to our program!";
     private static final String LOGIN_OPTION = "Type \"1\" to login.";
     private static final String SIGNUP_OPTION = "Type \"2\" to create a new account.";
+    private static final String INPUT_DATABASE_OPTION = "Type \"3\" to import database.";
+    private static final String OUTPUT_DATABASE_OPTION = "Type \"4\" to output database.";
     private static final String EXIT_OPTION = "Type \"0\" to exit.";
     private static final String GOODBYE_MESSAGE = "Thank you for using our program!";
     private static final String USERNAME_PROMPT = "Type your username: ";
@@ -21,11 +23,11 @@ public class Client implements Runnable {
     private static final String CREATE_POST_OPTION = "Type \"2\" to create a post.";
     private static final String VIEW_POST_OPTION = "Type \"3\" to view your feed.";
     private static final String BLOCK_USER_OPTION = "Type \"4\" to block a user.";
+    private static final String FILENAME_PROMPT = "Type the database filename.";
     private static final String ADD_FRIEND_PROMPT = "Type the username you want to add as a friend: ";
     private static final String ADD_FRIEND_SUCCESS_MESSAGE = "Successfully added friend!";
     private static final String BLOCK_USER_PROMPT = "Type the username you want to block: ";
     private static final String BLOCK_USER_SUCCESS_MESSAGE = "Successfully blocked user!";
-
     private static final String CREATE_POST_PROMPT = "Type message here: ";
     private static final String CREATE_POST_SUCCESS_MESSAGE = "Successfully posted!";
     private static final String VIEW_UPVOTES_OPTION = "Type \"1\" to view the number of upvotes.";
@@ -160,6 +162,36 @@ public class Client implements Runnable {
                             System.out.println(serverResponse);
                             System.out.println(SIGNUP_FAILED_MESSAGE);
                         }
+                    } else if (userInput.equals("3")) {
+                        System.out.println(FILENAME_PROMPT);
+                        String filename = scanner.nextLine();
+                        writer.write("INPUT_DATABASE");
+                        writer.println();
+                        writer.write(filename);
+                        writer.println();
+                        writer.flush();
+
+                        String serverResponse = reader.readLine();
+                        if (serverResponse.equals("INPUT_DATABASE_SUCCESS")) {
+                            System.out.println("Successfully imported database.");
+                        } else {
+                            System.out.println(serverResponse);
+                        }
+                    } else if (userInput.equals("4")) {
+                        System.out.println(FILENAME_PROMPT);
+                        String filename = scanner.nextLine();
+                        writer.write("OUTPUT_DATABASE");
+                        writer.println();
+                        writer.write(filename);
+                        writer.println();
+                        writer.flush();
+
+                        String serverResponse = reader.readLine();
+                        if (serverResponse.equals("OUTPUT_DATABASE_SUCCESS")) {
+                            System.out.println("Successfully saved database.");
+                        } else {
+                            System.out.println(serverResponse);
+                        }
                     }
                 } else {
                     // loggedIn is true!!!
@@ -216,11 +248,17 @@ public class Client implements Runnable {
                         while (viewPosts) {
 
                             // Send to server "VIEW_POST"
-                            System.out.println("Sending server VIEW_POST");
+
                             writer.write("VIEW_POST");
                             writer.println();
                             writer.flush();
 
+                            String message = reader.readLine();
+                            if (!message.equals("VIEW_POST_SUCCESS")) {
+                                System.out.println("Unable to find posts.");
+                                System.out.println(message);
+                                break;
+                            }
 
                             String postMessage = reader.readLine(); // Receive from server "{postMessage}"
                             String poster = reader.readLine(); // Receive from server "{poster}" (the username who posted.)
@@ -279,6 +317,12 @@ public class Client implements Runnable {
                                         writer.println();
                                         writer.flush();
 
+                                        String serverResponse = reader.readLine();
+                                        if (!serverResponse.equals("VIEW_COMMENT_SUCCESS")) {
+                                            System.out.println("There are no comments on this post.");
+                                            break;
+                                        }
+
 
                                         String commentMessage = reader.readLine(); // Receive from server "{commentMessage}"
                                         String commenter = reader.readLine(); // Receive from server "{commenter}"
@@ -296,11 +340,17 @@ public class Client implements Runnable {
                                                 writer.println();
                                                 writer.flush();
 
+                                                String upvotes = reader.readLine();
+                                                System.out.printf("Upvotes: %s\n", upvotes);
+
                                             } else if (userInput.equals("2")) {
                                                 // user wants to see how many downvotes.
                                                 writer.write("GET_COMMENT_DOWNVOTES");
                                                 writer.println();
                                                 writer.flush();
+
+                                                String downvotes = reader.readLine();
+                                                System.out.printf("Downvotes: %s\n", downvotes);
 
                                             } else if (userInput.equals("3")) {
                                                 // user wants to upvote.
@@ -395,8 +445,10 @@ public class Client implements Runnable {
             System.out.println(EXIT_OPTION);
             System.out.println(LOGIN_OPTION);
             System.out.println(SIGNUP_OPTION);
+            System.out.println(INPUT_DATABASE_OPTION);
+            System.out.println(OUTPUT_DATABASE_OPTION);
             userInput = scanner.nextLine();
-            if (userInput.equals("1") || userInput.equals("2") || userInput.equals("0")) {
+            if (userInput.equals("1") || userInput.equals("2") || userInput.equals("3") || userInput.equals("4") || userInput.equals("0")) {
                 return userInput;
             }
         }
