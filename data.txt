@@ -1,0 +1,2 @@
+<User><Username>jeremy</Username><Password>password</Password><Friends></Friends><Blocked></Blocked><Posts><Post><Text>"This is my very first post!"</Text><Upvoters></Upvoters><Downvoters></Downvoters><Hidden></Hidden><Comments><Comment><Poster>john</Poster><Text>Awesome!</Text><Upvoters></Upvoters><Downvoters></Downvoters></Comment></Comments></Post></Posts></User>
+<User><Username>john</Username><Password>password</Password><Friends>jeremy,</Friends><Blocked></Blocked><Posts></Posts></User>
