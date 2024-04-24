@@ -2,7 +2,7 @@ import java.util.ArrayList;
 
 import static org.junit.Assert.fail;
 
-public class Persistence {
+public class Persistence implements PersistenceInterface {
 
     /**
      * A program that reads file objects in and out.
