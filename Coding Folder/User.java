@@ -24,6 +24,10 @@ public class User implements UserInterface {
         this.database = database;
     }
 
+    public void setDatabase(Database database) {
+        this.database = database;
+    }
+
     // getters and setters
     public String getUsername() {
         return username;

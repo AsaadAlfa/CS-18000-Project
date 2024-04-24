@@ -133,12 +133,14 @@ public class Server implements Runnable {
 
                     String username = reader.readLine();
                     try {
+                        loggedInUser.setDatabase(database);
                         loggedInUser.addFriend(username);
                         writer.write("ADD_FRIEND_SUCCESS");
                         writer.println();
                         writer.flush();
                     } catch (Exception e) {
-                        writer.write(e.getMessage());
+                        e.printStackTrace();
+                        writer.write("Sorry, Add friend failed!");
                         writer.println();
                         writer.flush();
                     }
@@ -201,6 +203,14 @@ public class Server implements Runnable {
                         writer.write(commenterUsername);
                         writer.println();
                         writer.flush();
+                        if (loggedInUser.getUsername().equals(commenterUsername) || loggedInUser.getUsername().equals(posterUsername)) {
+                            // sends CAN_DELETE
+                            writer.write("CAN_DELETE");
+                        } else {
+                            writer.write("user_cannot_delete_this_comment");
+                        }
+                        writer.println();
+                        writer.flush();
                     } catch (Exception e) {
                         writer.write(e.getMessage());
                         writer.println();
@@ -238,6 +248,8 @@ public class Server implements Runnable {
                         writer.println();
                         writer.flush();
                     }
+                } else if (clientInput.equals("DELETE_COMMENT")) {
+                    postToView.removeComment(commentToView);
                 }
             }
         } catch (Exception e) {

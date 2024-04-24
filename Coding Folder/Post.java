@@ -163,6 +163,10 @@ public class Post implements PostInterface {
     return this.comments.get(commentIndex++ % this.comments.size());
   }
 
+  public void removeComment(Comment comment) {
+    this.comments.remove(comment);
+  }
+
   public void setPoster(String posterUsername) {
     // this is used to set the post user before passing post to someone who can see it.
     this.poster = posterUsername;

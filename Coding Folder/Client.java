@@ -42,6 +42,7 @@ public class Client implements Runnable {
     private static final String COMMENT_UPVOTE_OPTION = "Type \"3\" to upvote this comment.";
     private static final String COMMENT_DOWNVOTE_OPTION = "Type \"4\" to downvote this comment.";
     private static final String VIEW_DIFFERENT_COMMENT_OPTION = "Type \"5\" to view another comment.";
+    private static final String DELETE_COMMENT_OPTION = "Type \"6\" to delete this comment.";
     private static final String UPVOTE_POST_SUCCESS_MESSAGE = "Successfully upvoted post!";
     private static final String DOWNVOTE_POST_SUCCESS_MESSAGE = "Successfully downvoted post!";
     private static final String UPVOTE_COMMENT_SUCCESS_MESSAGE = "Successfully upvoted comment!";
@@ -208,7 +209,6 @@ public class Client implements Runnable {
                         writer.println();
                         writer.write(username);
                         writer.println();
-                        writer.println();
                         writer.flush();
 
 
@@ -326,11 +326,18 @@ public class Client implements Runnable {
 
                                         String commentMessage = reader.readLine(); // Receive from server "{commentMessage}"
                                         String commenter = reader.readLine(); // Receive from server "{commenter}"
+                                        message = reader.readLine();
+                                        boolean canDelete;
+                                        if (message.equals("CAN_DELETE")) {
+                                            canDelete = true;
+                                        } else {
+                                            canDelete = false;
+                                        }
                                         boolean viewThisComment = true;
                                         while (viewThisComment) {
                                             System.out.println(String.format("Comment: %s", commentMessage));
                                             System.out.printf("commenter: %s%n", commenter);
-                                            userInput = commentSelection(scanner);
+                                            userInput = commentSelection(scanner, canDelete);
                                             if (userInput.equals("0")) {
                                                 viewComments = false;
                                                 viewThisComment = false;
@@ -365,9 +372,14 @@ public class Client implements Runnable {
                                                 writer.println();
                                                 writer.flush();
                                                 System.out.println(DOWNVOTE_COMMENT_SUCCESS_MESSAGE);
-
                                             } else if (userInput.equals("5")) {
                                                 // user wants to view another comment.
+                                                viewThisComment = false;
+                                            } else if (userInput.equals("6") && canDelete) {
+                                                // user wants to delete comment
+                                                writer.write("DELETE_COMMENT");
+                                                writer.println();
+                                                writer.flush();
                                                 viewThisComment = false;
                                             }
                                         }
@@ -505,7 +517,7 @@ public class Client implements Runnable {
         }
     }
 
-    private static String commentSelection(Scanner scanner) {
+    private static String commentSelection(Scanner scanner, Boolean canDelete) {
         // this should only be called from the Client method, which is why it is PRIVATE!!!
         // this allows users to choose from a list of actions they can take while logged in.
         String userInput = "";
@@ -515,6 +527,10 @@ public class Client implements Runnable {
             System.out.println(COMMENT_UPVOTE_OPTION);
             System.out.println(COMMENT_DOWNVOTE_OPTION);
             System.out.println(VIEW_DIFFERENT_COMMENT_OPTION);
+            if (canDelete) {
+                // the poster or commenter can delete this comment.
+                System.out.println(DELETE_COMMENT_OPTION);
+            }
             System.out.println(EXIT_OPTION);
             userInput = scanner.nextLine();
             switch (userInput) {
@@ -525,6 +541,9 @@ public class Client implements Runnable {
                 case "5":
                 case "0":
                     return userInput;
+            }
+            if (canDelete && userInput.equals("6")) {
+                return userInput;
             }
         }
     }
