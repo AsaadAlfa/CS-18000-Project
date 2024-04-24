@@ -21,8 +21,9 @@ public class Client implements Runnable {
     private static final String SIGNUP_FAILED_MESSAGE = "Sign up failed! Returning to main menu.";
     private static final String ADD_FRIEND_OPTION = "Type \"1\" to add a friend.";
     private static final String CREATE_POST_OPTION = "Type \"2\" to create a post.";
-    private static final String VIEW_POST_OPTION = "Type \"3\" to view your feed.";
+    private static final String VIEW_POST_OPTION = "Type \"3\" to view your feed (your friends posts).";
     private static final String BLOCK_USER_OPTION = "Type \"4\" to block a user.";
+    private static final String VIEW_MY_POSTS_OPTION = "Type \"5\" to view your own posts.";
     private static final String FILENAME_PROMPT = "Type the database filename.";
     private static final String ADD_FRIEND_PROMPT = "Type the username you want to add as a friend: ";
     private static final String ADD_FRIEND_SUCCESS_MESSAGE = "Successfully added friend!";
@@ -37,7 +38,8 @@ public class Client implements Runnable {
     private static final String VIEW_COMMENTS_OPTION = "Type \"5\" to view a comment.";
     private static final String COMMENT_OPTION = "Type \"6\" to comment on this post.";
     private static final String VIEW_DIFFERENT_POST_OPTION = "Type \"7\" to view another post.";
-    private static final String LOGOUT_OPTION = "Type \"5\" to log out.";
+    private static final String DELETE_POST_OPTION = "Type \"8\" to delete this post.";
+    private static final String LOGOUT_OPTION = "Type \"0\" to log out.";
     private static final String LOGOUT_SUCCESS_MESSAGE = "Successfully logged out.";
     private static final String COMMENT_UPVOTE_OPTION = "Type \"3\" to upvote this comment.";
     private static final String COMMENT_DOWNVOTE_OPTION = "Type \"4\" to downvote this comment.";
@@ -267,7 +269,7 @@ public class Client implements Runnable {
                             while (viewThisPost) {
                                 System.out.printf("Post: %s%n", postMessage);
                                 System.out.printf("User: %s%n", poster);
-                                userInput = postSelection(scanner);
+                                userInput = postSelection(scanner, false);
                                 if (userInput.equals("0")) {
                                     viewPosts = false;
                                     viewThisPost = false;
@@ -426,6 +428,8 @@ public class Client implements Runnable {
                         writer.flush();
 
 
+
+
                         String serverResponse = reader.readLine(); //Receive from server "BLOCK_USER_SUCCESS" or {error_message}
 
                         if (serverResponse.equals("BLOCK_USER_SUCCESS")) {
@@ -435,7 +439,186 @@ public class Client implements Runnable {
                             System.out.println(serverResponse);
                         }
                     } else if (userInput.equals("5")) {
-                        // User wants to exit.
+                        // user wants to view their own posts.
+                        // User wants to view posts.
+                        boolean viewPosts = true;
+                        while (viewPosts) {
+
+                            // Send to server "VIEW_MY_POSTS"
+
+                            writer.write("VIEW_MY_POSTS");
+                            writer.println();
+                            writer.flush();
+
+                            String message = reader.readLine();
+                            if (!message.equals("VIEW_MY_POSTS_SUCCESS")) {
+                                System.out.println("Unable to find your posts.");
+                                System.out.println(message);
+                                break;
+                            }
+
+                            String postMessage = reader.readLine(); // Receive from server "{postMessage}"
+                            String poster = reader.readLine(); // Receive from server "{poster}" (the username who posted.)
+
+                            boolean viewThisPost = true;
+                            while (viewThisPost) {
+                                System.out.printf("Post: %s%n", postMessage);
+                                System.out.printf("User: %s%n", poster);
+                                userInput = postSelection(scanner, true); // delete option is flagged as available.
+                                if (userInput.equals("0")) {
+                                    viewPosts = false;
+                                    viewThisPost = false;
+                                } else if (userInput.equals("1")) {
+                                    // user wants to see how many upvotes.
+                                    writer.write("GET_POST_UPVOTES");
+                                    writer.println();
+                                    writer.flush();
+
+                                    int upvotes = Integer.parseInt(reader.readLine());
+
+                                    System.out.printf("Number of upvotes: %d\n", upvotes);
+
+
+                                } else if (userInput.equals("2")) {
+                                    // user wants to see how many downvotes.
+                                    writer.write("GET_POST_DOWNVOTES");
+                                    writer.println();
+                                    writer.flush();
+
+                                    int downvotes = Integer.parseInt(reader.readLine());
+
+                                    System.out.printf("Number of downvotes: %d\n", downvotes);
+
+                                } else if (userInput.equals("3")) {
+                                    // user wants to upvote.
+                                    writer.write("UPVOTE_POST");
+                                    writer.println();
+                                    writer.flush();
+
+                                    System.out.println(UPVOTE_POST_SUCCESS_MESSAGE);
+
+                                } else if (userInput.equals("4")) {
+                                    // user wants to downvote.
+
+                                    writer.write("DOWNVOTE_POST");
+                                    writer.println();
+                                    writer.flush();
+
+                                    System.out.println(DOWNVOTE_POST_SUCCESS_MESSAGE);
+
+                                } else if (userInput.equals("5")) {
+                                    // user wants to view a comment.
+                                    boolean viewComments = true;
+                                    while (viewComments) {
+                                        writer.write("VIEW_COMMENT");
+                                        writer.println();
+                                        writer.flush();
+
+                                        String serverResponse = reader.readLine();
+                                        if (!serverResponse.equals("VIEW_COMMENT_SUCCESS")) {
+                                            System.out.println("There are no comments on this post.");
+                                            break;
+                                        }
+
+
+                                        String commentMessage = reader.readLine(); // Receive from server "{commentMessage}"
+                                        String commenter = reader.readLine(); // Receive from server "{commenter}"
+                                        message = reader.readLine();
+                                        boolean canDelete;
+                                        if (message.equals("CAN_DELETE")) {
+                                            canDelete = true;
+                                        } else {
+                                            canDelete = false;
+                                        }
+                                        boolean viewThisComment = true;
+                                        while (viewThisComment) {
+                                            System.out.println(String.format("Comment: %s", commentMessage));
+                                            System.out.printf("commenter: %s%n", commenter);
+                                            userInput = commentSelection(scanner, canDelete);
+                                            if (userInput.equals("0")) {
+                                                viewComments = false;
+                                                viewThisComment = false;
+                                            } else if (userInput.equals("1")) {
+                                                // user wants to see how many upvotes.
+                                                writer.write("GET_COMMENT_UPVOTES");
+                                                writer.println();
+                                                writer.flush();
+
+                                                String upvotes = reader.readLine();
+                                                System.out.printf("Upvotes: %s\n", upvotes);
+
+                                            } else if (userInput.equals("2")) {
+                                                // user wants to see how many downvotes.
+                                                writer.write("GET_COMMENT_DOWNVOTES");
+                                                writer.println();
+                                                writer.flush();
+
+                                                String downvotes = reader.readLine();
+                                                System.out.printf("Downvotes: %s\n", downvotes);
+
+                                            } else if (userInput.equals("3")) {
+                                                // user wants to upvote.
+                                                writer.write("UPVOTE_COMMENT");
+                                                writer.println();
+                                                writer.flush();
+                                                System.out.println(UPVOTE_COMMENT_SUCCESS_MESSAGE);
+
+                                            } else if (userInput.equals("4")) {
+                                                // user wants to downvote.
+                                                writer.write("DOWNVOTE_COMMENT");
+                                                writer.println();
+                                                writer.flush();
+                                                System.out.println(DOWNVOTE_COMMENT_SUCCESS_MESSAGE);
+                                            } else if (userInput.equals("5")) {
+                                                // user wants to view another comment.
+                                                viewThisComment = false;
+                                            } else if (userInput.equals("6") && canDelete) {
+                                                // user wants to delete comment
+                                                writer.write("DELETE_COMMENT");
+                                                writer.println();
+                                                writer.flush();
+                                                viewThisComment = false;
+                                            }
+                                        }
+                                    }
+
+
+                                } else if (userInput.equals("6")) {
+                                    // user wants to create a comment
+                                    System.out.println(CREATE_COMMENT_PROMPT);
+                                    String commentMessage = scanner.nextLine();
+
+                                    writer.write("CREATE_COMMENT"); //Send to server "CREATE_COMMENT", "{message}"
+                                    writer.println();
+                                    writer.write(commentMessage);
+                                    writer.println();
+                                    writer.flush();
+
+
+                                    String serverResponse = reader.readLine(); // looks like "CREATE_COMMENT_SUCCESS" or "{error message}"
+
+                                    if (serverResponse.equals("CREATE_COMMENT_SUCCESS")) {
+                                        System.out.println(CREATE_COMMENT_SUCCESS_MESSAGE);
+                                    } else {
+                                        // serverResponse looks like "error.".
+                                        System.out.println(serverResponse);
+                                    }
+
+                                } else if (userInput.equals("7")) {
+                                    //user wants to view a different post.
+                                    viewThisPost = false;
+                                } else if (userInput.equals("8")) {
+                                    //user wants to delete this post.
+                                    writer.write("DELETE_POST");
+                                    writer.println();
+                                    writer.flush();
+                                    viewThisPost = false;
+                                }
+                            }
+                        }
+
+                    } else if (userInput.equals("0")) {
+                        // User wants to log out.
                         System.out.println(LOGOUT_SUCCESS_MESSAGE);
                         loggedIn = false;
                     }
@@ -475,6 +658,7 @@ public class Client implements Runnable {
             System.out.println(CREATE_POST_OPTION);
             System.out.println(VIEW_POST_OPTION);
             System.out.println(BLOCK_USER_OPTION);
+            System.out.println(VIEW_MY_POSTS_OPTION);
             System.out.println(LOGOUT_OPTION);
             userInput = scanner.nextLine();
             switch (userInput) {
@@ -483,13 +667,14 @@ public class Client implements Runnable {
                 case "3":
                 case "4":
                 case "5":
+                case "0":
                     return userInput;
             }
         }
 
     }
 
-    private static String postSelection(Scanner scanner) {
+    private static String postSelection(Scanner scanner, boolean isMyPost) {
         // this should only be called from the Client method, which is why it is PRIVATE!!!
         // this allows users to choose from a list of actions they can take while logged in.
         String userInput = "";
@@ -502,6 +687,9 @@ public class Client implements Runnable {
             System.out.println(COMMENT_OPTION);
             System.out.println(VIEW_DIFFERENT_POST_OPTION);
             System.out.println(EXIT_OPTION);
+            if (isMyPost) {
+                System.out.println(DELETE_POST_OPTION);
+            }
             userInput = scanner.nextLine();
             switch (userInput) {
                 case "1":
@@ -513,6 +701,9 @@ public class Client implements Runnable {
                 case "7":
                 case "0":
                     return userInput;
+            }
+            if (userInput.equals("8") && isMyPost) {
+                return userInput;
             }
         }
     }

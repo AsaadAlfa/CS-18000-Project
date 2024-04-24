@@ -192,7 +192,7 @@ public class User implements UserInterface {
 
 
     public Post getRandomPost(Database database) throws NoPostAvailableException {
-        // returns random one of my post.
+        // returns random one of my friend's post.
         if (this.friends.isEmpty()) {
             throw new NoPostAvailableException("You are not following anoyone!");
         }
@@ -213,5 +213,16 @@ public class User implements UserInterface {
 
         int index = (int)(Math.random() * friendsPosts.size());
         return friendsPosts.get(index);
+    }
+
+    public Post getRandomMyPost() throws NoPostAvailableException {
+        // returns random one of my post.
+
+        if (this.posts.isEmpty()) {
+            throw new NoPostAvailableException("You have not posted anything!");
+        }
+
+        int index = (int)(Math.random() * this.posts.size());
+        return this.posts.get(index);
     }
 }

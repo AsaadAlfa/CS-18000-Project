@@ -174,6 +174,25 @@ public class Server implements Runnable {
                         writer.flush();
                     }
                     System.out.println("EXITING THIS SELECTION!");
+                } else if (clientInput.equals("VIEW_MY_POSTS")) {
+
+                    try {
+                        assert loggedInUser != null;
+                        postToView = loggedInUser.getRandomMyPost();
+                        posterUsername = postToView.getPoster();
+                        writer.write("VIEW_MY_POSTS_SUCCESS");
+                        writer.println();
+                        writer.write(postToView.getText());
+                        writer.println();
+                        writer.write(posterUsername);
+                        writer.println();
+                        writer.flush();
+                    } catch (Exception e) {
+                        writer.write(e.getMessage());
+                        writer.println();
+                        writer.flush();
+                    }
+                    System.out.println("EXITING THIS SELECTION!");
                 } else if (clientInput.equals("GET_POST_UPVOTES")) {
                     int upvotes = postToView.getUpvotes();
                     String upvotesString = Integer.toString(upvotes);
@@ -250,6 +269,8 @@ public class Server implements Runnable {
                     }
                 } else if (clientInput.equals("DELETE_COMMENT")) {
                     postToView.removeComment(commentToView);
+                } else if (clientInput.equals("DELETE_POST")) {
+                    loggedInUser.deletePost(postToView);
                 }
             }
         } catch (Exception e) {
