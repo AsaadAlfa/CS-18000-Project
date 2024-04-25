@@ -3,7 +3,7 @@
 ## what did each of us work on
 
 //PHASE 2
-_Arohi - worked on client class. Amrita-worked on server class, readme, and client. Asaad- test cases and submitted project. Peter- worked on database interface, database, and server. Peter- worked on test cases (making sure code compiled), and database.
+_Aarohi - worked on client class. Amrita-worked on server class, readme, and client. Asaad- test cases and submitted project. Peter- worked on database interface, database, and server. Peter- worked on test cases (making sure code compiled), and database.
 
 //PHASE 1
 __Aarohi worked on the user class, databaseCode, and login Amrita - worked on all interfaces, interface test cases, and user interface design Asaad - worked on class test cases and submitted Vocareum workspace Peter - database, data validation, and helping with test cases Jeremy - reading file and converting everything back toString (reading methods)__
