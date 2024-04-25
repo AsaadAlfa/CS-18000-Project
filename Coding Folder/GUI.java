@@ -1,13 +1,16 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class GUI {
+    JButton exitButton;
+    JButton loginButton, createNewUserButton, importDatabaseButton, outputDatabaseButton;
+    JTextField usernameText, passwordText;
+    JLabel usernamePrompt, passwordPrompt;
+    String loginReturnVal;
 
-    public static void loginPage() {
-        JButton exitButton;
-        JButton loginButton, createNewUserButton, importDatabaseButton, outputDatabaseButton;
-        JTextField usernameText, passwordText;
-        JLabel usernamePrompt, passwordPrompt;
+    public String loginPage() {
 
         JFrame frame;
 
@@ -49,8 +52,58 @@ public class GUI {
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setVisible(true);
+
+        loginButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+//                String returnVal;
+                loginReturnVal = "1";
+            }
+        });
+
+        createNewUserButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+//                String returnVal;
+                loginReturnVal = "2";
+            }
+        });
+
+        importDatabaseButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+//                String returnVal;
+                loginReturnVal = "3";
+            }
+        });
+
+        outputDatabaseButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+//                String returnVal;
+                loginReturnVal = "4";
+            }
+        });
+
+        exitButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+//                String returnVal;
+                loginReturnVal = "0";
+            }
+        });
+        return loginReturnVal;
     }
+
+    public String getUsernameEntered() {
+        return usernameText.getText();
+    }
+
+    public String getPasswordEntered() {
+        return passwordText.getText();
+    }
+
     public static void main(String[] args) {
-        loginPage();
+//        loginPage();
     }
 }

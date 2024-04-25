@@ -94,13 +94,16 @@ public class ClientGUI implements Runnable {
             while (true) {
                 // this runs as long as the program is running.
                 if (!loggedIn) {
+                    GUI gui = new GUI();
+                    String loginReturnVal = gui.loginPage();
+                    System.out.println("ReturnVal is " + loginReturnVal);
                     // this main menu prompt occurs as long as the user
                     // is not logged in.
 
                     String userInput = mainMenu(scanner);
                     // userInput is 1, 2, or 0.
 
-                    if (userInput.equals("0")) {
+                    if (loginReturnVal.equals("0")) {
                         // user wants to exit.
                         writer.write("EXIT");
                         writer.println();
@@ -109,13 +112,15 @@ public class ClientGUI implements Runnable {
                         System.out.println(GOODBYE_MESSAGE);
                         return;
 
-                    } else if (userInput.equals("1")) {
+                    } else if (loginReturnVal.equals("1")) {
                         // user wants to log in.
                         System.out.println(USERNAME_PROMPT);
-                        String username = scanner.nextLine();
+//                        String username = scanner.nextLine();
+                        String username = gui.getUsernameEntered();
 
                         System.out.println(PASSWORD_PROMPT);
-                        String password = scanner.nextLine();
+//                        String password = scanner.nextLine();
+                        String password = gui.getPasswordEntered();
 
                         //done
                         // prompts user for password and username from server
@@ -139,15 +144,17 @@ public class ClientGUI implements Runnable {
                             System.out.println(LOGIN_FAILED_MESSAGE);
                         }
 
-                    } else if (userInput.equals("2")) {
+                    } else if (loginReturnVal.equals("2")) {
                         //user wants to create a new account.
 
                         // prompts user for password and username from server
                         System.out.println(USERNAME_PROMPT);
-                        String username = scanner.nextLine();
+//                        String username = scanner.nextLine();
+                        String username = gui.getUsernameEntered();
 
                         System.out.println(PASSWORD_PROMPT);
-                        String password = scanner.nextLine();
+//                        String password = scanner.nextLine();
+                        String password = gui.getPasswordEntered();
 
                         // send to server
                         writer.write("SIGNUP");
@@ -168,7 +175,7 @@ public class ClientGUI implements Runnable {
                             System.out.println(serverResponse);
                             System.out.println(SIGNUP_FAILED_MESSAGE);
                         }
-                    } else if (userInput.equals("3")) {
+                    } else if (loginReturnVal.equals("3")) {
                         System.out.println(FILENAME_PROMPT);
                         String filename = scanner.nextLine();
                         writer.write("INPUT_DATABASE");
@@ -183,7 +190,7 @@ public class ClientGUI implements Runnable {
                         } else {
                             System.out.println(serverResponse);
                         }
-                    } else if (userInput.equals("4")) {
+                    } else if (loginReturnVal.equals("4")) {
                         System.out.println(FILENAME_PROMPT);
                         String filename = scanner.nextLine();
                         writer.write("OUTPUT_DATABASE");
