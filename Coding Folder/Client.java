@@ -5,7 +5,7 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.Scanner;  // Import the Scanner class
 
-public class Client implements Runnable {
+public class Client implements Runnable, ClientInterface {
     private static final String MENU_OPTIONS = "\nWelcome to our program!";
     private static final String LOGIN_OPTION = "Type \"1\" to login.";
     private static final String SIGNUP_OPTION = "Type \"2\" to create a new account.";
