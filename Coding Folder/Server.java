@@ -140,7 +140,7 @@ public class Server implements Runnable {
                         writer.flush();
                     } catch (Exception e) {
                         e.printStackTrace();
-                        writer.write("Sorry, Add friend failed!");
+                        writer.write(String.format("Failed to add %s as a friend. Does that user exist?", username));
                         writer.println();
                         writer.flush();
                     }
@@ -197,7 +197,7 @@ public class Server implements Runnable {
                     int upvotes = postToView.getUpvotes();
                     String upvotesString = Integer.toString(upvotes);
                     System.out.println("THIS is running.");
-                    System.out.printf("Upvotes: %s", upvotesString);
+                    System.out.printf("Upvotes: %s\n", upvotesString);
                     writer.write(upvotesString);
                     writer.println();
                     writer.flush();
@@ -271,6 +271,8 @@ public class Server implements Runnable {
                     postToView.removeComment(commentToView);
                 } else if (clientInput.equals("DELETE_POST")) {
                     loggedInUser.deletePost(postToView);
+                } else if (clientInput.equals("HIDE_POST")) {
+                    postToView.addHiddenUser(loggedInUser.getUsername());
                 }
             }
         } catch (Exception e) {

@@ -119,7 +119,7 @@ public class User implements UserInterface {
             }
         }
         this.friends.add(username);
-}
+    }
 
 
     public void removeFriend(String username) {
@@ -201,8 +201,25 @@ public class User implements UserInterface {
             User friend = database.searchUser(friendUsername);
             if (!friend.posts.isEmpty()) {
                 for (Post post: friend.posts) {
-                    post.setPoster(friendUsername);
-                    friendsPosts.add(post);
+                    // add this post if it has not been hidden by anyone
+                    if (post.getHiddenUsers().isEmpty()) {
+                        post.setPoster(friendUsername);
+                        friendsPosts.add(post);
+                        continue;
+                    }
+                    // check if user has previously "hidden" this post.
+                    Boolean isVisible = true;
+                    for (String hiddenUser: post.getHiddenUsers()) {
+                        if (hiddenUser.equals(username)) {
+                            isVisible = false;
+                            break;
+                        }
+                    }
+                    // if user has not "hidden" the post, add to list.
+                    if (isVisible) {
+                        post.setPoster(friendUsername);
+                        friendsPosts.add(post);
+                    }
                 }
             }
         }
@@ -222,7 +239,10 @@ public class User implements UserInterface {
             throw new NoPostAvailableException("You have not posted anything!");
         }
 
+
         int index = (int)(Math.random() * this.posts.size());
-        return this.posts.get(index);
+        Post randomPost = this.posts.get(index);
+        randomPost.setPoster(username);
+        return randomPost;
     }
 }
