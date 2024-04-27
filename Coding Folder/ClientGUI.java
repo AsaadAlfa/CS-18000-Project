@@ -9,7 +9,7 @@ import java.io.PrintWriter;
 import java.net.ConnectException;
 import java.net.Socket;
 
-public class ClientGUI extends JComponent implements Runnable {
+public class ClientGUI extends JComponent implements ClientGUIInterface, Runnable{
     private int portNumber; // port number, default is 4242
 
     private static final String MENU_OPTIONS = "\nWelcome to our program!";

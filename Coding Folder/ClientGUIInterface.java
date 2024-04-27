@@ -1,6 +1,19 @@
+import javax.swing.*;
+
 public interface ClientGUIInterface {
-  public JFrame createFrame1();
-  public JFrame createFrame2();
-  public JFrame createFrame3();
-  public JFrame createFrame4();
+    public static JFrame createFrame1() {
+        return null;
+    }
+
+    public static JFrame createFrame2() {
+        return null;
+    }
+
+    public static JFrame createFrame3() {
+        return null;
+    }
+
+    public static JFrame createFrame4() {
+        return null;
+    }
 }
