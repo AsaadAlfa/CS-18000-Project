@@ -1,3 +1,7 @@
+IGNORE THIS FILE.
+
+Please see README.md located outside of Coding Folder.
+
 // how to run and compile project
 
 // what did each of us work on
