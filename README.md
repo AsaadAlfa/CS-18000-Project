@@ -1,6 +1,6 @@
 # how to run and compile project
 
-Please compile all java classes before running. To run this project, there are two steps you need to perform.
+* Please compile all java classes before running. To run this project, there are two steps you need to perform.
 
 1) First, you need to run Server.java. This is where all of the relevant objects will be managed.
 
