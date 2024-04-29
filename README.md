@@ -1,9 +1,19 @@
 # how to run and compile project
 
+Please compile all java classes before running. To run this project, there are two steps you need to perform.
+
+1) First, you need to run Server.java. This is where all of the relevant objects will be managed.
+
+2a) Second, you need to run ClientGUI.java. This will connect to the Server and build GUI's through which user input and output is managed. 
+
+2b) Instead, you could run Client.java if you wish to run the program without GUI's, instead relying on terminal input/output.
+
 ## what did each of us work on
+
 
 //PHASE 2
 _Aarohi - worked on client class. Amrita-worked on server class, readme, and client. Asaad- test cases and submitted project. Peter- worked on database interface, database, and server. Peter- worked on test cases (making sure code compiled), and database.
+Jeremy - Created Client Class, finished Client class. Rewrote Server class.
 
 //PHASE 1
 __Aarohi worked on the user class, databaseCode, and login Amrita - worked on all interfaces, interface test cases, and user interface design Asaad - worked on class test cases and submitted Vocareum workspace Peter - database, data validation, and helping with test cases Jeremy - reading file and converting everything back toString (reading methods)__
@@ -124,19 +134,19 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
 ### 19. InvalidDataException
        - creates an exception for when there is invalid data
 
-### 21. InvalidPostException
+### 20. InvalidPostException
        - creates an exception for when we are unsuccessful in creating a post
 
-### 22. InvalidUserException
+### 21. InvalidUserException
        - creates an exception for when there is an invalid user
 
-### 23. LoginFailedException
+### 22. LoginFailedException
        - creates an exception with login is failed
        
-### 24. UserNotFoundException
+### 23. UserNotFoundException
        - creates an exception when user isn't found
        
-### 25. UsernameAlreadyExistsException
+### 24. UsernameAlreadyExistsException
        - creates an exception when trying to create an account with a username that's already taken
        
        
@@ -149,10 +159,13 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
 ### 27. PersistenceTest
        - tests the methods in persistence class
 
-### 28. Client
+### 28. ClientGUI
+       - client-side where the user can press buttons and view information through GUI's, and communicate to the server.
+       
+### 29. Client
        - client-side where the user can type input that will be sent to the server. The client only has access to strings, not objects.
 
-### 29. Server
+### 30. Server
        - receives instructions from client on what actions to perform. This server-side manages the database. Manages instances of database, users, posts, and comments.
        
        
