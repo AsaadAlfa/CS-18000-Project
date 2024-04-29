@@ -10,7 +10,8 @@ Please compile all java classes before running. To run this project, there are t
 
 ## what did each of us work on
 
-
+//PHASE 3
+_Aarohi - worked on client interface, presentation, and writing Amrita-worked on readme, server interface, and writing. Asaad- submitted project and wrote how to compile in read me. Peter- worked on GUIs. Jeremy - helped peter with GUIs.
 //PHASE 2
 _Aarohi - worked on client class. Amrita-worked on server class, readme, and client. Asaad- test cases and submitted project. Peter- worked on database interface, database, and server. Peter- worked on test cases (making sure code compiled), and database.
 Jeremy - Created Client Class, finished Client class. Rewrote Server class.
