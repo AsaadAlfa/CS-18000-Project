@@ -159,16 +159,21 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
        - incorporated array lists
 ### 27. PersistenceTest
        - tests the methods in persistence class
+### 28. Persistence Interface
+       - This class is the interface of the Persistence and stores the functions implemented in the Persistence class.
 
-### 28. ClientGUI
+### 29. ClientGUI
        - client-side where the user can press buttons and view information through GUI's, and communicate to the server.
        
-### 29. Client
+### 30. Client
        - client-side where the user can type input that will be sent to the server. The client only has access to strings, not objects.
-
-### 30. Server
+### 31. Client Interface
+       - This class is the interface of the Client and stores the functions implemented in the Client class.
+### 32. Server
        - receives instructions from client on what actions to perform. This server-side manages the database. Manages instances of database, users, posts, and comments.
-### 31. GUI
+### 33. Server Interface
+       - This class is the interface of the Server and stores the functions implemented in the Server class.
+### 34. GUI
        - The GUI class is the one we used to test our design of each APP page. We implemented our GUI in the ClientGUI class. For the GUI design, We used complex GUI for all our pages with Swing and AWT as tools. We also used Grid layout as a layout management tool for component layouts on each page. In the process of implementing button functions, we have encountered some concurrency issues. Nothing happened after we pressed the buttons. Our solution is to put actions we need to take inside every ActionListener instead of calling the GUI page as a method in the Client class.
        
        
