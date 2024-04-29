@@ -9,8 +9,16 @@ import java.io.PrintWriter;
 import java.net.ConnectException;
 import java.net.Socket;
 
-public class ClientGUI extends JComponent implements ClientGUIInterface, Runnable{
-    private int portNumber; // port number, default is 4242
+/**
+ * Client class communicates with the Server Class, and
+ * handles input and output through GUI's built with JComponent.
+ *
+ * @author L19 Team 1
+ * @version April 29, 2024
+ */
+
+public class ClientGUI extends JComponent implements ClientGUIInterface, Runnable {
+    private final int portNumber; // port number, default is 4242
 
     private static final String MENU_OPTIONS = "\nWelcome to our program!";
     private static final String LOGIN_OPTION = "Type \"1\" to login.";
@@ -362,11 +370,7 @@ public class ClientGUI extends JComponent implements ClientGUIInterface, Runnabl
                         String commenter = reader.readLine(); // Receive from server "{commenter}"
                         serverResponse = reader.readLine();
                         boolean canDelete;
-                        if (serverResponse.equals("CAN_DELETE")) {
-                            canDelete = true;
-                        } else {
-                            canDelete = false;
-                        }
+                        canDelete = serverResponse.equals("CAN_DELETE");
 
                         // get Downvotes
                         writer.write("GET_COMMENT_UPVOTES");
@@ -385,7 +389,7 @@ public class ClientGUI extends JComponent implements ClientGUIInterface, Runnabl
                         System.out.printf("Downvotes: %s\n", downvotes);
 
                         frame.setVisible(false);
-                        frame = createFrame4(commentMessage, commenter,upvotes,downvotes,canDelete);
+                        frame = createFrame4(commentMessage, commenter, upvotes, downvotes, canDelete);
 
                     }
                 } catch (Exception e) {
@@ -535,7 +539,6 @@ public class ClientGUI extends JComponent implements ClientGUIInterface, Runnabl
         bottomRowPanel.add(outputDatabaseButton);
 
 
-
         JPanel fileNamePanel = new JPanel();
         fileNamePanel.add(fileNameLabel);
         fileNamePanel.add(fileNameField);
@@ -600,7 +603,7 @@ public class ClientGUI extends JComponent implements ClientGUIInterface, Runnabl
         frame2Row1.add(frame2UsernameLabel);
         frame2Row1.add(frame2UsernameField);
         frame2Row1.add(frame2UsernameActions);
-        frame2Row1.setLayout(new GridLayout(1,3));
+        frame2Row1.setLayout(new GridLayout(1, 3));
 
 
         JPanel frame2Row2 = new JPanel();
@@ -608,7 +611,7 @@ public class ClientGUI extends JComponent implements ClientGUIInterface, Runnabl
         frame2Row2.add(frame2PostField);
         frame2Row2.add(frame2CreatePostButton);
 
-        frame2Row2.setLayout(new GridLayout(1,3));
+        frame2Row2.setLayout(new GridLayout(1, 3));
 
         frame2MessageLabel = new JLabel("");
 
@@ -625,7 +628,7 @@ public class ClientGUI extends JComponent implements ClientGUIInterface, Runnabl
         frame2Panel.add(frame2Row4);
 
 
-        frame2Panel.setLayout(new GridLayout(4,1));
+        frame2Panel.setLayout(new GridLayout(4, 1));
 
         content.add(frame2Panel, BorderLayout.CENTER);
 
@@ -663,7 +666,6 @@ public class ClientGUI extends JComponent implements ClientGUIInterface, Runnabl
         frame3BackButton.addActionListener(actionListener);
 
 
-
         frame3PostContent = new JLabel(postMessage);
         JLabel frame3PosterLabel = new JLabel("Username:");
         frame3Poster = new JLabel(poster);
@@ -673,7 +675,7 @@ public class ClientGUI extends JComponent implements ClientGUIInterface, Runnabl
         frame3Downvotes = new JLabel(downvotes);
 
         JPanel topPanel = new JPanel();
-        topPanel.setLayout(new GridLayout(2,1));
+        topPanel.setLayout(new GridLayout(2, 1));
 
         JPanel descriptionPanel = new JPanel();
         descriptionPanel.add(frame3PosterLabel);
@@ -688,7 +690,7 @@ public class ClientGUI extends JComponent implements ClientGUIInterface, Runnabl
         backPanel.add(frame3BackButton);
         backPanel.add(new JLabel(""));
         backPanel.add(new JLabel(""));
-        backPanel.setLayout(new GridLayout(1,3));
+        backPanel.setLayout(new GridLayout(1, 3));
         topPanel.add(backPanel);
         topPanel.add(frame3PostContent);
 
@@ -716,14 +718,14 @@ public class ClientGUI extends JComponent implements ClientGUIInterface, Runnabl
         commentPanel.add(frame3CommentLabel);
         commentPanel.add(frame3CommentField);
         commentPanel.add(frame3CommentButton);
-        commentPanel.setLayout(new GridLayout(1,3));
+        commentPanel.setLayout(new GridLayout(1, 3));
 
 
         JPanel bottomPanel = new JPanel();
         bottomPanel.add(descriptionPanel);
         bottomPanel.add(actionsPanel);
         bottomPanel.add(commentPanel);
-        bottomPanel.setLayout(new GridLayout(3,1));
+        bottomPanel.setLayout(new GridLayout(3, 1));
 
         content.add(bottomPanel, BorderLayout.SOUTH);
 
@@ -765,7 +767,7 @@ public class ClientGUI extends JComponent implements ClientGUIInterface, Runnabl
         frame4Downvotes = new JLabel(downvotes);
 
         JPanel topPanel = new JPanel();
-        topPanel.setLayout(new GridLayout(2,1));
+        topPanel.setLayout(new GridLayout(2, 1));
 
         JPanel descriptionPanel = new JPanel();
         descriptionPanel.add(frame4CommenterLabel);
@@ -784,7 +786,7 @@ public class ClientGUI extends JComponent implements ClientGUIInterface, Runnabl
         } else {
             exitPanel.add(new JLabel(""));
         }
-        exitPanel.setLayout(new GridLayout(1,3));
+        exitPanel.setLayout(new GridLayout(1, 3));
         topPanel.add(exitPanel);
         topPanel.add(frame4CommentContent);
 
@@ -797,11 +799,10 @@ public class ClientGUI extends JComponent implements ClientGUIInterface, Runnabl
         actionsPanel.setLayout(new GridLayout(1, 3));
 
 
-
         JPanel bottomPanel = new JPanel();
         bottomPanel.add(descriptionPanel);
         bottomPanel.add(actionsPanel);
-        bottomPanel.setLayout(new GridLayout(3,1));
+        bottomPanel.setLayout(new GridLayout(3, 1));
 
         content.add(bottomPanel, BorderLayout.SOUTH);
 

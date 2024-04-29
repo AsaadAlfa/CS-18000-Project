@@ -124,9 +124,6 @@ __Aarohi worked on the user class, databaseCode, and login Amrita - worked on al
 ### 19. InvalidDataException
        - creates an exception for when there is invalid data
 
-### 20. InvalidFriendException
-       - creates an exception for when there is not user 
-
 ### 21. InvalidPostException
        - creates an exception for when we are unsuccessful in creating a post
 

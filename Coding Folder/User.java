@@ -1,17 +1,25 @@
 import java.util.ArrayList;
 
+/**
+ * Post Class represents a post made by a user with a post message.
+ *
+ * @author L19 Team 1
+ * @version April 29, 2024
+ */
+
 public class User implements UserInterface {
 
-    private String username;
-    private String password;
+    private final String username;
+    private final String password;
     private final ArrayList<Post> posts; // this is user's posts.
     private final ArrayList<String> friends; // these are usernames of people that I have followed...
     // ...They are the only people whose posts I see.
     private ArrayList<Post> hiddenPosts;
-    private ArrayList<String> blockedUsers; // usernames of users that I have blocked from friending me.
+    private final ArrayList<String> blockedUsers; // usernames of users that I have blocked from friending me.
     private ArrayList<Post> visiblePosts; // the posts a user can see (posts made by their friends minus hidden posts)
 
     private Database database;
+
     /*
     This is used to create a new user. Requires username and password, and initially has no posts or friends.
      */
@@ -197,10 +205,10 @@ public class User implements UserInterface {
             throw new NoPostAvailableException("You are not following anoyone!");
         }
         ArrayList<Post> friendsPosts = new ArrayList<>();
-        for (String friendUsername: this.friends) {
+        for (String friendUsername : this.friends) {
             User friend = database.searchUser(friendUsername);
             if (!friend.posts.isEmpty()) {
-                for (Post post: friend.posts) {
+                for (Post post : friend.posts) {
                     // add this post if it has not been hidden by anyone
                     if (post.getHiddenUsers().isEmpty()) {
                         post.setPoster(friendUsername);
@@ -209,7 +217,7 @@ public class User implements UserInterface {
                     }
                     // check if user has previously "hidden" this post.
                     Boolean isVisible = true;
-                    for (String hiddenUser: post.getHiddenUsers()) {
+                    for (String hiddenUser : post.getHiddenUsers()) {
                         if (hiddenUser.equals(username)) {
                             isVisible = false;
                             break;
@@ -228,7 +236,7 @@ public class User implements UserInterface {
             throw new NoPostAvailableException("None of your friends have posted!");
         }
 
-        int index = (int)(Math.random() * friendsPosts.size());
+        int index = (int) (Math.random() * friendsPosts.size());
         return friendsPosts.get(index);
     }
 
@@ -240,7 +248,7 @@ public class User implements UserInterface {
         }
 
 
-        int index = (int)(Math.random() * this.posts.size());
+        int index = (int) (Math.random() * this.posts.size());
         Post randomPost = this.posts.get(index);
         randomPost.setPoster(username);
         return randomPost;

@@ -1,9 +1,16 @@
 import java.io.*;
 import java.util.ArrayList;
 
+/**
+ * Database Class manages collection of user objects.
+ *
+ * @author L19 Team 1
+ * @version April 29, 2024
+ */
+
 public class Database implements DatabaseInterface {
 
-    private ArrayList<User> users;
+    private final ArrayList<User> users;
 
     public Database() {
         this.users = new ArrayList<>();
@@ -97,7 +104,6 @@ public class Database implements DatabaseInterface {
                 }
             }
         }
-        return;
     }
 
 

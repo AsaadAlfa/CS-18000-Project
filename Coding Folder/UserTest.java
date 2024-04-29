@@ -1,8 +1,16 @@
 import org.junit.Test;
+
 import java.util.ArrayList;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
+
+/**
+ * Test cases for User class
+ *
+ * @author L19 Team 1
+ * @version April 29, 2024
+ */
 
 public class UserTest {
 
@@ -18,6 +26,7 @@ public class UserTest {
         }
 
     }
+
     @Test
     public void get_password_test() {
         // checks that getPassword() function works as expected
@@ -57,6 +66,7 @@ public class UserTest {
             fail("Unexpected error!");
         }
     }
+
     @Test
     public void delete_post_test() {
         // checks that deleting a post behaves as expected.
@@ -90,6 +100,7 @@ public class UserTest {
             fail("Unexpected error!");
         }
     }
+
     @Test
     public void downvote_post_test() {
         // checks that downvoting a post behaves as expected.
@@ -118,7 +129,7 @@ public class UserTest {
             User jeremy = database.createUser("jgilhart", "12345678");
             User dunsmore = database.createUser("Prof_DUNSMORE", "IUSUCKS");
             Post postOne = jeremy.makePost("I love CS180.");
-            Comment commentOne = dunsmore.commentOnPost(postOne,"I am glad you enjoy the class!");
+            Comment commentOne = dunsmore.commentOnPost(postOne, "I am glad you enjoy the class!");
             jeremy.upvote(commentOne);
             assertEquals("jgilhart", commentOne.getUpvoters().get(0));
             assertEquals("<Comment><Poster>Prof_DUNSMORE</Poster><Text>I am glad you enjoy the class!</Text><Upvoters>jgilhart,</Upvoters><Downvoters></Downvoters></Comment>", commentOne.toString());
@@ -130,6 +141,7 @@ public class UserTest {
             fail("Unexpected error!");
         }
     }
+
     @Test
     public void downvote_comment_test() {
         // checks that downvoting a comment behaves as expected
@@ -138,7 +150,7 @@ public class UserTest {
             User jeremy = database.createUser("jgilhart", "12345678");
             User dunsmore = database.createUser("Prof_DUNSMORE", "IUSUCKS");
             Post postOne = jeremy.makePost("I love CS180.");
-            Comment commentOne = dunsmore.commentOnPost(postOne,"I am glad you enjoy the class!");
+            Comment commentOne = dunsmore.commentOnPost(postOne, "I am glad you enjoy the class!");
             jeremy.downvote(commentOne);
             assertEquals("jgilhart", commentOne.getDownvoters().get(0));
             assertEquals("<Comment><Poster>Prof_DUNSMORE</Poster><Text>I am glad you enjoy the class!</Text><Upvoters></Upvoters><Downvoters>jgilhart,</Downvoters></Comment>", commentOne.toString());
@@ -186,7 +198,6 @@ public class UserTest {
         }
 
     }
-
 
 
     @Test
@@ -238,6 +249,7 @@ public class UserTest {
             fail("Unexpected error!");
         }
     }
+
     @Test
     public void add_friend_test_2() {
         // this attempts to add a friend that does not exist.
@@ -250,6 +262,7 @@ public class UserTest {
             assertEquals("This user does not exist!", e.getMessage());
         }
     }
+
     @Test
     public void add_friend_test_3() {
         // this attempts to add a friend that has blocked the original user.

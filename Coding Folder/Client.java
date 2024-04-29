@@ -5,6 +5,14 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.Scanner;  // Import the Scanner class
 
+/**
+ * Client class communicates with the Server Class, and
+ * handles input and output in the terminal using print and scanner.
+ *
+ * @author L19 Team 1
+ * @version April 29, 2024
+ */
+
 public class Client implements Runnable, ClientInterface {
     private static final String MENU_OPTIONS = "\nWelcome to our program!";
     private static final String LOGIN_OPTION = "Type \"1\" to login.";
@@ -68,6 +76,7 @@ public class Client implements Runnable, ClientInterface {
         this.portNumber = portNumber;
 
     }
+
     public void run() {
         try {
             // initialize server
@@ -330,14 +339,10 @@ public class Client implements Runnable, ClientInterface {
                                         String commenter = reader.readLine(); // Receive from server "{commenter}"
                                         message = reader.readLine();
                                         boolean canDelete;
-                                        if (message.equals("CAN_DELETE")) {
-                                            canDelete = true;
-                                        } else {
-                                            canDelete = false;
-                                        }
+                                        canDelete = message.equals("CAN_DELETE");
                                         boolean viewThisComment = true;
                                         while (viewThisComment) {
-                                            System.out.println(String.format("Comment: %s", commentMessage));
+                                            System.out.printf("Comment: %s%n", commentMessage);
                                             System.out.printf("commenter: %s%n", commenter);
                                             userInput = commentSelection(scanner, canDelete);
                                             if (userInput.equals("0")) {
@@ -426,8 +431,6 @@ public class Client implements Runnable, ClientInterface {
                         writer.write(username);
                         writer.println();
                         writer.flush();
-
-
 
 
                         String serverResponse = reader.readLine(); //Receive from server "BLOCK_USER_SUCCESS" or {error_message}
@@ -525,14 +528,10 @@ public class Client implements Runnable, ClientInterface {
                                         String commenter = reader.readLine(); // Receive from server "{commenter}"
                                         message = reader.readLine();
                                         boolean canDelete;
-                                        if (message.equals("CAN_DELETE")) {
-                                            canDelete = true;
-                                        } else {
-                                            canDelete = false;
-                                        }
+                                        canDelete = message.equals("CAN_DELETE");
                                         boolean viewThisComment = true;
                                         while (viewThisComment) {
-                                            System.out.println(String.format("Comment: %s", commentMessage));
+                                            System.out.printf("Comment: %s%n", commentMessage);
                                             System.out.printf("commenter: %s%n", commenter);
                                             userInput = commentSelection(scanner, canDelete);
                                             if (userInput.equals("0")) {

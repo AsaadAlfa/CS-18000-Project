@@ -2,6 +2,12 @@ import java.util.ArrayList;
 
 import static org.junit.Assert.fail;
 
+/**
+ * Interface for Persistence class.
+ *
+ * @author L19 Team 1
+ * @version April 29, 2024
+ */
 public interface PersistenceInterface {
 
     static ArrayList<String> splitAtCommas(String fullString) {
@@ -20,7 +26,7 @@ public interface PersistenceInterface {
         return strings;
     }
 
-     static ArrayList<Comment> splitComments(String string) {
+    static ArrayList<Comment> splitComments(String string) {
         string = string.substring(10, string.length() - 11); // trims <Comments> and </Comments>
         ArrayList<Comment> comments = new ArrayList<>();
         String commentString;
@@ -43,7 +49,7 @@ public interface PersistenceInterface {
         return comments;
     }
 
-     static ArrayList<Post> splitPosts(String string) {
+    static ArrayList<Post> splitPosts(String string) {
         //System.out.printf("Posts: %s\n", string);
         string = string.substring(7, string.length() - 8); // trims <Posts> and </Posts>
         ArrayList<Post> posts = new ArrayList<>();

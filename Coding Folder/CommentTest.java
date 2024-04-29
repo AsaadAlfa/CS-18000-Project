@@ -2,8 +2,9 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
+
 /**
- * Test cases
+ * Test cases for Comment.java
  *
  * @author L19 Team 1
  * @version April 15, 2024

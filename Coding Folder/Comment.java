@@ -1,5 +1,12 @@
 import java.util.ArrayList;
 
+/**
+ * Comment Class represents a comment on a post.
+ *
+ * @author L19 Team 1
+ * @version April 29, 2024
+ */
+
 public class Comment implements CommentsInterface {
     private final String poster; // this is the person who posted the comment.
     private final String text; // this is the actual text-content of the post.
@@ -44,11 +51,13 @@ public class Comment implements CommentsInterface {
         }
         // string should be empty.
     }
+
     public void upvote(String username) {
         if (!upvoters.contains(username)) {
             upvoters.add(username);
         }
     }
+
     public void downvote(String username) {
         if (!downvoters.contains(username)) {
             downvoters.add(username);
@@ -68,7 +77,7 @@ public class Comment implements CommentsInterface {
 
         outputString.append("<Upvoters>");
 
-        for (String upvoter: this.upvoters) {
+        for (String upvoter : this.upvoters) {
             outputString.append(upvoter);
             outputString.append(",");
         }
@@ -77,7 +86,7 @@ public class Comment implements CommentsInterface {
 
         outputString.append("<Downvoters>");
 
-        for (String downvoter: this.downvoters) {
+        for (String downvoter : this.downvoters) {
             outputString.append(downvoter);
             outputString.append(",");
         }
@@ -89,7 +98,6 @@ public class Comment implements CommentsInterface {
     }
 
 
-
     @Override
     public int getUpvotes() {
         return upvoters.size();
@@ -99,10 +107,12 @@ public class Comment implements CommentsInterface {
     public int getDownvotes() {
         return downvoters.size();
     }
+
     @Override
     public ArrayList<String> getUpvoters() {
         return upvoters;
     }
+
     @Override
     public ArrayList<String> getDownvoters() {
         return downvoters;

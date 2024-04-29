@@ -1,12 +1,20 @@
 import java.util.ArrayList;
+
+/**
+ * Interface for User class.
+ *
+ * @author L19 Team 1
+ * @version April 29, 2024
+ */
 public interface UserInterface {
 
-    public String getUsername();
-    public String getPassword();
+    String getUsername();
 
-    public ArrayList<Post> getPosts();
+    String getPassword();
 
-    public ArrayList<String> getFriends(); // returns list of usernames
+    ArrayList<Post> getPosts();
+
+    ArrayList<String> getFriends(); // returns list of usernames
 
 
 }

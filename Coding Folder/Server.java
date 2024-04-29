@@ -1,7 +1,9 @@
 import java.io.*;
 import java.net.*;
+
 /**
- * news feed
+ * Server class receives input from either client or clientGUI class, and manages
+ * datbase objects such as datbase, posts, users, and comments.
  *
  * @author L19 Team 1
  * @version April 15, 2024
@@ -18,7 +20,7 @@ public class Server implements Runnable {
     protected Thread runningThread = null;
 
     public Server(int portNumber) {
-        this.portNumber = portNumber;
+        Server.portNumber = portNumber;
     }
 
     public static void main(String[] args) {
@@ -276,7 +278,6 @@ public class Server implements Runnable {
                 }
             }
         } catch (Exception e) {
-            return;
         }
     }
 }

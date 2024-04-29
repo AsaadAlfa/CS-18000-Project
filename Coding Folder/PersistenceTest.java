@@ -3,8 +3,13 @@ import org.junit.Test;
 import java.util.ArrayList;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
 
+/**
+ * Test cases for persistence class
+ *
+ * @author L19 Team 1
+ * @version April 29, 2024
+ */
 public class PersistenceTest {
     @Test
     public void split_at_commas_test() {

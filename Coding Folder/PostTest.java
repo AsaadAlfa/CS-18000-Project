@@ -5,19 +5,25 @@ import java.util.ArrayList;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 
+/**
+ * PostTest Class tests funcionality of Post.java
+ *
+ * @author L19 Team 1
+ * @version April 29, 2024
+ */
 public class PostTest {
     @Test
     public void new_post_test_1() {
         // Create a post.
         Post post = new Post("This class is awesome!");
-        assertEquals("<Post><Text>This class is awesome!</Text><Upvoters></Upvoters><Downvoters></Downvoters><Hidden></Hidden><Comments></Comments></Post>",post.toString());
+        assertEquals("<Post><Text>This class is awesome!</Text><Upvoters></Upvoters><Downvoters></Downvoters><Hidden></Hidden><Comments></Comments></Post>", post.toString());
     }
 
     @Test
     public void new_post_test_2() {
         // Create a post from persistent data.
         Post post = new Post("<Post><Text>This class is awesome!</Text><Upvoters></Upvoters><Downvoters></Downvoters><Hidden></Hidden><Comments></Comments></Post>", true);
-        assertEquals("This class is awesome!",post.getText());
+        assertEquals("This class is awesome!", post.getText());
     }
 
     @Test
@@ -45,10 +51,11 @@ public class PostTest {
             fail("Unexpected error!");
         }
     }
+
     @Test
     public void add_comment_test() {
         Post postOne = new Post("That basketball game was hard to watch.");
-        Comment commentOne = new Comment("jgilhart","I agree!");
+        Comment commentOne = new Comment("jgilhart", "I agree!");
         postOne.addComment(commentOne);
         assertEquals(String.format("<Post><Text>That basketball game was hard to watch.</Text><Upvoters></Upvoters><Downvoters></Downvoters><Hidden></Hidden><Comments>%s</Comments></Post>", commentOne), postOne.toString());
 
@@ -66,15 +73,16 @@ public class PostTest {
             jeremy.upvote(postOne);
             postOne.upvote(dunsmore.getUsername());
             assertEquals("<Post><Text>I love CS180.</Text><Upvoters>jgilhart,Prof_DUNSMORE,</Upvoters><Downvoters></Downvoters><Hidden></Hidden><Comments></Comments></Post>", postOne.toString());
-            assertEquals(2,postOne.getUpvotes());
+            assertEquals(2, postOne.getUpvotes());
             ArrayList<String> expectedUpvoters = new ArrayList<>();
             expectedUpvoters.add("jgilhart");
             expectedUpvoters.add("Prof_DUNSMORE");
-            assertEquals(expectedUpvoters,postOne.getUpvoters());
+            assertEquals(expectedUpvoters, postOne.getUpvoters());
         } catch (Exception e) {
             fail("Unexpected error!");
         }
     }
+
     @Test
     public void get_upvotes_test() {
         // checks upvote functionality on post using Post.upvote(String username) method directly,
@@ -100,11 +108,11 @@ public class PostTest {
             jeremy.downvote(postOne);
             postOne.downvote(dunsmore.getUsername());
             assertEquals("<Post><Text>I love CS180.</Text><Upvoters></Upvoters><Downvoters>jgilhart,Prof_DUNSMORE,</Downvoters><Hidden></Hidden><Comments></Comments></Post>", postOne.toString());
-            assertEquals(2,postOne.getDownvotes());
+            assertEquals(2, postOne.getDownvotes());
             ArrayList<String> expectedDownvoters = new ArrayList<>();
             expectedDownvoters.add("jgilhart");
             expectedDownvoters.add("Prof_DUNSMORE");
-            assertEquals(expectedDownvoters,postOne.getDownvoters());
+            assertEquals(expectedDownvoters, postOne.getDownvoters());
         } catch (Exception e) {
             fail("Unexpected error!");
         }
@@ -123,12 +131,12 @@ public class PostTest {
             User jeremy = database.createUser("jgilhart", "12345678");
             User dunsmore = database.createUser("Prof_DUNSMORE", "boilerUP!");
             Post postOne = jeremy.makePost("I love CS180.");
-            dunsmore.commentOnPost(postOne,"I am glad you feel that way.");
+            dunsmore.commentOnPost(postOne, "I am glad you feel that way.");
             jeremy.commentOnPost(postOne, "I mean it!");
             Comment commentOne = new Comment("Prof_DUNSMORE", "I am glad you feel that way.");
             Comment commentTwo = new Comment("jgilhart", "I mean it!");
-            assertEquals(commentOne.toString(),postOne.getComments().get(0).toString());
-            assertEquals(commentTwo.toString(),postOne.getComments().get(1).toString());
+            assertEquals(commentOne.toString(), postOne.getComments().get(0).toString());
+            assertEquals(commentTwo.toString(), postOne.getComments().get(1).toString());
         } catch (Exception e) {
             fail("Unexpected error!");
         }
@@ -145,8 +153,8 @@ public class PostTest {
             Post postOne = jeremy.makePost("I hate CS180!!!");
             dunsmore.hidePost(postOne);
             postOne.addHiddenUser(dithi.getUsername());
-            assertEquals(dunsmore.getUsername(),postOne.getHiddenUsers().get(0));
-            assertEquals(dithi.getUsername(),postOne.getHiddenUsers().get(1));
+            assertEquals(dunsmore.getUsername(), postOne.getHiddenUsers().get(0));
+            assertEquals(dithi.getUsername(), postOne.getHiddenUsers().get(1));
         } catch (Exception e) {
             fail("Unexpected error!");
         }

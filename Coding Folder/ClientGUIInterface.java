@@ -1,19 +1,25 @@
 import javax.swing.*;
 
+/**
+ * Interface for ClientGUI class.
+ *
+ * @author L19 Team 1
+ * @version April 29, 2024
+ */
 public interface ClientGUIInterface {
-    public static JFrame createFrame1() {
+    static JFrame createFrame1() {
         return null;
     }
 
-    public static JFrame createFrame2() {
+    static JFrame createFrame2() {
         return null;
     }
 
-    public static JFrame createFrame3() {
+    static JFrame createFrame3() {
         return null;
     }
 
-    public static JFrame createFrame4() {
+    static JFrame createFrame4() {
         return null;
     }
 }
